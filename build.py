@@ -754,7 +754,8 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
 # ------------------------------------------------------------------ blog, sitemap, robots
 ORIGIN = "https://americanstack.ai"
 INDEXNOW_KEY = "db040294898638bfbee2023b2f42c3cf"
-VERIFY = {}  # search engine ownership files go here once the site is verified; removing one drops the verification
+VERIFY = {"google5c8034f5c559d4ab.html": "google-site-verification: google5c8034f5c559d4ab.html",
+          "BingSiteAuth.xml": '<?xml version="1.0"?>\n<users>\n\t<user>46BBC66EF7F3D4373C1B99162097366F</user>\n</users>\n'}  # search engine ownership files go here once the site is verified; removing one drops the verification
 PAGES = []  # every path written by write(), for the sitemap
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
           "November", "December"]
