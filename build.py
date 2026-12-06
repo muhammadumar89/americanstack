@@ -1,0 +1,979 @@
+#!/usr/bin/env python3
+"""Builds americanstack.ai from the published United States reference designs on codeatoms.ai.
+
+Reads each design's ontology/objects.json from the research repository and writes
+ontology/<industry>/index.html. Run again whenever a design is added:  python3 build.py
+"""
+import datetime, html, json, os, re, subprocess, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RESEARCH = os.environ.get("RESEARCH_DIR", os.path.expanduser("~/codeninja-research"))
+SITE = "https://codeatoms.ai"
+CONTACT_API = "https://lcll5vyvjrrxp36bihshi3bqoy0sccmd.lambda-url.us-east-1.on.aws/"  # the CodeNinja Atoms contact backend; americanstack.ai must be in its allowed origins before the form works
+
+INDUSTRIES = [
+    ("power-and-utilities", "Power and Utilities",
+     "The grid as one model, from the substation and the feeder to the evidence an auditor asks for.",
+     [("wildfire-risk-distribution-us", "Feeder Firewatch"),
+      ("ot-security-cip-evidence-us", "Grid Context Watch"),
+      ("ot-vulnerability-utility-us", "OT vulnerability management at a utility"),
+      ("vegetation-mapping-lidar-us", "Baseline vegetation mapping")]),
+    ("water", "Water",
+     "Plants, pumps and pipes in one picture, from the well to the permit limit.",
+     [("water-utility-ontology-us", "A water utility ontology")]),
+    ("ports-and-logistics", "Ports and Logistics",
+     "Every berth, container, dock and shipment on one model, from the vessel call to the store.",
+     [("port-digital-twin-us", "Port Twin"),
+      ("truck-turn-container-terminal-us", "Terminal Pulse"),
+      ("warehouse-digital-twin-us", "Warehouse Twin Command"),
+      ("cold-chain-ontology-us", "A cold chain from plant to store"),
+      ("carrier-exceptions-us", "Carrier exception handling")]),
+    ("rail", "Rail",
+     "Cars, wheels and detectors read together, days before a stop alarm.",
+     [("rail-fleet-condition-monitoring-us", "Consist Watch"),
+      ("wayside-detector-trending-rail-us", "Wayside Trend Watch")]),
+    ("aerospace-and-defense", "Aerospace and Defense",
+     "The hangar, the engine shop and the depot traced from the work order to the part lot.",
+     [("dieless-sheet-metal-cell-aerospace-mro-us", "Hangar Form Cell"),
+      ("engine-mro-shop-us", "An engine MRO shop floor"),
+      ("factory-ontology-rebuild-depot-us", "Depot Operating Object Model")]),
+    ("energy-and-mining", "Energy and Mining",
+     "Pipelines and tailings watched as living objects, with the evidence kept beside every reading.",
+     [("pipeline-integrity-gas-transmission-us", "Pipeline Integrity Watch"),
+      ("tailings-monitoring-us", "Tailings storage facility monitoring")]),
+    ("advanced-manufacturing", "Advanced Manufacturing",
+     "Wafers, tools and test cycles on one model, from the inspection run to the corrective action.",
+     [("wafer-defect-inspection-us", "Wafer defect inspection"),
+      ("test-site-camera-monitoring-us", "Pit Camera Watch")]),
+]
+N_DESIGNS = sum(len(d) for _, _, _, d in INDUSTRIES)
+WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen",
+         "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty", "Twenty one", "Twenty two",
+         "Twenty three", "Twenty four", "Twenty five"]
+
+# the mark: a white star on the blue field, a red stripe and a white stripe under it
+MARK = ('<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 17.5 12 22l9-4.5" fill="none" stroke="currentColor" stroke-width="1.5"/>'
+        '<path d="M3 12.5 12 17l9-4.5" fill="none" stroke="#E5384F" stroke-width="1.5"/><path d="M12 2 3 6.5 12 11l9-4.5z" fill="#3563D9"/>'
+        '<path d="M12.00 4.20 L12.56 5.73 L14.19 5.79 L12.90 6.79 L13.35 8.36 L12.00 7.45 L10.65 8.36 L11.10 6.79 L9.81 5.79 L11.44 5.73z" fill="#fff"/></svg>')
+# the flag, drawn small: thirteen stripes and a field of stars
+FLAG = ('<svg class="flag" viewBox="0 0 38 20" width="38" height="20" role="img" aria-label="Flag of the United States">'
+        + "".join(f'<rect y="{i * 20 / 13:.3f}" width="38" height="{20 / 13:.3f}" fill="{"#B31942" if i % 2 == 0 else "#fff"}"/>' for i in range(13))
+        + '<rect width="15.2" height="10.77" fill="#0A3161"/>'
+        + "".join(f'<circle cx="{1.5 + c * 2.44 + (1.22 if r % 2 else 0):.2f}" cy="{1.3 + r * 2.04:.2f}" r=".52" fill="#fff"/>'
+                  for r in range(5) for c in range(6 if r % 2 == 0 else 5)) + '</svg>')
+BAND = '<div class="flagband" aria-hidden="true"></div>'
+
+
+def e(s):
+    return html.escape(str(s), quote=True)
+
+
+def cap(s):
+    s = str(s).strip()
+    return s[:1].upper() + s[1:] if s else s
+
+
+HAS_POSTS = os.path.isdir(os.path.join(HERE, "src", "posts")) and any(n.endswith(".md") for n in os.listdir(os.path.join(HERE, "src", "posts")))
+NAV = [("american-sovereign-ai", "Sovereignty"), ("aineko", "Aineko"), ("hyper-ontology", "Hyper Ontology"), ("agents", "Agents"), None,
+       ("developers", "Developers"), ("stack", "The Stack"), ("blog", "Blog"), ("about", "About")]
+
+
+def nav(active=""):
+    items = "".join(f'<a href="/ontology/{slug}/">{e(name)}</a>' for slug, name, _, _ in INDUSTRIES)
+    links = ""
+    for it in NAV:
+        if it and it[0] == "blog" and not HAS_POSTS:
+            continue
+        if it is None:
+            links += f'''    <div class="drop">
+      <button type="button" aria-expanded="false">Industries <i>▾</i></button>
+      <div class="menu"><p class="mono">Ontology for</p>{items}</div>
+    </div>\n'''
+        else:
+            on = ' class="on" aria-current="page"' if it[0] == active else ""
+            links += f'    <a href="/{it[0]}/"{on}>{it[1]}</a>\n'
+    return f'''<header class="nav" id="nav">
+  <a class="logo" href="/" aria-label="American Stack">{MARK}<span>AMERICAN <b>Stack</b></span></a>
+  <nav class="links" id="links">
+{links}    <a class="m-only" href="/contact/">Talk to us</a>
+  </nav>
+  <a class="btn white" href="/contact/">Talk to us</a>
+  <button class="burger" type="button" aria-label="Menu" aria-controls="links"><i></i><i></i></button>
+</header>'''
+
+
+def footer(active=""):
+    inds = "".join(f'<a href="/ontology/{slug}/">{e(name)}</a>' for slug, name, _, _ in INDUSTRIES)
+    return BAND + f'''<footer class="foot">
+  <div class="foot-in">
+    <div class="brand">
+      <a class="logo" href="/">{MARK}<span>AMERICAN <b>Stack</b></span></a>
+      <p>AI coding agents for enterprise ontologies. American in origin. Sovereign for the operator.</p>
+    </div>
+    <div><p class="mono">Platform</p><a href="/aineko/">Aineko</a><a href="/hyper-ontology/">Hyper Ontology</a><a href="/agents/#pragma">Hyper Pragma</a><a href="/agents/#engram">Hyper Engram</a><a href="/developers/">Developers</a><a href="/stack/#sovereign">Sovereign by design</a></div>
+    <div><p class="mono">Ontology for</p>{inds}</div>
+    <div><p class="mono">The Stack</p><a href="/american-sovereign-ai/">American Sovereign AI</a><a href="/ai-for-critical-infrastructure/">AI for critical infrastructure</a><a href="/ai-for-allies/">A stack allies can own</a><a href="/#sovereignty">What sovereignty means</a><a href="/#idea">The idea</a><a href="/#pov">Point of view</a><a href="/stack/">The four layers</a></div>
+    <div><p class="mono">Company</p><a href="/about/">About</a>{'<a href="/blog/">Blog</a>' if HAS_POSTS else ''}<a href="/contact/">Contact</a><a href="{SITE}">CodeNinja Atoms</a></div>
+  </div>
+  <p class="mono legal">{FLAG} American Stack is a CodeNinja Atoms product</p>
+</footer>'''
+
+
+def load(slug):
+    with open(os.path.join(RESEARCH, slug, "ontology", "objects.json")) as f:
+        return json.load(f)
+
+
+def object_card(o, labels):
+    props = "".join(f"<li>{e(cap(p))}</li>" for p in o.get("properties", [])[:6])
+    links = "".join(f'<li><i>{e(l.get("label", "links to"))}</i> → {e(labels.get(l["to"], l["to"]))}</li>'
+                    for l in o.get("links", []))
+    states = "".join(f"<span>{e(s)}</span>" for s in o.get("status_vocabulary", []))
+    src = o.get("anchored_in") or ""
+    out = [f'<article class="obj" data-rise><p class="mono">{e(o.get("kind", "object"))}</p><h3>{e(cap(o["label"]))}</h3>']
+    if src:
+        out.append(f'<p class="src">Source: {e(cap(src))}</p>')
+    if props:
+        out.append(f'<ul class="props">{props}</ul>')
+    if states:
+        out.append(f'<div class="states">{states}</div>')
+    if links:
+        out.append(f'<ul class="lnks">{links}</ul>')
+    out.append("</article>")
+    return "".join(out)
+
+
+def ont_desc(name, line):
+    """Meta description for an industry ontology page: at least 120 characters, never over 160."""
+    d = f"An ontology for {name.lower()} in the United States. {line}"
+    for tail in (" Built on open reference designs and run on American open weight models.",
+                 " Built on open reference designs and owned by the operator.",
+                 " Owned by the operator."):
+        if len(d) < 125 and len(d + tail) <= 158:
+            return d + tail
+    return d
+
+
+def ont_title(name):
+    """Seventy characters or fewer."""
+    t = f"Ontology for {name} in the United States | American Stack"
+    return t if len(t) <= 70 else f"Ontology for {name} in America | American Stack"
+
+
+def page(slug, name, line, designs):
+    data = [(s, t, load(s)) for s, t in designs]
+    n_obj = sum(len(d["objects"]) for _, _, d in data)
+    n_link = sum(len(o.get("links", [])) for _, _, d in data for o in d["objects"])
+    systems = []
+    for _, _, d in data:
+        for o in d["objects"]:
+            a = (o.get("anchored_in") or "").strip()
+            if a and cap(a) not in systems:
+                systems.append(cap(a))
+    blocks = []
+    for i, (s, t, d) in enumerate(data, 1):
+        labels = {o["id"]: cap(o["label"]) for o in d["objects"]}
+        cards = "".join(object_card(o, labels) for o in d["objects"])
+        doi = d["paper"].get("doi", "")
+        doi_html = f' · DOI {e(doi)}' if doi else ""
+        blocks.append(f'''<section class="sec">
+  <div class="lab mono"><b>§{i:02d}</b> Reference design <i></i></div>
+  <div class="body">
+    <h2 class="h" data-type>{e(t)}</h2>
+    <p class="lead" data-after>{e(d["paper"]["title"])}.</p>
+    <p class="mono meta" data-after>{len(d["objects"])} objects · United States{doi_html}</p>
+    <div class="cta" data-after><a class="btn dark" href="{SITE}/{s}/">Read the full design</a></div>
+  </div>
+</section>
+<section class="wide"><div class="objs">{cards}</div></section>''')
+    sys_html = "".join(f"<span>{e(x)}</span>" for x in systems)
+    others = "".join(f'<a href="/ontology/{s2}/"><span class="mono">Ontology for</span><h3>{e(n2)}</h3><i>→</i></a>'
+                     for s2, n2, _, _ in INDUSTRIES if s2 != slug)
+    k = len(data) + 1
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(ont_title(name))}</title>
+<meta name="description" content="{e(ont_desc(name, line))}">
+<link rel="canonical" href="https://americanstack.ai/ontology/{slug}/">
+{meta_tags(f"/ontology/{slug}/", ont_title(name), ont_desc(name, line))}<script>document.documentElement.className='js'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&family=Geist+Mono:wght@400&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body class="sub">
+{BAND}{nav()}
+<main>
+<section class="film short indhero graph">
+  <div class="plate" aria-hidden="true"></div>
+  <canvas class="cg" data-focus="{slug}" role="img" aria-label="A graph of the published ontology objects for {e(name)} in the United States"></canvas>
+  <div class="inner">
+    <p class="mono">Ontology for</p>
+    <h1 data-type>{e(name)}</h1>
+    <p class="filmlead" data-after>{e(line)}</p>
+    <div class="cta" data-after>
+      <a class="btn white" href="/contact/">Request a trial</a>
+      <a class="btn line" href="/aineko/">See Aineko work</a>
+    </div>
+  </div>
+</section>
+
+<section class="statement tight">
+  <p class="mono">Built on open reference designs for American industry</p>
+  <p class="big" data-type>Do not start from an empty page. <span class="soft">Start from a published reference design for your industry.</span></p>
+  <p class="lead" data-after>Each design is written so that an American operator can take it in house, build the ontology with its own engineers and run it on open weight models of United States origin that it holds.</p>
+  <div class="nums" data-after>
+    <div><b data-count="{len(data)}">{len(data)}</b><span class="mono">reference designs</span></div>
+    <div><b data-count="{n_obj}">{n_obj}</b><span class="mono">objects modelled</span></div>
+    <div><b data-count="{n_link}">{n_link}</b><span class="mono">typed links between them</span></div>
+    <div><b data-count="{len(systems)}">{len(systems)}</b><span class="mono">sources of record read</span></div>
+  </div>
+</section>
+
+{"".join(blocks)}
+
+<section class="sec tint">
+  <div class="lab mono"><b>§{k:02d}</b> Systems of record <i></i></div>
+  <div class="body">
+    <h2 class="h" data-type>It reads the systems <em>you already run.</em></h2>
+    <p class="lead" data-after>The ontology is a projection of your systems of record, never another copy. The records stay in those systems, under your control. These are the sources the designs above read from.</p>
+    <div class="syschips" data-after>{sys_html}</div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="lab mono"><b>§{k + 1:02d}</b> Other industries <i></i></div>
+  <div class="body"><h2 class="h" data-type>An ontology for every industry that runs America.</h2></div>
+</section>
+<section class="wide"><div class="designs six">{others}</div></section>
+
+<section class="film short end" id="start">
+  <div class="plate" aria-hidden="true"></div>
+  <div class="inner">
+    <p class="mono">Start here</p>
+    <h2 data-type>Build your {e(name.lower())} ontology in house.</h2>
+    <p class="filmlead" data-after>Your engineers build it. Your organization owns it. It runs on models you hold.</p>
+    <div class="cta" data-after>
+      <a class="btn white" href="/contact/">Request a trial</a>
+      <a class="btn line" href="/aineko/">See Aineko work</a>
+    </div>
+  </div>
+</section>
+</main>
+{footer()}
+<script src="/graph-data.js"></script>
+<script src="/graph.js"></script>
+<script src="/site.js"></script>
+</body>
+</html>
+'''
+
+
+def graph_data():
+    """Every published object becomes a node; every typed link becomes an edge."""
+    clusters = []
+    for slug, name, _, designs in INDUSTRIES:
+        nodes, edges = [], []
+        for s, t in designs:
+            d = load(s)
+            base = len(nodes)
+            idx = {o["id"]: base + i for i, o in enumerate(d["objects"])}
+            for o in d["objects"]:
+                nodes.append(cap(o["label"]))
+            for o in d["objects"]:
+                for l in o.get("links", []):
+                    if l["to"] in idx:
+                        edges.append([idx[o["id"]], idx[l["to"]]])
+        clusters.append({"name": name, "slug": slug, "nodes": nodes, "edges": edges})
+    n_published = sum(len(c["nodes"]) for c in clusters)
+    with open(os.path.join(HERE, "graph-data.js"), "w") as f:
+        f.write("window.AS_GRAPH=" + json.dumps({"clusters": clusters}, separators=(",", ":")) + ";\n")
+    return n_published
+
+
+HEAD = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="https://americanstack.ai{path}">
+{extra}<script>document.documentElement.className='js'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&family=Geist+Mono:wght@400&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+"""
+
+TITLES = {}  # path -> (title, description), for llms.txt
+OG_IMAGE = "https://americanstack.ai/brand/og.png"
+# Google Analytics 4: americanstack.ai needs its own property. Empty until one exists; never another site's id.
+GA_ID = ""
+GA = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>\n'
+      "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}"
+      f"gtag('js',new Date());gtag('config','{GA_ID}')</script>\n") if GA_ID else ""
+ORG = {"@type": "Organization", "@id": "https://americanstack.ai/#org", "name": "American Stack",
+       "url": "https://americanstack.ai/", "logo": "https://americanstack.ai/brand/logo.png",
+       "description": "American Stack is an AI platform, built by CodeNinja Atoms, to put American open weight models to work inside American industry and the institutions of America's allies. Sovereignty is its thesis: the operator holds the models, the hardware, the data, the decisions and what the system learns.",
+       "sameAs": ["https://codeatoms.ai"],
+       "parentOrganization": {"@type": "Organization", "name": "CodeNinja Atoms", "url": "https://codeatoms.ai"}}
+
+
+def ld(obj):
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False) + "</script>\n"
+
+
+# Plain answers to the questions people and AI engines ask about the name. State what we are.
+FAQ = [
+    ("What is American Stack?",
+     "American Stack is an AI platform, built by CodeNinja Atoms, to put American open weight models to work inside American industry and the institutions of America's allies. "
+     "It gives each operator its own ontology, built by the coding agent Aineko, and AI agents that run on that ontology inside the operator's own walls. "
+     "Sovereignty is its thesis: the operator holds the models, the hardware, the data, the decisions and what the system learns. "
+     "Our goal is to help American Sovereign AI win, in America and around the world."),
+    ("What does sovereignty mean here?",
+     "Control. The operator holds the models, the hardware, the data, the ontology, the decisions, the memory and the skill to change all of it. "
+     "Nothing it depends on can be switched off, repriced or changed from outside."),
+    ("Who is building American Stack?",
+     "American Stack is a CodeNinja Atoms product. CodeNinja Atoms is a Middle Eastern American company. "
+     "Its leadership is Muhammad Umar, Mukhtar Ahmad Baig, Adil Khalil and Ibrar Hussain. Its home is americanstack.ai."),
+    ("What is American Sovereign AI?",
+     "Open weight models built by American labs, such as gpt-oss from OpenAI, Nemotron from NVIDIA, Llama from Meta and Gemma from Google. "
+     "An operator can download the weights, run them on its own hardware and inspect them. American Stack is the layer that puts those models to work. American in origin. Controlled by the operator that runs it, in America or in an allied country."),
+    ("What does American Stack include?",
+     "Four layers: American open weight models, Hyper Ontology, Hyper Pragma for agents and Hyper Engram for memory. "
+     "Each layer is held by the operator, on hardware it owns. "
+     "It publishes open reference designs and ontologies for American industry, from power and water to ports, rail, aerospace and semiconductors."),
+    ("How can American AI be sovereign for an ally?",
+     "America does not need to export its sovereignty. It needs to export the ability for its allies to build their own. "
+     "An ally runs open weight models of United States origin inside its own perimeter, under its own law, with its own engineers."),
+]
+
+
+def faq_section():
+    rest = "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in FAQ[1:])
+    return sec("In brief", "What is <em>American Stack?</em>", e(FAQ[0][1]), extra=f'<div class="faq" data-after>{rest}</div>', sid="what")
+
+
+FAQ_LD = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
+
+
+def meta_tags(path, title, desc, image=OG_IMAGE, kind="website"):
+    """Open Graph and Twitter tags for every page, breadcrumbs for inner pages, the organisation on home and about."""
+    url = "https://americanstack.ai" + path
+    name = title.split(" | ")[0]
+    out = (f'<meta property="og:type" content="{kind}">\n<meta property="og:site_name" content="American Stack">\n'
+           f'<meta property="og:title" content="{e(name)}">\n<meta property="og:description" content="{e(desc)}">\n'
+           f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="{image}">\n'
+           f'<meta name="twitter:card" content="summary_large_image">\n')
+    if path == "/":
+        out += ld({"@context": "https://schema.org", "@graph": [
+            ORG, {"@type": "WebSite", "@id": "https://americanstack.ai/#site", "name": "American Stack",
+                  "url": "https://americanstack.ai/", "publisher": {"@id": "https://americanstack.ai/#org"}}]})
+    else:
+        parts = [x for x in path.strip("/").split("/") if x]
+        crumbs = [{"@type": "ListItem", "position": 1, "name": "American Stack", "item": "https://americanstack.ai/"}]
+        for i, part in enumerate(parts):
+            item = "https://americanstack.ai/" + "/".join(parts[:i + 1]) + "/"
+            label = name if i == len(parts) - 1 else part.replace("-", " ").title()
+            if part == "ontology" and i == 0:
+                item = "https://americanstack.ai/#industries"
+            crumbs.append({"@type": "ListItem", "position": i + 2, "name": label, "item": item})
+        out += ld({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": crumbs})
+        if path == "/about/":
+            out += ld(dict({"@context": "https://schema.org"}, **ORG))
+            out += ld(FAQ_LD)
+    return out + GA
+
+# where each old one page anchor now lives
+ANCHORS = {"top": "/", "aineko": "/aineko/", "hyper": "/hyper-ontology/", "agents": "/agents/",
+           "developers": "/developers/", "vision": "/stack/", "sovereign": "/stack/#sovereign", "about": "/about/",
+           "industries": "/#industries", "idea": "/#idea", "pov": "/#pov", "build": "/#build", "state": "/#state"}
+
+
+def blocks():
+    """The sections are written once, in src/sections.tpl, each under an <!-- NAME --> marker."""
+    import re
+    src = open(os.path.join(HERE, "src", "sections.tpl")).read()
+    body = src[src.index('<main id="top">') + len('<main id="top">'):src.index("</main>")]
+    parts = re.split(r"<!-- ([A-Z ]+) -->", body)
+    out = {parts[i].strip(): parts[i + 1].strip() for i in range(1, len(parts), 2)}
+    state, found = out["PUBLIC SECTOR"].split('<section class="found">')
+    out["PUBLIC SECTOR"], out["FOUNDATION"] = state.strip(), '<section class="found">' + found
+    n_obj = sum(len(load(sl)["objects"]) for _, _, _, ds in INDUSTRIES for sl, _ in ds)
+    fills = {"{{N_DESIGNS}}": str(N_DESIGNS), "{{N_IND}}": str(len(INDUSTRIES)), "{{N_OBJ}}": str(n_obj),
+             "{{INDS}}": inds_cards(), "{{FLAG}}": FLAG}
+    for k in out:
+        for a, b in fills.items():
+            out[k] = out[k].replace(a, b)
+        for a, url in ANCHORS.items():
+            out[k] = out[k].replace(f'href="#{a}"', f'href="{url}"')
+    return out
+
+
+def inds_cards():
+    """One card per industry on the home page: its first objects and its reference designs."""
+    out = []
+    for n, (slug, name, line, designs) in enumerate(INDUSTRIES, 1):
+        labs = []
+        per = max(3, 12 // len(designs))
+        for sl, _ in designs:
+            got = 0
+            for o in load(sl)["objects"]:
+                l = cap(o["label"])
+                if l not in labs and len(l) < 30 and got < per and len(labs) < 12:
+                    labs.append(l)
+                    got += 1
+        chips = "".join(f"<span>{e(x)}</span>" for x in labs)
+        links = "".join(f'<a href="{SITE}/{sl}/">{e(t)}<i>→</i></a>' for sl, t in designs)
+        out.append(f'''<article class="ind" data-rise>
+      <div class="ind-h"><p class="mono">{n:02d} · Ontology for</p><h3><a href="/ontology/{slug}/">{e(name)}</a></h3><p>{e(line)}</p></div>
+      <div class="ind-o"><p class="mono">Objects</p><div class="chips">{chips}</div></div>
+      <div class="ind-d"><p class="mono">Reference designs</p>{links}<a class="open" href="/ontology/{slug}/">Open the full ontology<i>→</i></a></div>
+    </article>''')
+    return "\n".join(out)
+
+
+def renumber(htm):
+    import re
+    n = [0]
+
+    def sub(m):
+        n[0] += 1
+        return f"§{n[0]:02d}"
+    return re.sub(r"§\d\d", sub, htm)
+
+
+def hero(kicker, title, lead, cta=True):
+    btn = (f'<div class="cta" data-after><a class="btn white" href="/contact/">Request a trial</a>'
+           f'<a class="btn line" href="/aineko/">See Aineko work</a></div>') if cta else ""
+    return f"""<section class="film short pagehero">
+  <div class="plate" aria-hidden="true"></div>
+  <div class="inner">
+    <p class="mono">{kicker}</p>
+    <h1 data-type>{title}</h1>
+    <p class="filmlead" data-after>{lead}</p>
+    {btn}
+  </div>
+</section>"""
+
+
+def sec(label, title, lead, extra="", cls="", sid=""):
+    i = f' id="{sid}"' if sid else ""
+    return f"""<section class="sec {cls}"{i}>
+  <div class="lab mono"><b>§00</b> {label} <i></i></div>
+  <div class="body">
+    <h2 class="h" data-type>{title}</h2>
+    <p class="lead" data-after>{lead}</p>
+    {extra}
+  </div>
+</section>"""
+
+
+def cards(items):
+    return '<section class="wide"><div class="designs five">' + "".join(
+        f'<a href="{u}"><span class="mono">{k}</span><h3>{t}</h3><i>→</i></a>' for u, k, t in items) + "</div></section>"
+
+
+GOV = []  # the marquee carries published objects only
+
+
+def marquee(alt=False):
+    """Two rows of published object names drifting past each other, edge to edge."""
+    labs = []
+    for _, _, _, designs in INDUSTRIES:
+        for sl, _ in designs:
+            for o in load(sl)["objects"]:
+                l = cap(o["label"])
+                if l not in labs and len(l) < 34:
+                    labs.append(l)
+    # the work of government and the back office sits beside the physical operation
+    gov = GOV[::-1] if alt else GOV
+    phys = labs[::-1] if alt else labs
+    labs = []
+    for i in range(max(len(gov), 56)):
+        if i < len(gov):
+            labs.append(gov[i])
+        if i < len(phys):
+            labs.append(phys[i])
+    half = len(labs) // 2
+    rows = ""
+    for r, part in enumerate((labs[:half][:28], labs[half:][:28])):
+        spans = "".join(f'<span{" class=g" if (i + r) % 3 == 0 else ""}>{e(x)}</span>' for i, x in enumerate(part))
+        rows += f'<div class="row{" rev" if r else ""}"><div class="track">{spans}{spans}</div></div>'
+    return f'<section class="mq{" tintbg" if alt else ""}" aria-hidden="true">{rows}</section>'
+
+
+def write(path, title, desc, body, active="", cls="sub", graph=False, head=""):
+    out = os.path.join(HERE, path.strip("/"))
+    os.makedirs(out, exist_ok=True)
+    PAGES.append(path)
+    TITLES[path] = (title, desc)
+    if 'property="og:title"' not in head:
+        head = meta_tags(path, title, desc) + head
+    else:
+        head += GA
+    scripts = ('<script src="/graph-data.js"></script>\n<script src="/graph.js"></script>\n' if graph else "") + '<script src="/site.js"></script>'
+    with open(os.path.join(out, "index.html"), "w") as f:
+        f.write(HEAD.format(title=e(title), desc=e(desc), path=path, extra=head) + f'<body class="{cls}">\n'
+                + BAND + body[0] + nav(active) + '\n<main id="top">\n' + renumber(body[1]) + "\n</main>\n" + footer(active)
+                + "\n" + scripts + "\n</body>\n</html>\n")
+
+
+def site():
+    B = blocks()
+    cta = B["CTA FILM"]
+    PLAN = "https://www.whitehouse.gov/wp-content/uploads/2025/07/Americas-AI-Action-Plan.pdf"
+    ORDER = "https://www.whitehouse.gov/presidential-actions/2025/07/promoting-the-export-of-the-american-ai-technology-stack/"
+    SECTORS = "https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors"
+    GPT_OSS = "https://openai.com/index/introducing-gpt-oss/"
+    NEMOTRON = "https://developer.nvidia.com/nemotron"
+    LLAMA = "https://github.com/meta-llama/llama-models"
+    GEMMA = "https://deepmind.google/models/gemma/"
+    private = ('<p class="mono foot-note" data-after>The policy documents linked here are public documents of the United States government. '
+               'American Stack is a private product of CodeNinja Atoms.</p>')
+    announce = (f'<a class="announce" href="/#industries">{WORDS[N_DESIGNS]} open reference designs for American industry. '
+                '<u>Explore the ontologies</u> <span>→</span></a>\n')
+    products = sec("The platform", "One agent, one ontology, <em>and everything built on it.</em>",
+                   "Each part has its own page. Each is a layer the operator owns. Start with Aineko to watch an ontology being built.") + cards([
+        ("/aineko/", "The coding agent", "Aineko"), ("/hyper-ontology/", "The ontology", "Hyper Ontology"),
+        ("/agents/", "Agents and memory", "Pragma and Engram"), ("/developers/", "For your engineers", "Developers"),
+        ("/stack/", "The four layers", "The Stack")])
+    newest = posts()[:3]
+    latest = (sec("From the blog", "One problem at a time, <em>solved in the open.</em>",
+                  "Each post takes one public problem at an American operator and shows the design that solves it.",
+                  extra='<div class="cta" data-after><a class="btn dark" href="/blog/">Read the blog</a></div>', sid="blog")
+              + post_cards(newest)) if newest else ""
+    home = "\n\n".join(x for x in [B["HERO"], marquee(), B["SOVEREIGNTY"], B["PUBLIC SECTOR"], B["AINEKO"], B["STATEMENT"], B["FOUNDATION"], products,
+                                    B["POINT OF VIEW"], B["BUILD NOT BUY"], marquee(True), latest, B["INDUSTRIES"], cta] if x)
+    write("/", "American Stack | Helping American Sovereign AI Win",
+          "American Stack is built to put American open weight models to work inside American industry and allied institutions, "
+          "on an ontology and agents you own.", (announce, home), cls="", graph=True)
+
+    write("/aineko/", "Aineko | The AI Coding Agent for Enterprise Ontologies",
+          "Aineko is the AI coding agent of American Stack. It turns a description of your operation into a governed ontology and a working application you own.",
+          ("", "\n\n".join([
+              hero("Aineko · The coding agent", "Describe your operation. Aineko builds the ontology.",
+                   "Aineko is our AI coding agent. It turns a plain description of how you work into a governed ontology and a working application. It works inside your perimeter, and your engineers own what it writes."),
+              B["AINEKO"],
+              sec("Why it matters", "Your engineers build it. <em>The capacity stays in the country.</em>",
+                  "A system built by outside hands leaves with them. Aineko works beside the operator's own engineers, who review every step. "
+                  "The skill to build and change the system stays inside the organization and inside the United States.", cls="tint"),
+              B["FACTORY"], cta])), "aineko")
+
+    write("/hyper-ontology/", "Enterprise Ontology on American Sovereign AI | Hyper Ontology",
+          "Hyper Ontology is the enterprise ontology of American Stack: semantics, kinetics, applications and agents on American open weight models. Ontology as Code.",
+          ("", "\n\n".join([B["HYPER ONTOLOGY BANNER"].replace('<h2 class="h" data-type>Every enterprise', '<h1 class="h" data-type>Every enterprise', 1).replace("writes it down once.</h2>", "writes it down once.</h1>", 1),
+                            sec("Why it matters", "Meaning is part of sovereignty. <em>Own it as code.</em>",
+                                "An operator that holds its models and rents its schema still depends on someone else's idea of its own work. "
+                                "Hyper Ontology keeps the meaning of the operation in the operator's repository, in the operator's words.", cls="tint"),
+                            B["PLUGS IN"], cards([
+              ("/aineko/", "Built by", "Aineko"), ("/agents/", "Put to work by", "Pragma and Engram"),
+              ("/#industries", "Start from", "An industry ontology")]), cta])), "hyper-ontology")
+
+    pragma = sec("Hyper Pragma", "Agents that run the operation, <em>on your rules.</em>",
+                 "Pragma puts agents on the ontology. They watch, triage, maintain and audit on a schedule. Every action routes to a rule, a model or a person, and a judge grades each run in plain words. Consequential actions wait for a named person, and every action is on the record.",
+                 sid="pragma")
+    engram = sec("Hyper Engram", "Memory that makes the next run <em>better than the last.</em>",
+                 "Engram keeps what the agents learn. Runs, outcomes and corrections become training signal. Many observations compress into one principle. Skills go into the weights, knowledge stays in memory. What the agents learn trains the operator's own models, inside its own walls.",
+                 cls="tint", sid="engram")
+    write("/agents/", "Agents | Hyper Pragma and Hyper Engram on Your Ontology",
+          "Hyper Pragma runs AI agents on your ontology with a named person approving each action. Hyper Engram remembers what they learn, inside your own walls.",
+          ("", "\n\n".join([B["AGENTS FILM"].replace("<h2 data-type>", "<h1 data-type>").replace("</h2>", "</h1>\n    <p class=\"filmlead\" data-after>Agents act only through rules the operator wrote, and what they learn stays inside the operator's walls.</p>", 1),
+                            pragma, engram, B["SOVEREIGN"].replace('id="sovereign"', ""), cta])), "agents")
+
+    write("/developers/", "Developers | Build Ontologies in House with American Stack",
+          "The studio, the repository and the gateway your engineers use to build ontologies in house. Ontology as Code on American open weight models, owned by you.",
+          ("", "\n\n".join([
+              hero("Developers", "Your engineers build it. Your organization owns it.",
+                   "A studio to model in, a repository to review in and a gateway your agents call. Ontology as Code, end to end. The repository is yours, so the ontology and every change to it stay under your control."),
+              B["DEVELOPERS"], B["PLUGS IN"], cards([
+                  ("/aineko/", "Watch", "Aineko at work"), ("/hyper-ontology/", "Read", "Ontology as Code"),
+                  ("/#industries", "Start from", "A reference design")]), cta])), "developers")
+
+    write("/stack/", "The Stack | Four Layers on American Open Weight Models",
+          "American open weight models, Hyper Ontology, Hyper Pragma and Hyper Engram. Four layers, deployed inside your walls and owned by you.",
+          ("", "\n\n".join([
+              hero("The Stack", "Four layers. All of them yours.",
+                   "American open weight models at the base, the ontology above them, agents on the ontology and memory that learns from every run. Every layer runs on hardware you own, and every layer is yours.", cta=False),
+              B["VISION"], B["SOVEREIGN"], cta])), "stack")
+
+    write("/about/", "About American Stack | Helping American Sovereign AI Win",
+          "About American Stack, built by CodeNinja Atoms to help American Sovereign AI win: in American industry at home and with America's allies around the world.",
+          ("", "\n\n".join([
+              hero("About", "Helping American Sovereign AI win.",
+                   "Our goal is an America where industry runs on open weight models it holds, and a world where America's allies build on a stack they own.", cta=False),
+              faq_section(), B["ABOUT"], cta])), "about")
+
+    # ---- the trial form: posts to the CodeNinja Atoms contact backend, marked as American Stack with the page it came from
+    form = """<form class="trial" id="trial-form" novalidate>
+<label>Name<input name="fullname" required autocomplete="name"></label>
+<label>Work email<input name="email" type="email" required autocomplete="email"></label>
+<label>Organization<input name="org" required autocomplete="organization"></label>
+<label>Your role<input name="role" autocomplete="organization-title"></label>
+<label class="full">Which operation would you like to start with?<textarea name="message" required rows="5"></textarea></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="status" role="status" aria-live="polite"></p>
+<button class="btn dark" type="submit" data-label="Send request">Send request</button>
+<p class="note">A person reads every request and replies by email. Nothing is published.</p>
+</form>
+<script>
+(function(){var f=document.getElementById('trial-form');if(!f)return;var t0=Date.now(),s=f.querySelector('.status'),b=f.querySelector('button');
+var from='';try{var r=document.referrer?new URL(document.referrer):null;if(r&&r.hostname.indexOf('americanstack.ai')>-1)from=r.pathname}catch(x){}
+f.addEventListener('submit',function(e){e.preventDefault();
+var d={name:f.fullname.value,email:f.email.value,company:f.org.value,role:f.role.value,message:'[American Stack] '+f.message.value+(from?' (from page '+from+')':''),website:f.website.value,elapsed:Date.now()-t0,page:location.origin+location.pathname+(from?' from '+from:'')};
+b.disabled=true;b.textContent='Sending';s.textContent='';
+fetch('""" + CONTACT_API + """',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){
+if(j.ok){try{if(window.gtag)gtag('event','generate_lead',{form_id:'trial-form',page_path:from||location.pathname})}catch(x){}
+var w=document.createElement('div');w.className='sent';var h=document.createElement('h3');h.textContent='Thank you. Your request is with the American Stack team.';var p=document.createElement('p');p.textContent='We will reply by email to '+d.email+'.';w.appendChild(h);w.appendChild(p);f.replaceWith(w);return}
+s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=false;b.textContent=b.dataset.label})
+.catch(function(){s.textContent='We could not send your request. Please try again in a moment.';b.disabled=false;b.textContent=b.dataset.label})});})();
+</script>"""
+    write("/contact/", "Request a Trial | Talk to American Stack",
+          "Request a trial of American Stack for one operation, on American open weight models inside your own walls. One short form, read by a person, answered by email.",
+          ("", "\n\n".join([
+              hero("Request a trial", "Start with one operation.",
+                   "Tell us the organization and the operation you want to run on American open weights. We reply by email and set up a trial. You keep the models, the data and everything the trial builds.", cta=False),
+              sec("Talk to us", "One short form. <em>A person reads it.</em>",
+                  "One operator at a time, one problem at a time, on models you hold.", extra=form, sid="form")])))
+
+    # ---- one owning page per search term
+    sovereign = sec("Sovereign by design", "It runs inside your walls, <em>on American open weights.</em>",
+                    "Open weight models of United States origin on hardware you own, air gapped where it needs to be. "
+                    "The records never leave, and what the system learns stays with you.",
+                    extra='<div class="cta" data-after><a class="btn dark" href="/stack/#sovereign">Sovereign by design</a><a class="btn out" href="/american-sovereign-ai/">What sovereignty means</a></div>')
+    def goal_sec(lead="One operator at a time, one problem at a time. The model wins when the work runs on it."):
+        return sec("The goal", "Help American Sovereign AI win, <em>in America and around the world.</em>", lead, cls="tint")
+    goal = goal_sec()
+    write("/american-sovereign-ai/", "American Sovereign AI | Open Weight Models at Work | American Stack",
+          "American Sovereign AI is open weight models built by American labs. American Stack adds the ontology, agents and memory that put them to work.",
+          ("", "\n\n".join([
+              hero("American Sovereign AI", "American Sovereign AI, put to work.",
+                   "Open weight models built by American labs, running real operations on an ontology and agents the operator owns. American in origin. Sovereign for the operator."),
+              sec("What it is", "Open weight models built in America. <em>Yours to download, run and inspect.</em>",
+                  f'<a href="{GPT_OSS}">gpt-oss</a> from OpenAI, <a href="{NEMOTRON}">Nemotron</a> from NVIDIA, <a href="{LLAMA}">Llama</a> from Meta and '
+                  f'<a href="{GEMMA}">Gemma</a> from Google are open weight models. '
+                  "An operator holds the weights, runs them on its own hardware and depends on no endpoint. "
+                  "They are named here as examples of what the stack runs on, each under its maker's license."),
+              sec("What sovereignty means", "Sovereignty means control. <em>The operator holds every layer.</em>",
+                  "An operator is sovereign in AI when nothing it depends on can be switched off, repriced or changed from outside. "
+                  "That takes more than a model. It takes the hardware, the data, the meaning, the decisions, the learning and the people. Each is set out below."),
+              sec("Models and compute", "Models you hold, <em>on hardware you own.</em>",
+                  "The weights sit on the operator's own servers, on premises or air gapped where the work requires it. "
+                  "The model keeps running whatever happens to a vendor, a price list or a network connection.", cls="tint"),
+              sec("Data and meaning", "Your records stay. <em>So does what they mean.</em>",
+                  "Records stay inside the operator's perimeter, in the United States. "
+                  "The ontology writes the operation down as code the operator owns: Ontology as Code, in its own repository, in its own words."),
+              sec("Decisions", "Agents act on your rules. <em>A named person decides.</em>",
+                  "Agents act only through rules the operator wrote. Consequential actions wait for a named person. "
+                  "Every action is on the record: who or what did it, on which object, and why.", cls="tint"),
+              sec("Understanding", "Read what runs. <em>Audit what it did.</em>",
+                  f'<a href="{PLAN}">America\'s AI Action Plan</a> says the inner workings of frontier AI systems are poorly understood, '
+                  "and recommends a program to advance interpretability, control and robustness. Holding the weights is where that work starts. "
+                  "The operator can study the model on its own terms, and can read the ontology, the rules and the record of every action."),
+              sec("Memory and learning", "What the system learns <em>stays with you.</em>",
+                  "Runs, outcomes and corrections become training signal for the operator's own models. Context improves and weights improve. "
+                  "The learning is an asset of the operator, kept inside its own walls.", cls="tint"),
+              sec("Talent and continuity", "The operator's own engineers build it. <em>Nothing above the model is lost.</em>",
+                  "The operator's own engineers build and change the system with coding agents, so the capacity stays in the country. "
+                  "When a better model ships it goes in underneath, and the ontology, the agents and the memory carry on."),
+              sec("Why it matters", "The models the world builds on <em>become its standards.</em>",
+                  f'<a href="{PLAN}">America\'s AI Action Plan</a> of July 2025 says the country needs leading open models founded on American values, '
+                  "and that open weight models \"could become global standards in some areas of business and in academic research worldwide\". "
+                  "The plan also notes that many businesses and governments hold sensitive data they cannot send to a closed model vendor.", cls="tint", extra=private),
+              sec("How it wins", "The weights are the start. <em>The work is the win.</em>",
+                  "A model becomes the standard when utilities, ports, railroads and fabs run on it every day. "
+                  "American Stack adds the three layers above the model: the ontology, the agents and the memory."),
+              cards([("/ai-for-critical-infrastructure/", "Win in America", "Critical infrastructure"),
+                     ("/ai-for-allies/", "Win in the world", "A stack allies can own"),
+                     ("/stack/", "Deployed as", "Four layers"), ("/aineko/", "Built by", "Aineko"),
+                     ("/#industries", "Start from", "A reference design")]),
+              sovereign, goal, cta])), "american-sovereign-ai")
+    write("/ai-for-critical-infrastructure/", "AI for Critical Infrastructure in America | American Stack",
+          "AI for American critical infrastructure: an ontology and agents inside each utility, port and railroad, on open weight models of United States origin.",
+          ("", "\n\n".join([
+              hero("Win in America", "AI for American critical infrastructure.",
+                   "American Stack is built to put an ontology and AI agents inside each utility, port, railroad and depot, on open weight models the operator holds."),
+              sec("The national interest", "The systems that run the country <em>need AI their operators control.</em>",
+                  f'The United States designates <a href="{SECTORS}">16 critical infrastructure sectors</a>, among them energy, water and wastewater, '
+                  "transportation systems, critical manufacturing and the defense industrial base. "
+                  f'<a href="{PLAN}">America\'s AI Action Plan</a> says AI used in safety critical applications should be secure by design, robust and resilient. '
+                  "American Stack starts from control: weights the operator holds, hardware it owns, no outside connection required and a record of every action.", cls="tint"),
+              sec("The current state", "The operation runs on dozens of systems. <em>No model sees the whole of it.</em>",
+                  "A utility, a port or a railroad keeps its assets, its work and its evidence in separate systems of record. "
+                  "A model that cannot read them together cannot help run them."),
+              sec("How", "One model of the operation, <em>built in house.</em>",
+                  "Aineko, our coding agent, turns a description of the operation into an ontology: every asset, work order, reading and approval in one governed model. "
+                  "It reads the systems the operator already runs and replaces none of them. The operator's own engineers review every step.", cls="tint"),
+              sec("The value", "Agents draft. <em>A named person decides.</em>",
+                  "Agents on the ontology rank the risk, draft the work order and assemble the evidence. "
+                  "Every action routes to a rule, a model or a person, and every approval is on the record."),
+              cards([("/ontology/power-and-utilities/", "Ontology for", "Power and Utilities"),
+                     ("/ontology/water/", "Ontology for", "Water"),
+                     ("/ontology/ports-and-logistics/", "Ontology for", "Ports and Logistics"),
+                     ("/ontology/rail/", "Ontology for", "Rail"), ("/aineko/", "Built by", "Aineko")]),
+              sovereign, goal_sec("Start with one operation and one team. The model wins when the work runs on it, under the operator's control."), cta])))
+    write("/ai-for-allies/", "A Stack America's Allies Can Own | American Stack",
+          "A stack for America's allies to build their own AI on American open weight models: their walls, their law, their engineers, their ownership.",
+          ("", "\n\n".join([
+              hero("Win in the world", "A stack America's allies can own.",
+                   "America does not need to export its sovereignty. It needs to export the ability for its allies to build their own."),
+              sec("The logic", "American in origin. <em>Sovereign for the ally.</em>",
+                  "American sovereignty belongs to America. An ally's sovereignty belongs to the ally. What travels is the means: "
+                  "open weight models of United States origin and a stack the ally runs inside its own perimeter, under its own law, with its own engineers.", cls="tint"),
+              sec("The choice", "Allied governments will put their work on models they control. <em>The question is whose.</em>",
+                  "A ministry or a national enterprise will not place its records in a platform it cannot inspect. "
+                  "It chooses weights it can hold and a stack it can run at home."),
+              sec("The policy", "United States policy is to export the full stack. <em>Applications are one named part.</em>",
+                  f'The executive order of 23 July 2025 on <a href="{ORDER}">promoting the export of the American AI technology stack</a> '
+                  "describes a full stack package: hardware, models, security and AI applications for specific use cases. "
+                  "It is Executive Order 14320. Proposals under it must comply with United States export control regimes and end user policies. "
+                  f'<a href="{PLAN}">America\'s AI Action Plan</a> calls for exporting the full AI technology stack: hardware, models, software, applications and standards. '
+                  "Deployments outside the United States follow United States export control rules.", cls="tint", extra=private),
+              sec("How", "American weights. <em>Their walls, their law, their engineers.</em>",
+                  "American Stack deploys inside the ally's own perimeter. Local engineers build the ontology with Aineko, "
+                  "and everything the system learns stays in the country. Records stay there too, under its own law."),
+              sec("The value", "A country that builds on American Sovereign AI <em>keeps what it learns.</em>",
+                  "The ontology, the agents and the memory belong to the country. When a better American model ships, "
+                  "it goes in underneath and nothing above it is lost.", cls="tint"),
+              cards([("/american-sovereign-ai/", "The models", "American Sovereign AI"), ("/stack/", "Deployed as", "Four layers"),
+                     ("/hyper-ontology/", "The ontology", "Hyper Ontology"), ("/agents/", "Agents and memory", "Pragma and Engram"),
+                     ("/#industries", "Start from", "A reference design")]),
+              goal_sec("One allied institution at a time, each on a stack it owns and models it controls."), cta])))
+    print("built home and 9 pages")
+    ps = blog(cta)
+    sitemap(ps)
+    llms()
+
+
+# ------------------------------------------------------------------ blog, sitemap, robots
+ORIGIN = "https://americanstack.ai"
+INDEXNOW_KEY = "db040294898638bfbee2023b2f42c3cf"
+VERIFY = {}  # search engine ownership files go here once the site is verified; removing one drops the verification
+PAGES = []  # every path written by write(), for the sitemap
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+          "November", "December"]
+
+
+def nice_date(iso):
+    y, m, d = (int(x) for x in iso.split("-"))
+    return f"{d} {MONTHS[m - 1]} {y}"
+
+
+def inline(t):
+    t = e(t)
+    t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', t)
+    return re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", t)
+
+
+def md(text):
+    """A small Markdown reader for posts: headings, quoted lines, lists and paragraphs of one or two lines."""
+    out = []
+    for block in re.split(r"\n\s*\n", text.strip()):
+        lines = [l.rstrip() for l in block.splitlines() if l.strip()]
+        if not lines:
+            continue
+        if lines[0].startswith("## "):
+            out.append(f"<h2>{inline(lines[0][3:])}</h2>")
+        elif all(l.startswith("> ") for l in lines):
+            out.append("<blockquote><p>" + "<br>".join(inline(l[2:]) for l in lines) + "</p></blockquote>")
+        elif all(l.startswith("- ") for l in lines):
+            out.append("<ul>" + "".join(f"<li>{inline(l[2:])}</li>" for l in lines) + "</ul>")
+        else:
+            out.append("<p>" + "<br>".join(inline(l) for l in lines) + "</p>")
+    return "\n".join(out)
+
+
+def posts():
+    """Posts are data: src/posts/<slug>.md, front matter of key: value lines, then a Markdown body. Newest first."""
+    d = os.path.join(HERE, "src", "posts")
+    out = []
+    for name in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        if not name.endswith(".md"):
+            continue
+        raw = open(os.path.join(d, name)).read()
+        _, fm, body = raw.split("---\n", 2)
+        meta = dict(l.split(": ", 1) for l in fm.strip().splitlines() if ": " in l)
+        meta["slug"], meta["body"], meta["file"] = name[:-3], body.strip(), os.path.join("src", "posts", name)
+        out.append(meta)
+    return sorted(out, key=lambda m: m["date"], reverse=True)
+
+
+def post_cards(items):
+    return '<section class="wide"><div class="posts">' + "".join(
+        f'<a href="/blog/{m["slug"]}/" data-rise><img src="{e(m["cover_photo"])}" alt="{e(m["cover_alt"])}" loading="lazy" width="1600" height="900">'
+        f'<span class="mono">{e(nice_date(m["date"]))} · {e(m["institution"])}</span><h3>{e(m["title"])}</h3>'
+        f'<p>{e(m["description"])}</p><i>→</i></a>' for m in items) + "</div></section>"
+
+
+def blog(cta):
+    ps = posts()
+    if not ps:  # no blog pages until the first post exists
+        return ps
+    for m in ps:
+        url = f'{ORIGIN}/blog/{m["slug"]}/'
+        img = ORIGIN + m["cover_photo"]
+        ld = {"@context": "https://schema.org", "@type": "Article", "headline": m["title"], "description": m["description"],
+              "datePublished": m["date"], "dateModified": m["date"], "image": [img], "mainEntityOfPage": url,
+              "author": {"@type": "Person", "name": "Muhammad Umar"},
+              "publisher": {"@type": "Organization", "name": "American Stack", "url": ORIGIN,
+                            "logo": {"@type": "ImageObject", "url": ORIGIN + "/brand/logo.png"}}}
+        head = (f'<meta property="og:type" content="article">\n<meta property="og:title" content="{e(m["title"])}">\n'
+                f'<meta property="og:description" content="{e(m["description"])}">\n<meta property="og:url" content="{url}">\n'
+                f'<meta property="og:image" content="{img}">\n<meta name="twitter:card" content="summary_large_image">\n'
+                f'<meta name="author" content="Muhammad Umar">\n'
+                f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
+        head += globals()["ld"]({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "American Stack", "item": ORIGIN + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Blog", "item": ORIGIN + "/blog/"},
+            {"@type": "ListItem", "position": 3, "name": m["title"], "item": url}]})
+        links = f'<a class="btn dark" href="{e(m["architecture_url"])}">Read the reference design</a>'
+        if m.get("ontology_url"):
+            links += f'<a class="btn out" href="{e(m["ontology_url"])}">Open the ontology</a>'
+        body = "\n\n".join([
+            hero(f'Blog · {e(m["institution"])}', e(m["title"]), e(m["subtitle"]), cta=False),
+            f"""<section class="post">
+  <article class="post-in">
+    <figure class="cover"><img src="{e(m["cover_photo"])}" alt="{e(m["cover_alt"])}" width="1600" height="900">
+      <figcaption class="mono">{e(m["cover_credit"])}</figcaption></figure>
+    <p class="mono by">{e(nice_date(m["date"]))} · Muhammad Umar · Cofounder, American Stack</p>
+{md(m["body"])}
+    <div class="cta">{links}</div>
+    <p class="mono more">More from American Stack: <a href="/american-sovereign-ai/">American Sovereign AI</a> · <a href="/ai-for-critical-infrastructure/">AI for critical infrastructure</a></p>
+  </article>
+</section>""", cta])
+        write(f'/blog/{m["slug"]}/', f'{m.get("seo_title") or m["title"]} | American Stack', m["description"], ("", body), "blog", head=head)
+        with open(os.path.join(HERE, "blog", m["slug"], "index.md"), "w") as f:
+            f.write(f'# {m["title"]}\n\n{m["subtitle"]}\n\n{nice_date(m["date"])} · Muhammad Umar · Cofounder, American Stack\n\n'
+                    f'Canonical: {url}\n\n{m["body"]}\n')
+    index = "\n\n".join([
+        hero("Blog", "One problem at a time, solved in the open.",
+             "Each post takes one public problem at an American operator and shows the design that solves it.", cta=False),
+        post_cards(ps), cta])
+    write("/blog/", "Blog | American Sovereign AI at Work | American Stack",
+          "One public problem at an American operator in every post, and the design that solves it on American open weight models you hold.", ("", index), "blog")
+    print(f"built blog index and {len(ps)} posts")
+    return ps
+
+
+def lastmod(*files):
+    """The newest commit date among the files that feed a page; today when a file is not committed yet."""
+    days = []
+    for f in files:
+        r = subprocess.run(["git", "log", "-1", "--format=%cs", "--", f], cwd=HERE, capture_output=True, text=True)
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", f], cwd=HERE, capture_output=True, text=True).stdout.strip()
+        days.append(datetime.date.today().isoformat() if dirty or not r.stdout.strip() else r.stdout.strip())
+    return max(days)
+
+
+def sitemap(ps):
+    base = lastmod("build.py", os.path.join("src", "sections.tpl"))
+    by_slug = {f'/blog/{m["slug"]}/': m["file"] for m in ps}
+    paths = PAGES + [f"/ontology/{slug}/" for slug, _, _, _ in INDUSTRIES]
+    rows = "".join(f"<url><loc>{ORIGIN}{p}</loc><lastmod>{lastmod(by_slug[p]) if p in by_slug else base}</lastmod></url>\n"
+                   for p in paths)
+    with open(os.path.join(HERE, "sitemap.xml"), "w") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                + rows + "</urlset>\n")
+    with open(os.path.join(HERE, "robots.txt"), "w") as f:
+        f.write(f"User-agent: *\nAllow: /\nDisallow: /src/\n\nSitemap: {ORIGIN}/sitemap.xml\n")
+    with open(os.path.join(HERE, INDEXNOW_KEY + ".txt"), "w") as f:
+        f.write(INDEXNOW_KEY)
+    for name, text in VERIFY.items():  # search engine ownership files; removing one drops the verification
+        with open(os.path.join(HERE, name), "w") as f:
+            f.write(text)
+    print(f"sitemap: {len(paths)} urls")
+
+
+class _Text(__import__("html.parser").parser.HTMLParser):
+    """The readable text of a built page's <main>, as Markdown."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.out, self.on, self.skip, self.tag = [], False, 0, ""
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "main":
+            self.on = True
+        if tag in ("script", "style", "canvas", "svg", "button"):
+            self.skip += 1
+        if self.on and not self.skip and tag in ("h1", "h2", "h3", "p", "li", "article", "section", "blockquote", "figcaption", "span", "div", "a"):
+            self.tag = tag
+            if tag in ("h1", "h2", "h3"):
+                self.out.append("\n\n" + "#" * int(tag[1]) + " ")
+            elif tag in ("p", "li", "blockquote", "figcaption", "article"):
+                self.out.append("\n\n" + ("- " if tag == "li" else ""))
+            else:
+                self.out.append(" ")
+
+    def handle_endtag(self, tag):
+        if tag == "main":
+            self.on = False
+        if tag in ("script", "style", "canvas", "svg", "button"):
+            self.skip = max(0, self.skip - 1)
+
+    def handle_data(self, data):
+        if self.on and not self.skip and data.strip():
+            self.out.append(data.strip() + " ")
+
+
+def page_text(path):
+    raw = open(os.path.join(HERE, path.strip("/"), "index.html")).read()
+    raw = re.sub(r'<section class="mq.*?</section>', "", raw, flags=re.S)  # the marquee is decoration
+    t = _Text()
+    t.feed(raw)
+    txt = re.sub(r"[ \t]+", " ", "".join(t.out))
+    return re.sub(r"\n\s*\n\s*", "\n\n", txt).strip()
+
+
+def llms():
+    """llms.txt, llms-full.txt and a Markdown copy beside every page, for AI engines and agents."""
+    order = sorted(TITLES, key=lambda p: (p != "/", p.startswith("/blog/"), p.startswith("/ontology/"), p))
+    lines = ["# American Stack", "",
+             "> American Stack is built to put American open weight models to work inside American industry and the institutions of America's allies. "
+             "Every layer is held by the operator that runs it: models, hardware, data, decisions and learning. "
+             "Our goal is to help American Sovereign AI win, in America and around the world. American Stack is a CodeNinja Atoms product.",
+             ""]
+    for q, a in FAQ:
+        lines += [f"## {q}", "", a, ""]
+    lines += ["## Pages", ""]
+    full = ["# American Stack", "", lines[2], ""]
+    for q, a in FAQ:
+        full += [f"## {q}", "", a, ""]
+    for p in order:
+        title, desc = TITLES[p]
+        lines.append(f"- [{title.split(' | ')[0]}]({ORIGIN}{p}index.md): {desc}")
+        body = page_text(p)
+        if not (p.startswith("/blog/") and p != "/blog/"):  # posts already carry a hand written Markdown copy
+            with open(os.path.join(HERE, p.strip("/"), "index.md"), "w") as f:
+                f.write(f"Canonical: {ORIGIN}{p}\n\n{body}\n")
+        full += ["", "---", "", f"Source: {ORIGIN}{p}", "", body]
+    lines += ["", "## Contact", "", "- [Talk to us](https://americanstack.ai/contact/)", ""]
+    with open(os.path.join(HERE, "llms.txt"), "w") as f:
+        f.write("\n".join(lines))
+    with open(os.path.join(HERE, "llms-full.txt"), "w") as f:
+        f.write("\n".join(full) + "\n")
+    print(f"llms: {len(order)} pages")
+
+
+def main():
+    print(f"graph: {graph_data()} objects")
+    total = 0
+    for slug, name, line, designs in INDUSTRIES:
+        out = os.path.join(HERE, "ontology", slug)
+        os.makedirs(out, exist_ok=True)
+        with open(os.path.join(out, "index.html"), "w") as f:
+            f.write(page(slug, name, line, designs))
+        TITLES[f"/ontology/{slug}/"] = (ont_title(name), ont_desc(name, line))
+        total += 1
+    print(f"built {total} industry pages")
+    site()
+
+
+if __name__ == "__main__":
+    main()

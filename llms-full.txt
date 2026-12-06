@@ -1,0 +1,5234 @@
+# American Stack
+
+> American Stack is built to put American open weight models to work inside American industry and the institutions of America's allies. Every layer is held by the operator that runs it: models, hardware, data, decisions and learning. Our goal is to help American Sovereign AI win, in America and around the world. American Stack is a CodeNinja Atoms product.
+
+## What is American Stack?
+
+American Stack is an AI platform, built by CodeNinja Atoms, to put American open weight models to work inside American industry and the institutions of America's allies. It gives each operator its own ontology, built by the coding agent Aineko, and AI agents that run on that ontology inside the operator's own walls. Sovereignty is its thesis: the operator holds the models, the hardware, the data, the decisions and what the system learns. Our goal is to help American Sovereign AI win, in America and around the world.
+
+## What does sovereignty mean here?
+
+Control. The operator holds the models, the hardware, the data, the ontology, the decisions, the memory and the skill to change all of it. Nothing it depends on can be switched off, repriced or changed from outside.
+
+## Who is building American Stack?
+
+American Stack is a CodeNinja Atoms product. CodeNinja Atoms is a Middle Eastern American company. Its leadership is Muhammad Umar, Mukhtar Ahmad Baig, Adil Khalil and Ibrar Hussain. Its home is americanstack.ai.
+
+## What is American Sovereign AI?
+
+Open weight models built by American labs, such as gpt-oss from OpenAI, Nemotron from NVIDIA, Llama from Meta and Gemma from Google. An operator can download the weights, run them on its own hardware and inspect them. American Stack is the layer that puts those models to work. American in origin. Controlled by the operator that runs it, in America or in an allied country.
+
+## What does American Stack include?
+
+Four layers: American open weight models, Hyper Ontology, Hyper Pragma for agents and Hyper Engram for memory. Each layer is held by the operator, on hardware it owns. It publishes open reference designs and ontologies for American industry, from power and water to ports, rail, aerospace and semiconductors.
+
+## How can American AI be sovereign for an ally?
+
+America does not need to export its sovereignty. It needs to export the ability for its allies to build their own. An ally runs open weight models of United States origin inside its own perimeter, under its own law, with its own engineers.
+
+
+---
+
+Source: https://americanstack.ai/
+
+American Stack 
+
+# Helping American Sovereign AI win, in America and around the world. 
+
+American open weight models, put to work inside the operations that run the country and its allies. Sovereign for each operator that runs them. 
+
+American open weights. Deployed inside your walls. Request a trial See Aineko work 
+
+Hover the graph · every point is an ontology object Scroll to explore ↓ §01 Sovereignty 
+
+## Sovereignty means control. The operator holds every layer. 
+
+A utility, a port or a depot is sovereign in AI when nothing it depends on can be switched off, repriced or changed from outside. For an American operator that comes to nine things, and American Stack is built so that each one stays with the operator. 
+
+- Models Open weight models of United States origin. The operator holds the weights and can inspect them. 
+
+- Compute Hardware the operator owns, on premises or air gapped where the work requires it. 
+
+- Data Records stay inside the operator's perimeter, in the United States. 
+
+- Meaning The ontology is the operation written down as code the operator owns. Ontology as Code. 
+
+- Decisions Agents act on rules the operator wrote. A named person approves consequential actions, and every action is on the record. 
+
+- Memory and learning What the system learns stays with the operator and improves its own models, in context and in weights. 
+
+- Understanding The operator can read and audit what runs: the ontology, the rules and the record. A model it holds is a model it can study. 
+
+- Talent The operator's own engineers build it and own it, working with coding agents. The capacity stays in the country. 
+
+- Continuity The ontology, the code and the memory belong to the operator. Each model keeps its maker's license, and the operator chooses the model. A better model goes in underneath and everything learned is kept. What American Sovereign AI means The four layers 
+
+The goal · American industry and America's allies 
+
+## Win in America. Win in the world. 
+
+A model wins when the work runs on it. American Stack is the layer that puts American open weight models to work. Sovereign for the operator at home. Sovereign for the ally abroad. American in origin. 
+
+An open model on its own Download Serve Connect Model Govern Evaluate Operate 
+
+Seven jobs stand between the weights and the first decision. 
+
+An open model on American Stack Describe Build Run 
+
+Aineko builds the ontology. Agents run on it. Every step is on the record. 
+
+Win in America 
+
+### American industry on American models 
+
+The goal: utilities, ports, railroads, depots and fabs running on open weight models they hold, on hardware they own. 
+
+Win in the world 
+
+### A stack America's allies can own 
+
+America does not need to export its sovereignty. It needs to export the ability for its allies to build their own. 
+
+In the open 
+
+### Designs anyone can read 
+
+Every reference design is published: what to sense, where each model runs, what the object model holds and who approves every action. 
+
+Meet Aineko 
+
+## Describe your operation. Aineko builds the ontology. 
+
+Aineko is the coding agent inside Hyper Ontology. Tell it how your business works and it writes the objects, the lifecycles and the working application, while your engineers review every step. Everything it writes belongs to you. Hyper Ontology · Mining Safety ✦ Aineko open weights · on premises 
+
+Semantics Modelled Haul Truck, Shovel Loader, Fixed Camera and Maintenance Work Order, and linked each order to the equipment it affects. Meaning Recorded that your teams also say Repair Ticket and Service Order. Kinetics Wrote the lifecycle. Work can only start on an assigned order. Agents Opened the gateway, so other agents follow the same rule. Application Built the application from the ontology. Ready for your review. 
+
+Ask anything or type @ to mention a tab or module Suggest the next module Analyse this app Explain this app 
+
+Maintenance Work Order 
+
+Also known as Repair Ticket Service Order · Domain: Operations and Maintenance workOrderNumber Single line label faultDescription Text orderStatus Choice governed priorityLevel Choice affectedHaulTruck Link → Haul Truck affectedShovelLoader Link → Shovel Loader faultyCamera Link → Fixed Camera 
+
+Lifecycle of a Maintenance Work Order 
+
+The server enforces every move. Nothing else is allowed. unassigned Assign assigned Start Work in_progress Complete completed in_progress Wait for Parts waiting_on_parts Start Work in_progress any open state Cancel cancelled 
+
+Agents read the ontology before they act 
+
+What exists · what it means · what may be called Call Start work on the work order Refused Cannot 'Start Work': orderStatus is 'unassigned', allowed from: assigned, waiting_on_parts Call Assign the work order Done unassigned → assigned Call Start work on the work order Done assigned → in_progress 
+
+Ontology as Code 
+
+Versioned, reviewed and run like everything else your engineers own src/
+ models/ every object
+ modules/ an API per object
+ kinetics/ lifecycle rules
+ validation/ every request
+ mcp/ gateway for agents
+ migrations/
+ seeders/ // kinetics/maintenanceWorkOrder.ts if (order.orderStatus !== 'unassigned' ) {
+ throw badRequest(
+ `Cannot 'Assign': orderStatus is
+ '${order.orderStatus}'`,
+ 'KINETICS_INVALID_TRANSITION');
+}
+return order.update(
+ { orderStatus: 'assigned' }); 
+
+Illustrative session · a mining safety ontology built on Hyper Ontology 
+
+The idea 
+
+What databases are to humans, ontologies are to agents. 
+
+A database stores rows for people who already know what they mean. An ontology holds the meaning itself: the things your business runs on, how they connect and what may be done to them. Give an agent a database and it guesses. Give it an ontology and it resolves. Whoever writes that meaning down owns it. On American Stack, the operator does. How it works Our point of view Ontologies by industry 19 reference designs for the United States 7 industries modelled 278 ontology objects published 19 papers, each with a DOI 
+
+Open research by CodeNinja Atoms. Open papers, open object models, open data. 
+
+For enterprise engineering teams 
+
+## The foundation for your ontology factory. 
+
+Model, build, review and ship the software your operation runs on, with coding agents that work from your ontology. 
+
+01 Control 
+
+### American open weight intelligence 
+
+Control where the system runs, how it learns and which American open weight models it uses. Nothing leaves your perimeter. 
+
+02 Governance 
+
+### Trusted, governed change 
+
+Every action routes to a rule, a model or a person. Every change to the model is reviewed before it reaches the business. 
+
+03 Value 
+
+### Software you own outright 
+
+What your team builds stays an asset on your books: the ontology, the applications and the memory. §02 The platform 
+
+## One agent, one ontology, and everything built on it. 
+
+Each part has its own page. Each is a layer the operator owns. Start with Aineko to watch an ontology being built. The coding agent 
+
+### Aineko → The ontology 
+
+### Hyper Ontology → Agents and memory 
+
+### Pragma and Engram → For your engineers 
+
+### Developers → The four layers 
+
+### The Stack → §03 Point of view 
+
+## Enterprise software is not a coding problem. It is a meaning problem. 
+
+Agents can already write code faster than any team. What they cannot know is what an order, a meter or a work permit means inside your company. That knowledge is the real asset, and today it lives in vendor schemas and in people's heads. Sovereignty over AI includes owning that meaning. 
+
+01 
+
+### Code is no longer the bottleneck. Meaning is. 
+
+The teams that win will be the ones whose agents understand the business they are building for. 
+
+02 
+
+### Agents without an ontology produce more software, not better operations. 
+
+Speed pointed at the wrong model only gets you to the wrong system sooner. 
+
+03 
+
+### The model of your business belongs on your balance sheet. 
+
+It should be an asset your engineers own and improve, never a license you renew. §04 Build, never rent 
+
+## The software you buy was modelled on someone else's business. 
+
+An imported platform arrives with its own idea of an order, a customer and a shift. You pay to bend your company to fit it, then pay again every year to keep it. With coding agents, building your own model is now the cheaper path. Buying a platform American Stack Model The vendor's objects Your objects, your words Ownership A license you renew Ontology as Code, in your repository Talent Their consultants fly in Your engineers, with agents Data Leaves your perimeter Never leaves your walls Models A closed model behind a rented endpoint American open weights on your hardware Learning Stays with the vendor Stays with you and trains your models Change Wait for their roadmap Ship it this week 
+
+§05 · Ontologies by industry 
+
+## An ontology for every industry that runs America. 
+
+Each one starts from a reference design written for an American operation and published in the open: what to sense, where each model runs, what the object model holds and who approves every action. An operator can take the design in house and own what it builds. 
+
+01 · Ontology for 
+
+### Power and Utilities 
+
+The grid as one model, from the substation and the feeder to the evidence an auditor asks for. 
+
+Objects Substation Feeder Feeder segment OT Asset Network Sensor Anomaly Alert Protective relay Engineering workstation Firmware and software version Mapping Site Land Unit Watercourse 
+
+Reference designs Feeder Firewatch → Grid Context Watch → OT vulnerability management at a utility → Baseline vegetation mapping → Open the full ontology → 
+
+02 · Ontology for 
+
+### Water 
+
+Plants, pumps and pipes in one picture, from the well to the permit limit. 
+
+Objects Treatment plant Well Distribution reservoir Pump station Lift station Pressure zone Pump Pipe segment PLC RTU Tag Alarm 
+
+Reference designs A water utility ontology → Open the full ontology → 
+
+03 · Ontology for 
+
+### Ports and Logistics 
+
+Every berth, container, dock and shipment on one model, from the vessel call to the store. 
+
+Objects Berth Navigation channel Subsurface utility layer Vessel Call Container Yard Block Distribution Center Dock Door Yard Trailer Product Lot Pallet 
+
+Reference designs Port Twin → Terminal Pulse → Warehouse Twin Command → A cold chain from plant to store → Carrier exception handling → Open the full ontology → 
+
+04 · Ontology for 
+
+### Rail 
+
+Cars, wheels and detectors read together, days before a stop alarm. 
+
+Objects Commuter car Onboard monitoring module Car system router Digital input channel Analog input channel Active fault Freight Car Locomotive Axle Bearing (Roller Bearing) Wheelset Traction Motor Wayside Detector 
+
+Reference designs Consist Watch → Wayside Trend Watch → Open the full ontology → 
+
+05 · Ontology for 
+
+### Aerospace and Defense 
+
+The hangar, the engine shop and the depot traced from the work order to the part lot. 
+
+Objects Formed structural part Sheet blank Dieless cell Robot arm Engine Customer Workscope Gate Power Pack Vehicle Hull Machine Tool Power Pack Test Cell 
+
+Reference designs Hangar Form Cell → An engine MRO shop floor → Depot Operating Object Model → Open the full ontology → 
+
+06 · Ontology for 
+
+### Energy and Mining 
+
+Pipelines and tailings watched as living objects, with the evidence kept beside every reading. 
+
+Objects Compressor Station Meter Station Pipeline Segment Compressor Unit OT Device Pipeline Controller Embankment Section Raise Instrument Reading Trigger Level Trigger 
+
+Reference designs Pipeline Integrity Watch → Tailings storage facility monitoring → Open the full ontology → 
+
+07 · Ontology for 
+
+### Advanced Manufacturing 
+
+Wafers, tools and test cycles on one model, from the inspection run to the corrective action. 
+
+Objects Wafer Lot Process step Tool Chamber Recipe Test Site Camera Pole Camera Head Underground Fiber Run Safety Gate Operator Booth Display 
+
+Reference designs Wafer defect inspection → Pit Camera Watch → Open the full ontology → 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls. Request a trial See Aineko work
+
+---
+
+Source: https://americanstack.ai/about/
+
+About 
+
+# Helping American Sovereign AI win. 
+
+Our goal is an America where industry runs on open weight models it holds, and a world where America's allies build on a stack they own. §01 In brief 
+
+## What is American Stack? 
+
+American Stack is an AI platform, built by CodeNinja Atoms, to put American open weight models to work inside American industry and the institutions of America's allies. It gives each operator its own ontology, built by the coding agent Aineko, and AI agents that run on that ontology inside the operator's own walls. Sovereignty is its thesis: the operator holds the models, the hardware, the data, the decisions and what the system learns. Our goal is to help American Sovereign AI win, in America and around the world. 
+
+### What does sovereignty mean here? 
+
+Control. The operator holds the models, the hardware, the data, the ontology, the decisions, the memory and the skill to change all of it. Nothing it depends on can be switched off, repriced or changed from outside. 
+
+### Who is building American Stack? 
+
+American Stack is a CodeNinja Atoms product. CodeNinja Atoms is a Middle Eastern American company. Its leadership is Muhammad Umar, Mukhtar Ahmad Baig, Adil Khalil and Ibrar Hussain. Its home is americanstack.ai. 
+
+### What is American Sovereign AI? 
+
+Open weight models built by American labs, such as gpt-oss from OpenAI, Nemotron from NVIDIA, Llama from Meta and Gemma from Google. An operator can download the weights, run them on its own hardware and inspect them. American Stack is the layer that puts those models to work. American in origin. Controlled by the operator that runs it, in America or in an allied country. 
+
+### What does American Stack include? 
+
+Four layers: American open weight models, Hyper Ontology, Hyper Pragma for agents and Hyper Engram for memory. Each layer is held by the operator, on hardware it owns. It publishes open reference designs and ontologies for American industry, from power and water to ports, rail, aerospace and semiconductors. 
+
+### How can American AI be sovereign for an ally? 
+
+America does not need to export its sovereignty. It needs to export the ability for its allies to build their own. An ally runs open weight models of United States origin inside its own perimeter, under its own law, with its own engineers. §02 About 
+
+## About American Stack 
+
+Our mission 
+
+America builds some of the best open weight models in the world. A model wins when the work of a country runs on it, and that takes more than weights. 
+
+It takes the layer above the model: a governed picture of the operation, agents that act on it and memory that learns from every run. That layer is what we build. 
+
+Our mission is to help American Sovereign AI win, in America and around the world. Our goal is an America where industry runs on models it holds, and allies abroad who build on a stack they own. 
+
+Every layer we build is held by the operator that runs it. That is what we mean by sovereign. 
+
+Leadership 
+
+### Muhammad Umar Founder 
+
+Works on Hyper Ontologies, the memory and interpretability layer underneath every deployment. 
+
+### Mukhtar Ahmad Baig Co-Founder and Chief Executive Officer 
+
+Leads the company and its work with governments and enterprises. 
+
+### Adil Khalil Co-Founder and Chief Technology Officer 
+
+Leads the engineering behind the Hyper platform and its sovereign deployments. 
+
+### Ibrar Hussain Co-Founder and Chief Product Officer 
+
+Leads product across the Hyper platform. 
+
+American Stack is a CodeNinja Atoms product. CodeNinja Atoms is a Middle Eastern American company. 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls. Request a trial See Aineko work
+
+---
+
+Source: https://americanstack.ai/agents/
+
+§01 · Agents on your ontology 
+
+# Then put it to work, and let it learn from every run. 
+
+Agents act only through rules the operator wrote, and what they learn stays inside the operator's walls. 
+
+Hyper Pragma 
+
+### Agents that run the operation 
+
+Scheduled agents watch, triage, maintain and audit. Each action routes to a rule, a model or a person, and a judge grades every run in plain words. 
+
+Hyper Engram 
+
+### Memory that trains your models 
+
+Runs, outcomes and corrections become training signal. Many observations compress into one principle. Skills go into the weights, knowledge stays in memory. All of it stays with you. §02 Hyper Pragma 
+
+## Agents that run the operation, on your rules. 
+
+Pragma puts agents on the ontology. They watch, triage, maintain and audit on a schedule. Every action routes to a rule, a model or a person, and a judge grades each run in plain words. Consequential actions wait for a named person, and every action is on the record. §03 Hyper Engram 
+
+## Memory that makes the next run better than the last. 
+
+Engram keeps what the agents learn. Runs, outcomes and corrections become training signal. Many observations compress into one principle. Skills go into the weights, knowledge stays in memory. What the agents learn trains the operator's own models, inside its own walls. §04 Sovereign by design 
+
+## Inside your walls. Under your law. 
+
+American Stack is deployed inside your perimeter by engineers who work beside your team. Nothing about your business is sent to a model you do not control. 
+
+- On premises or air gapped Runs on your servers with no outside connection required. 
+
+- American open weight models Weights of United States origin that you hold and can inspect, never a rented endpoint. 
+
+- Data that stays Records stay inside your perimeter and under the law that governs you. 
+
+- Human approval Consequential actions wait for a named person. 
+
+- A record of every action Who or what did it, on which object, and why. 
+
+- Learning that stays What the system learns trains your own models. Context and weights both improve. 
+
+- Your own engineers Your people build and change it with coding agents, so the capacity stays with you. 
+
+- Yours to keep The ontology, the code and the lessons stay with you. A better model goes in underneath and nothing is lost. 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls. Request a trial See Aineko work
+
+---
+
+Source: https://americanstack.ai/ai-for-allies/
+
+Win in the world 
+
+# A stack America's allies can own. 
+
+America does not need to export its sovereignty. It needs to export the ability for its allies to build their own. Request a trial See Aineko work §01 The logic 
+
+## American in origin. Sovereign for the ally. 
+
+American sovereignty belongs to America. An ally's sovereignty belongs to the ally. What travels is the means: open weight models of United States origin and a stack the ally runs inside its own perimeter, under its own law, with its own engineers. §02 The choice 
+
+## Allied governments will put their work on models they control. The question is whose. 
+
+A ministry or a national enterprise will not place its records in a platform it cannot inspect. It chooses weights it can hold and a stack it can run at home. §03 The policy 
+
+## United States policy is to export the full stack. Applications are one named part. 
+
+The executive order of 23 July 2025 on promoting the export of the American AI technology stack describes a full stack package: hardware, models, security and AI applications for specific use cases. It is Executive Order 14320. Proposals under it must comply with United States export control regimes and end user policies. America's AI Action Plan calls for exporting the full AI technology stack: hardware, models, software, applications and standards. Deployments outside the United States follow United States export control rules. 
+
+The policy documents linked here are public documents of the United States government. American Stack is a private product of CodeNinja Atoms. §04 How 
+
+## American weights. Their walls, their law, their engineers. 
+
+American Stack deploys inside the ally's own perimeter. Local engineers build the ontology with Aineko, and everything the system learns stays in the country. Records stay there too, under its own law. §05 The value 
+
+## A country that builds on American Sovereign AI keeps what it learns. 
+
+The ontology, the agents and the memory belong to the country. When a better American model ships, it goes in underneath and nothing above it is lost. The models 
+
+### American Sovereign AI → Deployed as 
+
+### Four layers → The ontology 
+
+### Hyper Ontology → Agents and memory 
+
+### Pragma and Engram → Start from 
+
+### A reference design → §06 The goal 
+
+## Help American Sovereign AI win, in America and around the world. 
+
+One allied institution at a time, each on a stack it owns and models it controls. 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls. Request a trial See Aineko work
+
+---
+
+Source: https://americanstack.ai/ai-for-critical-infrastructure/
+
+Win in America 
+
+# AI for American critical infrastructure. 
+
+American Stack is built to put an ontology and AI agents inside each utility, port, railroad and depot, on open weight models the operator holds. Request a trial See Aineko work §01 The national interest 
+
+## The systems that run the country need AI their operators control. 
+
+The United States designates 16 critical infrastructure sectors , among them energy, water and wastewater, transportation systems, critical manufacturing and the defense industrial base. America's AI Action Plan says AI used in safety critical applications should be secure by design, robust and resilient. American Stack starts from control: weights the operator holds, hardware it owns, no outside connection required and a record of every action. §02 The current state 
+
+## The operation runs on dozens of systems. No model sees the whole of it. 
+
+A utility, a port or a railroad keeps its assets, its work and its evidence in separate systems of record. A model that cannot read them together cannot help run them. §03 How 
+
+## One model of the operation, built in house. 
+
+Aineko, our coding agent, turns a description of the operation into an ontology: every asset, work order, reading and approval in one governed model. It reads the systems the operator already runs and replaces none of them. The operator's own engineers review every step. §04 The value 
+
+## Agents draft. A named person decides. 
+
+Agents on the ontology rank the risk, draft the work order and assemble the evidence. Every action routes to a rule, a model or a person, and every approval is on the record. Ontology for 
+
+### Power and Utilities → Ontology for 
+
+### Water → Ontology for 
+
+### Ports and Logistics → Ontology for 
+
+### Rail → Built by 
+
+### Aineko → §05 Sovereign by design 
+
+## It runs inside your walls, on American open weights. 
+
+Open weight models of United States origin on hardware you own, air gapped where it needs to be. The records never leave, and what the system learns stays with you. Sovereign by design What sovereignty means §06 The goal 
+
+## Help American Sovereign AI win, in America and around the world. 
+
+Start with one operation and one team. The model wins when the work runs on it, under the operator's control. 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls. Request a trial See Aineko work
+
+---
+
+Source: https://americanstack.ai/aineko/
+
+Aineko · The coding agent 
+
+# Describe your operation. Aineko builds the ontology. 
+
+Aineko is our AI coding agent. It turns a plain description of how you work into a governed ontology and a working application. It works inside your perimeter, and your engineers own what it writes. Request a trial See Aineko work 
+
+Meet Aineko 
+
+## Describe your operation. Aineko builds the ontology. 
+
+Aineko is the coding agent inside Hyper Ontology. Tell it how your business works and it writes the objects, the lifecycles and the working application, while your engineers review every step. Everything it writes belongs to you. Hyper Ontology · Mining Safety ✦ Aineko open weights · on premises 
+
+Semantics Modelled Haul Truck, Shovel Loader, Fixed Camera and Maintenance Work Order, and linked each order to the equipment it affects. Meaning Recorded that your teams also say Repair Ticket and Service Order. Kinetics Wrote the lifecycle. Work can only start on an assigned order. Agents Opened the gateway, so other agents follow the same rule. Application Built the application from the ontology. Ready for your review. 
+
+Ask anything or type @ to mention a tab or module Suggest the next module Analyse this app Explain this app 
+
+Maintenance Work Order 
+
+Also known as Repair Ticket Service Order · Domain: Operations and Maintenance workOrderNumber Single line label faultDescription Text orderStatus Choice governed priorityLevel Choice affectedHaulTruck Link → Haul Truck affectedShovelLoader Link → Shovel Loader faultyCamera Link → Fixed Camera 
+
+Lifecycle of a Maintenance Work Order 
+
+The server enforces every move. Nothing else is allowed. unassigned Assign assigned Start Work in_progress Complete completed in_progress Wait for Parts waiting_on_parts Start Work in_progress any open state Cancel cancelled 
+
+Agents read the ontology before they act 
+
+What exists · what it means · what may be called Call Start work on the work order Refused Cannot 'Start Work': orderStatus is 'unassigned', allowed from: assigned, waiting_on_parts Call Assign the work order Done unassigned → assigned Call Start work on the work order Done assigned → in_progress 
+
+Ontology as Code 
+
+Versioned, reviewed and run like everything else your engineers own src/
+ models/ every object
+ modules/ an API per object
+ kinetics/ lifecycle rules
+ validation/ every request
+ mcp/ gateway for agents
+ migrations/
+ seeders/ // kinetics/maintenanceWorkOrder.ts if (order.orderStatus !== 'unassigned' ) {
+ throw badRequest(
+ `Cannot 'Assign': orderStatus is
+ '${order.orderStatus}'`,
+ 'KINETICS_INVALID_TRANSITION');
+}
+return order.update(
+ { orderStatus: 'assigned' }); 
+
+Illustrative session · a mining safety ontology built on Hyper Ontology §01 Why it matters 
+
+## Your engineers build it. The capacity stays in the country. 
+
+A system built by outside hands leaves with them. Aineko works beside the operator's own engineers, who review every step. The skill to build and change the system stays inside the organization and inside the United States. §02 The factory 
+
+## Build your ontology factory. 
+
+Turn business intent and the systems you already run into validated production software. Agents plan, build and verify. Your team sets the goals and the policies. 
+
+workOrderNumber orderStatus priorityLevel one shared model 
+
+### Collections 
+
+Every object, field and option of your business in one model, with types the whole company shares. 
+
+Repair Ticket Service Order → Maintenance Work Order 
+
+### Agent Semantics 
+
+Plain language meaning and synonyms on every object, so an agent resolves a request and never guesses. 
+
+unassigned assigned in_progress completed 
+
+### Kinetics 
+
+State machines with named transitions. The server refuses any move the lifecycle does not allow. 
+
+Supervisor Maintainer Operator by area 
+
+### Roles and Areas 
+
+Who may see and do what, per object and per part of the business, enforced by the ontology itself. 
+
+on record change on schedule on demand then act 
+
+### Automation 
+
+Workflows that react to events, run on a schedule and act on the ontology without leaving the studio. 
+
+ERD 
+
+### Living Diagram 
+
+See every object and relation as a map. Trace any work order to the machines and people it touches. 
+
+screens services documentation from the model 
+
+### Application Builder 
+
+Built into every ontology. Working applications follow the model, and change when the model changes. 
+
+describe search invoke governed 
+
+### Agent Gateway 
+
+The door agents come through. It tells them what exists and holds them to the same rules as people. 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls. Request a trial See Aineko work
+
+---
+
+Source: https://americanstack.ai/american-sovereign-ai/
+
+American Sovereign AI 
+
+# American Sovereign AI, put to work. 
+
+Open weight models built by American labs, running real operations on an ontology and agents the operator owns. American in origin. Sovereign for the operator. Request a trial See Aineko work §01 What it is 
+
+## Open weight models built in America. Yours to download, run and inspect. 
+
+gpt-oss from OpenAI, Nemotron from NVIDIA, Llama from Meta and Gemma from Google are open weight models. An operator holds the weights, runs them on its own hardware and depends on no endpoint. They are named here as examples of what the stack runs on, each under its maker's license. §02 What sovereignty means 
+
+## Sovereignty means control. The operator holds every layer. 
+
+An operator is sovereign in AI when nothing it depends on can be switched off, repriced or changed from outside. That takes more than a model. It takes the hardware, the data, the meaning, the decisions, the learning and the people. Each is set out below. §03 Models and compute 
+
+## Models you hold, on hardware you own. 
+
+The weights sit on the operator's own servers, on premises or air gapped where the work requires it. The model keeps running whatever happens to a vendor, a price list or a network connection. §04 Data and meaning 
+
+## Your records stay. So does what they mean. 
+
+Records stay inside the operator's perimeter, in the United States. The ontology writes the operation down as code the operator owns: Ontology as Code, in its own repository, in its own words. §05 Decisions 
+
+## Agents act on your rules. A named person decides. 
+
+Agents act only through rules the operator wrote. Consequential actions wait for a named person. Every action is on the record: who or what did it, on which object, and why. §06 Understanding 
+
+## Read what runs. Audit what it did. 
+
+America's AI Action Plan says the inner workings of frontier AI systems are poorly understood, and recommends a program to advance interpretability, control and robustness. Holding the weights is where that work starts. The operator can study the model on its own terms, and can read the ontology, the rules and the record of every action. §07 Memory and learning 
+
+## What the system learns stays with you. 
+
+Runs, outcomes and corrections become training signal for the operator's own models. Context improves and weights improve. The learning is an asset of the operator, kept inside its own walls. §08 Talent and continuity 
+
+## The operator's own engineers build it. Nothing above the model is lost. 
+
+The operator's own engineers build and change the system with coding agents, so the capacity stays in the country. When a better model ships it goes in underneath, and the ontology, the agents and the memory carry on. §09 Why it matters 
+
+## The models the world builds on become its standards. 
+
+America's AI Action Plan of July 2025 says the country needs leading open models founded on American values, and that open weight models "could become global standards in some areas of business and in academic research worldwide". The plan also notes that many businesses and governments hold sensitive data they cannot send to a closed model vendor. 
+
+The policy documents linked here are public documents of the United States government. American Stack is a private product of CodeNinja Atoms. §10 How it wins 
+
+## The weights are the start. The work is the win. 
+
+A model becomes the standard when utilities, ports, railroads and fabs run on it every day. American Stack adds the three layers above the model: the ontology, the agents and the memory. Win in America 
+
+### Critical infrastructure → Win in the world 
+
+### A stack allies can own → Deployed as 
+
+### Four layers → Built by 
+
+### Aineko → Start from 
+
+### A reference design → §11 Sovereign by design 
+
+## It runs inside your walls, on American open weights. 
+
+Open weight models of United States origin on hardware you own, air gapped where it needs to be. The records never leave, and what the system learns stays with you. Sovereign by design What sovereignty means §12 The goal 
+
+## Help American Sovereign AI win, in America and around the world. 
+
+One operator at a time, one problem at a time. The model wins when the work runs on it. 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls. Request a trial See Aineko work
+
+---
+
+Source: https://americanstack.ai/contact/
+
+Request a trial 
+
+# Start with one operation. 
+
+Tell us the organization and the operation you want to run on American open weights. We reply by email and set up a trial. You keep the models, the data and everything the trial builds. §01 Talk to us 
+
+## One short form. A person reads it. 
+
+One operator at a time, one problem at a time, on models you hold. Name Work email Organization Your role Which operation would you like to start with? 
+
+A person reads every request and replies by email. Nothing is published.
+
+---
+
+Source: https://americanstack.ai/developers/
+
+Developers 
+
+# Your engineers build it. Your organization owns it. 
+
+A studio to model in, a repository to review in and a gateway your agents call. Ontology as Code, end to end. The repository is yours, so the ontology and every change to it stay under your control. Request a trial See Aineko work §01 Developers 
+
+## Built for the engineers inside your enterprise. 
+
+Your developers stay in charge. They model in the studio, keep the ontology in their own repository and connect the coding agent they already use. The skill to build and change the system stays with your own people. 
+
+Studio 
+
+### Model it 
+
+Objects, lifecycles, roles and automation in one studio, with a living diagram of the whole business. 
+
+Repository 
+
+### Own it 
+
+Ontology as Code in your own repository. Branch it, review it and release it like everything else. 
+
+Gateway 
+
+### Put agents on it 
+
+A governed gateway lets coding agents read the ontology and act through it, under the same rules as people. Request a trial See Aineko work §02 Integrations 
+
+## Plugs into the systems you already run. 
+
+The ontology sits on top of your systems of record and reads them where they are. Nothing is migrated, and nobody is asked to open another dashboard. Records stay where they are, inside your perimeter. SCADA Historian GIS CMMS LIMS AMI head end Outage management system Work management system Energy management system SIEM Terminal operating system Gate operating system Port Community System Warehouse management system Transportation management system Manufacturing execution system Yield management system Railinc Umler registry 
+
+Sources of record named in the published United States reference designs Watch 
+
+### Aineko at work → Read 
+
+### Ontology as Code → Start from 
+
+### A reference design → 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls. Request a trial See Aineko work
+
+---
+
+Source: https://americanstack.ai/hyper-ontology/
+
+Swipe the drawing → 
+
+## Ontology Product Hyper Ontology Drawing The digital twin of your organization Runs Inside your walls Form Ontology as Code §01 Hyper Ontology 
+
+# Every enterprise already has a twin. It is scattered across a dozen systems and a hundred heads. Hyper Ontology writes it down once. 
+
+Your team describes the business in its own words. Aineko writes it down as Ontology as Code: the meaning, the rules and the actions of your enterprise, held as code in your own repository. Every ontology is code, and every ontology carries its own application builder. The meaning of an American operation stays in the hands of the people who run it. 
+
+OaC · Ontology as Code 
+
+Infrastructure became code, and operations changed for good. Now the meaning of your enterprise becomes code too. 
+
+- Versioned Every change to what a thing means has an author, a review and a history. 
+
+- Tested Lifecycles and rules are checked before they reach the business. 
+
+- Buildable Applications and agents are built from the ontology, never beside it. 
+
+01 Semantics 
+
+### What things are 
+
+Objects, properties and links, in the words your people use. A Repair Ticket and a Service Order become one Maintenance Work Order. 
+
+02 Kinetics 
+
+### What may happen 
+
+Lifecycles and governed actions. The states a thing can be in and the only moves allowed between them, enforced by the server. 
+
+03 Applications 
+
+### What you ship 
+
+Every ontology carries its own application builder. Screens, services and documentation come from the model, so the application never drifts from the meaning. 
+
+04 Agents 
+
+### Who works on it 
+
+Every ontology ships with a gateway that tells agents what exists, what it means and what they are allowed to do. §02 Why it matters 
+
+## Meaning is part of sovereignty. Own it as code. 
+
+An operator that holds its models and rents its schema still depends on someone else's idea of its own work. Hyper Ontology keeps the meaning of the operation in the operator's repository, in the operator's words. §03 Integrations 
+
+## Plugs into the systems you already run. 
+
+The ontology sits on top of your systems of record and reads them where they are. Nothing is migrated, and nobody is asked to open another dashboard. Records stay where they are, inside your perimeter. SCADA Historian GIS CMMS LIMS AMI head end Outage management system Work management system Energy management system SIEM Terminal operating system Gate operating system Port Community System Warehouse management system Transportation management system Manufacturing execution system Yield management system Railinc Umler registry 
+
+Sources of record named in the published United States reference designs Built by 
+
+### Aineko → Put to work by 
+
+### Pragma and Engram → Start from 
+
+### An industry ontology → 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls. Request a trial See Aineko work
+
+---
+
+Source: https://americanstack.ai/stack/
+
+The Stack 
+
+# Four layers. All of them yours. 
+
+American open weight models at the base, the ontology above them, agents on the ontology and memory that learns from every run. Every layer runs on hardware you own, and every layer is yours. §01 The American Stack 
+
+## Open models win when a full stack stands on them. 
+
+A model becomes the standard when real operations run on it. American Stack is four layers that put American open weight models to work, each one running inside your walls. Sovereignty belongs to the whole stack. A model you hold under an application you rent is still a dependency. 
+
+Four layers · one stack 
+
+- 01 Models American open weights served from hardware you control. No endpoint for anyone to switch off, reprice or change. 
+
+- 02 Hyper Ontology The typed model of your enterprise, held as code. The meaning stays in your own repository. 
+
+- 03 Hyper Pragma Agents that build on the ontology and run the operation. A named person approves consequential actions. 
+
+- 04 Hyper Engram Memory and training that improve with every run. What the system learns stays with you. §02 Sovereign by design 
+
+## Inside your walls. Under your law. 
+
+American Stack is deployed inside your perimeter by engineers who work beside your team. Nothing about your business is sent to a model you do not control. 
+
+- On premises or air gapped Runs on your servers with no outside connection required. 
+
+- American open weight models Weights of United States origin that you hold and can inspect, never a rented endpoint. 
+
+- Data that stays Records stay inside your perimeter and under the law that governs you. 
+
+- Human approval Consequential actions wait for a named person. 
+
+- A record of every action Who or what did it, on which object, and why. 
+
+- Learning that stays What the system learns trains your own models. Context and weights both improve. 
+
+- Your own engineers Your people build and change it with coding agents, so the capacity stays with you. 
+
+- Yours to keep The ontology, the code and the lessons stay with you. A better model goes in underneath and nothing is lost. 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls. Request a trial See Aineko work
+
+---
+
+Source: https://americanstack.ai/ontology/advanced-manufacturing/
+
+Ontology for 
+
+# Advanced Manufacturing 
+
+Wafers, tools and test cycles on one model, from the inspection run to the corrective action. Request a trial See Aineko work 
+
+Built on open reference designs for American industry 
+
+Do not start from an empty page. Start from a published reference design for your industry. 
+
+Each design is written so that an American operator can take it in house, build the ontology with its own engineers and run it on open weight models of United States origin that it holds. 2 reference designs 31 objects modelled 25 typed links between them 8 sources of record read §01 Reference design 
+
+## Wafer defect inspection 
+
+Physical AI System Design for Wafer Defect Inspection in the United States. 
+
+16 objects · United States · DOI 10.5281/zenodo.23889770 Read the full design 
+
+material 
+
+### Wafer 
+
+Source: The manufacturing execution system 
+
+- Wafer ID 
+
+- Lot membership 
+
+- Slot 
+
+- Current process step 
+
+- belongs to → Lot 
+
+- carries → Wafer map signature 
+
+material 
+
+### Lot 
+
+Source: The manufacturing execution system 
+
+- Lot ID 
+
+- Product 
+
+- Route 
+
+event 
+
+### Process step 
+
+Source: The manufacturing execution system 
+
+- Step ID 
+
+- Module 
+
+- Sequence number 
+
+asset 
+
+### Tool 
+
+Source: The manufacturing execution system 
+
+- Tool ID 
+
+- Tool type 
+
+- Bay 
+
+asset 
+
+### Chamber 
+
+Source: The equipment data collection system 
+
+- Chamber ID 
+
+- Tool ID 
+
+- Running hours since PM 
+
+- sits in → Tool 
+
+record 
+
+### Recipe 
+
+Source: The manufacturing execution system 
+
+- Recipe ID 
+
+- Step 
+
+- Revision 
+
+event 
+
+### Inspection run 
+
+Source: The inspection tools' own defect databases 
+
+- Run ID 
+
+- Tool 
+
+- Wafer 
+
+- runs on → Tool 
+
+- inspects → Wafer 
+
+- follows → Recipe 
+
+event 
+
+### Defect 
+
+Source: The inspection tools' own defect databases 
+
+- Defect ID 
+
+- Wafer 
+
+- Coordinates 
+
+- found on → Wafer 
+
+- classified as → Defect class 
+
+- confirmed by → Defect review engineer 
+
+record 
+
+### Defect class 
+
+Source: The yield management system 
+
+- Class name 
+
+- Definition 
+
+- Signature examples 
+
+measure 
+
+### Wafer map signature 
+
+Source: The yield management system 
+
+- Signature ID 
+
+- Pattern type 
+
+- measured on → Wafer 
+
+event 
+
+### Excursion 
+
+Source: The yield management system 
+
+- Excursion ID 
+
+- Signature 
+
+- Onset time 
+
+record 
+
+### Hold 
+
+Source: The manufacturing execution system 
+
+- Hold ID 
+
+- Lot 
+
+- Reason 
+
+- holds back → Lot 
+
+record 
+
+### Corrective action 
+
+Source: The yield management system 
+
+- Action ID 
+
+- Cause 
+
+- Owner 
+
+actor 
+
+### Defect review engineer 
+
+- Name 
+
+- Approvals held 
+
+actor 
+
+### Yield engineer 
+
+- Name 
+
+- Approvals held 
+
+- Hold approvals 
+
+- approves → Hold 
+
+actor 
+
+### Process owner 
+
+- Name 
+
+- Module 
+
+- Disposition approvals §02 Reference design 
+
+## Pit Camera Watch 
+
+Pit Camera Watch: An On-Premises Camera Monitoring System for Every Turn, Crossing and Pit Entry on the Test Site. 
+
+15 objects · United States · DOI 10.5281/zenodo.23296077 Read the full design 
+
+site 
+
+### Test Site 
+
+- Turn count 
+
+- Pit access 
+
+- Area 
+
+- Posted speed 
+
+- staffed by → Booth Operator 
+
+- assessed by → Power and Fiber Assessment Package 
+
+asset 
+
+### Camera Pole 
+
+Source: The recorder's configuration under site change control 
+
+- Pole number 
+
+- Voltage class (277/120/24 V) 
+
+- Fiber strand 
+
+asset 
+
+### Camera Head 
+
+Source: The recorder's configuration under site change control 
+
+- ONVIF profile 
+
+- Resolution 
+
+- Mount height Streaming Degraded Offline 
+
+- mounts on → Camera Pole 
+
+- observes → Vehicle Under Test 
+
+- streams over → Underground Fiber Run 
+
+asset 
+
+### Underground Fiber Run 
+
+Source: The recorder's configuration under site change control 
+
+- Strand count 
+
+- NEMA box rating 
+
+- FODP port Installed Tested Damaged Repaired 
+
+- terminates at → Recorder Server 
+
+asset 
+
+### Safety Gate 
+
+Source: The recorder's configuration under site change control 
+
+- Gate id 
+
+- Reaction lag 
+
+- Drop button 
+
+- operated by → Gate Officer 
+
+asset 
+
+### Operator Booth Display 
+
+Source: The recorder's configuration under site change control 
+
+- Display id 
+
+- Layout 
+
+- Assigned views 
+
+system 
+
+### Recorder Server 
+
+Source: The recorder's configuration under site change control 
+
+- Role (primary/failover) 
+
+- HDD 
+
+record 
+
+### 30-Day Footage Archive 
+
+Source: The recorder's configuration under site change control 
+
+- Retention days 
+
+- Role-over rule 
+
+- Export log 
+
+record 
+
+### Incident/Accident Record 
+
+Source: The recorder's configuration under site change control 
+
+- Date 
+
+- Cameras cited 
+
+- Exported clips 
+
+- reviewed by → Safety Office Reviewer 
+
+- cites → Safety Gate 
+
+- links to → 30-Day Footage Archive 
+
+person 
+
+### Booth Operator 
+
+Source: The operator's identity policy 
+
+- Shift 
+
+- Certification 
+
+- Booth position 
+
+- assigned to → Operator Booth Display 
+
+person 
+
+### Gate Officer 
+
+Source: The operator's identity policy 
+
+- Gate assignment 
+
+- Drop authority 
+
+person 
+
+### Safety Office Reviewer 
+
+Source: The operator's identity policy 
+
+- Download authority 
+
+- Review queue 
+
+asset 
+
+### Vehicle Under Test 
+
+Source: The operator's test schedule 
+
+- Vehicle type 
+
+- Test program 
+
+- runs within → Test Cycle 
+
+event 
+
+### Test Cycle 
+
+Source: The operator's test schedule 
+
+- Start time 
+
+- Route 
+
+- Turns exercised Planned Running Aborted Complete 
+
+- recorded in → 30-Day Footage Archive 
+
+document 
+
+### Power and Fiber Assessment Package 
+
+Source: The power and fiber works assessment process, read only 
+
+- Power loads per pole 
+
+- Fiber §03 Systems of record 
+
+## It reads the systems you already run. 
+
+The ontology is a projection of your systems of record, never another copy. The records stay in those systems, under your control. These are the sources the designs above read from. The manufacturing execution system The equipment data collection system The inspection tools' own defect databases The yield management system The recorder's configuration under site change control The operator's identity policy The operator's test schedule The power and fiber works assessment process, read only §04 Other industries 
+
+## An ontology for every industry that runs America. Ontology for 
+
+### Power and Utilities → Ontology for 
+
+### Water → Ontology for 
+
+### Ports and Logistics → Ontology for 
+
+### Rail → Ontology for 
+
+### Aerospace and Defense → Ontology for 
+
+### Energy and Mining → 
+
+Start here 
+
+## Build your advanced manufacturing ontology in house. 
+
+Your engineers build it. Your organization owns it. It runs on models you hold. Request a trial See Aineko work
+
+---
+
+Source: https://americanstack.ai/ontology/aerospace-and-defense/
+
+Ontology for 
+
+# Aerospace and Defense 
+
+The hangar, the engine shop and the depot traced from the work order to the part lot. Request a trial See Aineko work 
+
+Built on open reference designs for American industry 
+
+Do not start from an empty page. Start from a published reference design for your industry. 
+
+Each design is written so that an American operator can take it in house, build the ontology with its own engineers and run it on open weight models of United States origin that it holds. 3 reference designs 43 objects modelled 43 typed links between them 16 sources of record read §01 Reference design 
+
+## Hangar Form Cell 
+
+Hangar Form Cell: Dieless Robotic Sheet Metal From CAD to Certified Part Without Vendor Cloud. 
+
+14 objects · United States · DOI 10.5281/zenodo.23308095 Read the full design 
+
+asset 
+
+### Formed structural part 
+
+- Part number 
+
+- Serial number 
+
+- Alloy and temper 
+
+- Sheet thickness 
+
+- As-built deviation to CAD 
+
+- Formability verdict Blank staged Forming In-process scan Final scan Conforming Nonconforming MRB dispositioned 
+
+- formed from → Sheet blank 
+
+- formed in → Dieless cell 
+
+- defined by → Part CAD model 
+
+- judged by → Formability analysis 
+
+- verified by → In-process metrology scan 
+
+- traced by → Force trace 
+
+- ordered under → Work order 
+
+asset 
+
+### Sheet blank 
+
+- Alloy 
+
+- Temper 
+
+- Thickness 
+
+- Mill certificate reference 
+
+- Lot number 
+
+asset 
+
+### Dieless cell 
+
+- Work envelope X/Y/Z 
+
+- Cell id 
+
+- Power feed 
+
+- Enclosure state 
+
+asset 
+
+### Robot arm 
+
+- Axis count 
+
+- Reach 
+
+- Payload 
+
+- Calibration state 
+
+- Encoder health 
+
+- housed in → Dieless cell 
+
+asset 
+
+### Forming stylus 
+
+- Stylus type 
+
+- Wear count 
+
+- Last assignment 
+
+- mounted on → Robot arm 
+
+record 
+
+### Toolpath program 
+
+- CAD revision 
+
+- Toolpath version 
+
+- Springback compensation passes Draft Released 
+
+- executed in → Dieless cell 
+
+- released by → Facility operator 
+
+document 
+
+### Part CAD model 
+
+Source: CAD import, read only 
+
+- STEP/IGES source file 
+
+- Revision 
+
+- Design authority 
+
+- Tolerance callouts 
+
+record 
+
+### Formability analysis 
+
+- Material verdict 
+
+- Predicted thinning 
+
+- Predicted springback 
+
+- attached to → Part CAD model 
+
+record 
+
+### In-process metrology scan 
+
+- Scan instrument id 
+
+- Calibration state 
+
+- Deviation map against CAD Conforming Out of tolerance 
+
+- scored by → Cell model service 
+
+record 
+
+### Force trace 
+
+- Arm 
+
+- Stylus 
+
+- Peak load 
+
+- Signature residual 
+
+record 
+
+### Work order 
+
+Source: The production systems, read only 
+
+- Work order number 
+
+- Aircraft 
+
+- Due date 
+
+- Priority 
+
+record 
+
+### Nonconformance 
+
+- Disposition 
+
+- Authorised person 
+
+- Evidence pack 
+
+- raised on → Formed structural part 
+
+person 
+
+### Facility operator 
+
+- Training record 
+
+- Task qualification 
+
+- Shift 
+
+system 
+
+### Cell model service 
+
+- Model version 
+
+- Weights hash 
+
+- Thresholds Released Shadow Superseded Rolled back §02 Reference design 
+
+## An engine MRO shop floor 
+
+Industrial AI Reference Architecture for an Engine MRO Shop Floor in the United States. 
+
+15 objects · United States · DOI 10.5281/zenodo.24048571 Read the full design 
+
+asset 
+
+### Engine 
+
+Source: Maintenance and engineering system 
+
+- Serial number 
+
+- Engine type 
+
+- Customer 
+
+- Workscope 
+
+- Promised release date 
+
+- Gate position Inducted Disassembled In repair In assembly In test Released 
+
+- Customer → Customer 
+
+- Workscope → Workscope 
+
+- Gate position → Gate 
+
+actor 
+
+### Customer 
+
+Source: Customer workscope and contract terms 
+
+- Contract terms 
+
+- Promised date 
+
+- Notification preferences 
+
+record 
+
+### Workscope 
+
+Source: Customer workscope and contract terms 
+
+- Scope items 
+
+- Approval status 
+
+- Change history 
+
+record 
+
+### Gate 
+
+Source: Maintenance and engineering system 
+
+- Gate number 
+
+- Planned date 
+
+- Actual date 
+
+- Engine → Engine 
+
+asset 
+
+### Module 
+
+Source: Maintenance and engineering system 
+
+- Module type 
+
+- Parent engine 
+
+- Disposition 
+
+- Parent engine → Engine 
+
+- Disposition → Disposition 
+
+- Repair route → Repair order 
+
+asset 
+
+### Part 
+
+Source: Parts tracking and inventory system 
+
+- Serial number 
+
+- Part number 
+
+- Current location In stock In repair On order Installed 
+
+- Module → Module 
+
+event 
+
+### Inspection finding 
+
+Source: Inspection findings records 
+
+- Finding description 
+
+- Engine manual reference 
+
+- Inspector 
+
+- Engine manual → Engine 
+
+record 
+
+### Disposition 
+
+Source: Inspection findings records 
+
+- Disposition type 
+
+- Approver 
+
+- Basis 
+
+record 
+
+### Repair order 
+
+Source: Vendor repair order system 
+
+- Vendor 
+
+- Part 
+
+- Promised date Open In work Late Closed 
+
+- Vendor → Vendor 
+
+- Part → Part 
+
+actor 
+
+### Vendor 
+
+Source: Vendor repair order system 
+
+- Approved services 
+
+- On-time record 
+
+- Lead times 
+
+record 
+
+### Purchase order 
+
+Source: Material purchasing system 
+
+- Material 
+
+- Quantity 
+
+- Need date 
+
+- Material → Material lot 
+
+asset 
+
+### Material lot 
+
+Source: Parts tracking and inventory system 
+
+- Lot number 
+
+- Condition 
+
+- Certification Quarantined 
+
+record 
+
+### Build slot 
+
+Source: Maintenance and engineering system 
+
+- Engine 
+
+- Slot date 
+
+- Stand 
+
+- Engine → Engine 
+
+event 
+
+### Test 
+
+Source: Test cell data 
+
+- Engine 
+
+- Test cell 
+
+- Parameters 
+
+- Engine → Engine 
+
+- Test cell booking → Build slot 
+
+record 
+
+### Release 
+
+Source: Maintenance and engineering system 
+
+- Engine 
+
+- Return to service date 
+
+- Approving person 
+
+- Engine → Engine §03 Reference design 
+
+## Depot Operating Object Model 
+
+Depot Operating Object Model: Ontologies for Unifying Factory Systems From Test Cell to Part Lot. 
+
+14 objects · United States · DOI 10.5281/zenodo.23570177 Read the full design 
+
+asset 
+
+### Power Pack 
+
+Source: The production control system 
+
+- Power pack serial 
+
+- Engine model 
+
+- Transmission model 
+
+- Vehicle series it returns to 
+
+- Rebuild work order 
+
+- Current shop Received Disassembled In rebuild Awaiting test On test Test failed, returned for rework Passed, released 
+
+- tested on → Power Pack Test Cell 
+
+- returns to → Vehicle Hull 
+
+- records → Test Run 
+
+asset 
+
+### Vehicle Hull 
+
+Source: The production control system 
+
+- Hull serial 
+
+- Vehicle series 
+
+- Hull condition code 
+
+asset 
+
+### Machine Tool 
+
+Source: The maintenance system 
+
+- Machine ID 
+
+- Shop 
+
+- Controller type or analogue 
+
+- instrumented by → Machine Sensor 
+
+asset 
+
+### Power Pack Test Cell 
+
+Source: The test cell's own software 
+
+- Test cell ID 
+
+- Transducer set 
+
+asset 
+
+### Machine Sensor 
+
+Source: The maintenance system 
+
+- Machine ID 
+
+- Gateway 
+
+- Sample rate 
+
+system 
+
+### Edge Gateway 
+
+Source: The on-site edge box 
+
+- Gateway ID 
+
+- Machine group 
+
+- Buffered events 
+
+- Clock offset 
+
+- Last sync 
+
+- carries → Machine Sensor 
+
+record 
+
+### Production Work Order 
+
+Source: The production control system 
+
+- Order number 
+
+- Power pack 
+
+- rebuilds → Power Pack 
+
+- draws → Part Lot 
+
+record 
+
+### Maintenance Work Order 
+
+Source: The maintenance system 
+
+- Work order number 
+
+- Machine Proposed Approved Scheduled In work Complete Declined 
+
+- targets → Machine Tool 
+
+record 
+
+### Schedule Proposal 
+
+Source: The production control system 
+
+- Proposal ID 
+
+- Horizon 
+
+- Machine availability inputs Accepted Modified Declined 
+
+- reorders → Production Work Order 
+
+material 
+
+### Part Lot 
+
+Source: The inventory system 
+
+- Lot number 
+
+- Part number 
+
+- Quantity drawn 
+
+- issued to → Machine Tool 
+
+event 
+
+### Test Run 
+
+Source: The test cell's own software 
+
+- Run ID 
+
+- Power pack serial 
+
+- Scripted cycle profile 
+
+- produces → Run Report 
+
+document 
+
+### Run Report 
+
+Source: The test cell's own software 
+
+- Run ID 
+
+- Open format file reference 
+
+- Parameter table Draft Signed 
+
+- signed by → Operator Role 
+
+actor 
+
+### Operator Role 
+
+Source: The on-site identity service (Keycloak) 
+
+- Role code 
+
+- Shift 
+
+- Qualification 
+
+- Sign-off authority 
+
+measure 
+
+### Condition Indicator 
+
+Source: Computed in the model from the time series store 
+
+- Machine ID 
+
+- Signal (vibration velocity, spindle load) 
+
+- Zone 
+
+- trends against → Machine Tool §04 Systems of record 
+
+## It reads the systems you already run. 
+
+The ontology is a projection of your systems of record, never another copy. The records stay in those systems, under your control. These are the sources the designs above read from. CAD import, read only The production systems, read only Maintenance and engineering system Customer workscope and contract terms Parts tracking and inventory system Inspection findings records Vendor repair order system Material purchasing system Test cell data The production control system The maintenance system The test cell's own software The on-site edge box The inventory system The on-site identity service (Keycloak) Computed in the model from the time series store §05 Other industries 
+
+## An ontology for every industry that runs America. Ontology for 
+
+### Power and Utilities → Ontology for 
+
+### Water → Ontology for 
+
+### Ports and Logistics → Ontology for 
+
+### Rail → Ontology for 
+
+### Energy and Mining → Ontology for 
+
+### Advanced Manufacturing → 
+
+Start here 
+
+## Build your aerospace and defense ontology in house. 
+
+Your engineers build it. Your organization owns it. It runs on models you hold. Request a trial See Aineko work
+
+---
+
+Source: https://americanstack.ai/ontology/energy-and-mining/
+
+Ontology for 
+
+# Energy and Mining 
+
+Pipelines and tailings watched as living objects, with the evidence kept beside every reading. Request a trial See Aineko work 
+
+Built on open reference designs for American industry 
+
+Do not start from an empty page. Start from a published reference design for your industry. 
+
+Each design is written so that an American operator can take it in house, build the ontology with its own engineers and run it on open weight models of United States origin that it holds. 2 reference designs 29 objects modelled 25 typed links between them 12 sources of record read §01 Reference design 
+
+## Pipeline Integrity Watch 
+
+Pipeline Integrity Watch: Leak Detection, Fleet Health and Security Directive Evidence for Every Station. 
+
+14 objects · United States · DOI 10.5281/zenodo.23556374 Read the full design 
+
+site 
+
+### Compressor Station 
+
+Source: CMMS 
+
+- Station number 
+
+- State 
+
+- RTU and PLC generations 
+
+- Backhaul type (leased line, licensed radio, intermittent cellular) 
+
+- Hazardous area classification reference 
+
+- carries → Pipeline Segment 
+
+- hosts → OT Device 
+
+- classified by → Hazardous Area Classification 
+
+- runs → Compressor Unit 
+
+site 
+
+### Meter Station 
+
+Source: Historian 
+
+- Station ID 
+
+- Set pressure 
+
+- Meter run 
+
+- Remote telemetry type 
+
+- on segment → Pipeline Segment 
+
+- reports via → Remote Access Session 
+
+asset 
+
+### Pipeline Segment 
+
+- Segment ID 
+
+- Maximum allowable operating pressure (MAOP) 
+
+- Diameter and wall thickness 
+
+- Class location 
+
+- Inline inspection assessment date 
+
+- High-consequence-area flag 
+
+asset 
+
+### Compressor Unit 
+
+- Unit ID 
+
+- Type (gas turbine, reciprocating engine) 
+
+- Running hours 
+
+- Last overhaul date 
+
+- Vibration and temperature points 
+
+- Mean time between failures 
+
+- opens → Work Order 
+
+asset 
+
+### OT Device 
+
+- Device class (RTU, PLC, gateway, engineering workstation) 
+
+- Vendor and firmware version 
+
+- Address 
+
+- Approved logic fingerprint 
+
+- Last-seen time 
+
+actor 
+
+### Pipeline Controller 
+
+- Shift 
+
+- Qualification 
+
+- Roles in normal, abnormal and emergency conditions 
+
+event 
+
+### Alarm 
+
+Source: Alarm and event stream 
+
+- Tag 
+
+- Setpoint 
+
+- Priority 
+
+- sourced from → Historian 
+
+- escalates to → Leak or Abnormal Operation Event 
+
+event 
+
+### Leak or Abnormal Operation Event 
+
+- Detection method 
+
+- Estimated rate and location 
+
+- CPM alarm record 
+
+- Confirming controller 
+
+- Work order 
+
+- Regulatory report reference Detected Under investigation Confirmed Cleared as non-leak Repaired 
+
+- confirmed by → Pipeline Controller 
+
+- closes with → Work Order 
+
+event 
+
+### Remote Access Session 
+
+- User 
+
+- Origin 
+
+- Window start 
+
+- logged by → OT Device 
+
+record 
+
+### Work Order 
+
+Source: CMMS 
+
+- Work order number 
+
+- Unit or segment 
+
+- Raised by (model or person) 
+
+- Owner 
+
+- Due date 
+
+- held in → CMMS 
+
+record 
+
+### Security Directive Control 
+
+- Directive series and clause 
+
+- Owner 
+
+- Gap statement 
+
+system 
+
+### Historian 
+
+- Retention (one second data for 30 days) 
+
+- Tag count 
+
+system 
+
+### CMMS 
+
+- API endpoint and authentication 
+
+- Equipment master 
+
+document 
+
+### Hazardous Area Classification 
+
+- Station 
+
+- Zone or division §02 Reference design 
+
+## Tailings storage facility monitoring 
+
+Industrial AI Reference Architecture for Tailings Storage Facility Monitoring in the United States. 
+
+15 objects · United States · DOI 10.5281/zenodo.24048569 Read the full design 
+
+asset 
+
+### Embankment Section 
+
+Source: The engineer of record's reports and drawings 
+
+- Section ID 
+
+- Raise stage 
+
+- Crest elevation 
+
+- Beach length 
+
+- Consequence classification 
+
+- raised through → Raise 
+
+event 
+
+### Raise 
+
+Source: The deposition and raise plans 
+
+- Raise number 
+
+- Construction method 
+
+- Date range 
+
+asset 
+
+### Instrument 
+
+Source: The instrumentation data logger network and its historian 
+
+- Tag 
+
+- Type 
+
+- Installation date Commissioned Degraded Offline Retired 
+
+measure 
+
+### Reading 
+
+Source: The instrumentation data logger network and its historian 
+
+- Timestamp 
+
+- Value 
+
+- Unit 
+
+- taken by → Instrument 
+
+record 
+
+### Trigger Level 
+
+Source: The trigger action response plan with its thresholds 
+
+- Parameter 
+
+- Level 
+
+- TARP action set 
+
+event 
+
+### Trigger 
+
+Source: The trigger action response plan with its thresholds 
+
+- Instrument 
+
+- Level crossed 
+
+- Time 
+
+- fires on → Instrument 
+
+- explained by → Pattern Draft 
+
+- confirmed by → Engineer of Record 
+
+record 
+
+### Inspection Observation 
+
+Source: The daily inspection app 
+
+- Date 
+
+- Observer 
+
+- Section 
+
+- recorded on → Embankment Section 
+
+event 
+
+### Deposition Event 
+
+Source: The deposition and raise plans 
+
+- Date 
+
+- Cell or section 
+
+- Volume 
+
+measure 
+
+### Pond Level 
+
+Source: The instrumentation data logger network and its historian 
+
+- Elevation 
+
+- Freeboard 
+
+- Timestamp 
+
+document 
+
+### Radar Survey 
+
+Source: The satellite radar deformation reports 
+
+- Survey date 
+
+- Coverage 
+
+- Deformation map 
+
+- covers → Embankment Section 
+
+record 
+
+### Pattern Draft 
+
+Source: The agents and memory service (a drafted record, not a system of record) 
+
+- Trigger 
+
+- Neighbouring readings cited Drafted Confirmed Rejected 
+
+- drafted for → Trigger 
+
+- cites → Trigger Level 
+
+- cites → Deposition Event 
+
+record 
+
+### Response Draft 
+
+Source: The agents and memory service (a drafted record, not a system of record) 
+
+- TARP actions 
+
+- Inspections to add 
+
+- EOR notice 
+
+document 
+
+### Regulator Submission 
+
+Source: The regulator's correspondence 
+
+- Due date 
+
+- Period covered Filed 
+
+- approved by → Engineer of Record 
+
+actor 
+
+### Engineer of Record 
+
+- Firm 
+
+- Written agreement 
+
+- Review cadence 
+
+system 
+
+### Water Balance Model 
+
+Source: The water balance model 
+
+- Inflows 
+
+- Outflows 
+
+- forecasts → Pond Level §03 Systems of record 
+
+## It reads the systems you already run. 
+
+The ontology is a projection of your systems of record, never another copy. The records stay in those systems, under your control. These are the sources the designs above read from. CMMS Historian Alarm and event stream The engineer of record's reports and drawings The deposition and raise plans The instrumentation data logger network and its historian The trigger action response plan with its thresholds The daily inspection app The satellite radar deformation reports The agents and memory service (a drafted record, not a system of record) The regulator's correspondence The water balance model §04 Other industries 
+
+## An ontology for every industry that runs America. Ontology for 
+
+### Power and Utilities → Ontology for 
+
+### Water → Ontology for 
+
+### Ports and Logistics → Ontology for 
+
+### Rail → Ontology for 
+
+### Aerospace and Defense → Ontology for 
+
+### Advanced Manufacturing → 
+
+Start here 
+
+## Build your energy and mining ontology in house. 
+
+Your engineers build it. Your organization owns it. It runs on models you hold. Request a trial See Aineko work
+
+---
+
+Source: https://americanstack.ai/ontology/ports-and-logistics/
+
+Ontology for 
+
+# Ports and Logistics 
+
+Every berth, container, dock and shipment on one model, from the vessel call to the store. Request a trial See Aineko work 
+
+Built on open reference designs for American industry 
+
+Do not start from an empty page. Start from a published reference design for your industry. 
+
+Each design is written so that an American operator can take it in house, build the ontology with its own engineers and run it on open weight models of United States origin that it holds. 5 reference designs 71 objects modelled 64 typed links between them 40 sources of record read §01 Reference design 
+
+## Port Twin 
+
+Port Twin: One Governed Digital Twin for Every Asset, Feed and Dollar. 
+
+13 objects · United States · DOI 10.5281/zenodo.23126431 Read the full design 
+
+asset 
+
+### Berth 
+
+Source: Port Community System 
+
+- Berth ID 
+
+- Alongside depth 
+
+- Berth window 
+
+- Occupancy state 
+
+- Vessel draft limit Occupied Reserved Available 
+
+- adjoins → Navigation channel 
+
+- receives → Vessel movement record 
+
+- belongs to → Parcel / facility 
+
+asset 
+
+### Navigation channel 
+
+Source: GIS estate 
+
+- Channel name 
+
+- Design depth 
+
+- Vertical datum 
+
+- surveyed by → Bathymetric survey surface 
+
+asset 
+
+### Subsurface utility layer 
+
+Source: GIS estate 
+
+- Utility classification 
+
+- Owner 
+
+- Geometry 
+
+- exposes → Utility gap record 
+
+asset 
+
+### Environmental sensor feed 
+
+Source: Sensor telemetry 
+
+- Parameter (air quality, water, noise) 
+
+- Station 
+
+- Cadence 
+
+- monitors → Berth 
+
+asset 
+
+### Parcel / facility 
+
+Source: GIS estate and the lease register 
+
+- Parcel ID 
+
+- Lease reference 
+
+- Revenue line 
+
+- hosts → Capital project 
+
+- gates at → Truck movement record 
+
+record 
+
+### Bathymetric survey surface 
+
+Source: Survey archive 
+
+- Survey date 
+
+- Vertical datum 
+
+- Coverage 
+
+record 
+
+### Utility gap record 
+
+Source: The twin's own records 
+
+- Utility type 
+
+- Location 
+
+- Gap class (missing, incomplete, conflicting) Open Closed 
+
+- → Berth 
+
+record 
+
+### Capital project 
+
+Source: The finance backbone 
+
+- Project name 
+
+- Project ID 
+
+- Division 
+
+- → Berth 
+
+record 
+
+### Inspection record 
+
+Source: The inspection system 
+
+- Asset reference 
+
+- Inspector 
+
+- Date 
+
+- references → Engineering document 
+
+- → Berth 
+
+event 
+
+### Vessel movement record 
+
+Source: AIS and the Port Community System 
+
+- Vessel identifier 
+
+- Position 
+
+- Timestamp 
+
+event 
+
+### Truck movement record 
+
+Source: Gate system 
+
+- Appointment reference 
+
+- Gate 
+
+- Timestamp 
+
+event 
+
+### PCS message 
+
+Source: Port Community System 
+
+- Message type 
+
+- Origin system 
+
+- Update frequency 
+
+- arrives via → Berth 
+
+document 
+
+### Engineering document 
+
+Source: Document management system 
+
+- Drawing number 
+
+- Revision 
+
+- Media type 
+
+- Map features §02 Reference design 
+
+## Terminal Pulse 
+
+Terminal Pulse: Predicted Truck Turn Time and Live Yard Sight for a Container Terminal. 
+
+12 objects · United States · DOI 10.5281/zenodo.23159331 Read the full design 
+
+event 
+
+### Vessel Call 
+
+Source: Terminal operating system 
+
+- Berth window 
+
+- Discharge order 
+
+- Crane split 
+
+- ETA 
+
+- Move count Planned Alongside Working Complete 
+
+- discharges to → Container 
+
+material 
+
+### Container 
+
+Source: Terminal operating system 
+
+- ISO number 
+
+- Size type 
+
+- Weight 
+
+- Hazard class 
+
+- Seal state In yard In transit On vessel On rail Gate out 
+
+- loads onto → Rail Cut 
+
+site 
+
+### Yard Block 
+
+Source: Terminal operating system 
+
+- Block id 
+
+- Ground slots 
+
+- Stack height 
+
+- Assigned RTG 
+
+- Housekeeping state Open Congested Closed 
+
+- contains → Container 
+
+- assigns → RTG 
+
+asset 
+
+### RTG 
+
+Source: Crane management system (OEM) 
+
+- Unit number 
+
+- Cycle time 
+
+- Fault codes 
+
+- Fuel 
+
+- Running hours Available Assigned Faulted Maintenance 
+
+- lifts → Container 
+
+asset 
+
+### Ship to Shore Crane 
+
+Source: Crane management system (OEM) 
+
+- Crane number 
+
+- Moves per hour 
+
+- Cycle time 
+
+- Fault codes Available Working Faulted Maintenance 
+
+- works → Vessel Call 
+
+event 
+
+### Truck Visit 
+
+Source: Gate operating system 
+
+- Appointment 
+
+- Gate in 
+
+- Gate out 
+
+- OCR reads 
+
+- RFID tag 
+
+- Turn time Appointment made Gate in In yard Gate out No show 
+
+- carries → Container 
+
+- enters through → Gate Lane 
+
+asset 
+
+### Gate Lane 
+
+Source: Gate operating system 
+
+- Lane id 
+
+- OCR portal 
+
+- Queue length 
+
+- Exception type Open Exception hold Closed 
+
+record 
+
+### Rail Cut 
+
+Source: Railroad switch lists 
+
+- Cut id 
+
+- Railroad 
+
+- Cut off time 
+
+- Car count 
+
+- Ramp inventory Planned Loading Made Missed cut off 
+
+asset 
+
+### Reefer Plug 
+
+Source: Reefer monitoring system 
+
+- Plug id 
+
+- Setpoint 
+
+- Supply temp 
+
+- Return temp 
+
+- Power state In range Out of range trending Alarm 
+
+- powers → Container 
+
+person 
+
+### Yard Person 
+
+Source: Access control and TWIC readers 
+
+- TWIC status 
+
+- Zone authority 
+
+- Employer 
+
+- enters → Transfer Zone 
+
+site 
+
+### Transfer Zone 
+
+Source: Terminal operating system 
+
+- Zone geometry 
+
+- Adjacent blocks 
+
+- Pedestrian rule 
+
+- Strobe location Clear Person present Conflict 
+
+record 
+
+### Safety Event 
+
+Source: Incident document system 
+
+- Event type 
+
+- Camera evidence 
+
+- Zone 
+
+- Reported by 
+
+- Disposition Detected Acknowledged Closed 
+
+- occurs in → Transfer Zone §03 Reference design 
+
+## Warehouse Twin Command 
+
+Warehouse Twin Command: Live Slotting, Docks, Yards and Safety Vision for Warehousing and Intralogistics in the United States. 
+
+14 objects · United States · DOI 10.5281/zenodo.23556416 Read the full design 
+
+site 
+
+### Distribution Center 
+
+Source: The WMS site master 
+
+- Square footage 
+
+- Dock door count 
+
+- Shift pattern 
+
+- Camera count 
+
+- WAN link 
+
+- has → Dock Door 
+
+- runs → Shift Lead 
+
+- covers → Camera Zone 
+
+asset 
+
+### Dock Door 
+
+Source: The yard management spreadsheet, until the dock and yard module becomes the yard system of record 
+
+- Door number 
+
+- Assigned trailer 
+
+- Carrier appointment 
+
+- assigned to → Shift Lead 
+
+asset 
+
+### Yard Trailer 
+
+Source: The yard management spreadsheet, until the dock and yard module becomes the yard system of record 
+
+- Trailer number 
+
+- Carrier 
+
+- Contents 
+
+- staged at → Dock Door 
+
+asset 
+
+### Storage Slot 
+
+Source: The warehouse management system 
+
+- Aisle 
+
+- Bay 
+
+- Level 
+
+- feeds → Pick Task 
+
+material 
+
+### SKU 
+
+Source: The warehouse management system 
+
+- Item number 
+
+- Cube 
+
+- Pick velocity 
+
+- travels from → Dock Door 
+
+- feeds → Pick Task 
+
+record 
+
+### Open Order 
+
+Source: The warehouse management system 
+
+- Order number 
+
+- Customer 
+
+- Line count 
+
+record 
+
+### Pick Task 
+
+Source: The warehouse management system 
+
+- Task id 
+
+- Order 
+
+- Slot 
+
+- assigned to → Associate 
+
+person 
+
+### Associate 
+
+Source: The labor management system 
+
+- Employee id 
+
+- Shift 
+
+- Home zone 
+
+record 
+
+### Labor Shift 
+
+Source: The labor management system 
+
+- Date 
+
+- Shift 
+
+- Headcount by zone 
+
+asset 
+
+### Camera Zone 
+
+Source: The video management system 
+
+- Camera id 
+
+- View 
+
+- Zone type 
+
+event 
+
+### Safety Event 
+
+- Event type 
+
+- Zone 
+
+- Camera Detected Under review Confirmed Coaching scheduled Closed Dismissed as false 
+
+- detected by → Camera Zone 
+
+- involves → Associate 
+
+asset 
+
+### Forklift 
+
+- Truck id 
+
+- Truck class 
+
+- Current operator 
+
+person 
+
+### Shift Lead 
+
+- Name 
+
+- Shift 
+
+- Zones owned 
+
+- staffs → Labor Shift 
+
+- owns the shift of → Associate 
+
+record 
+
+### Slotting Recommendation 
+
+- Sku 
+
+- From slot 
+
+- To slot 
+
+- Predicted walking saved 
+
+- Move labor estimate Drafted Approved Executed Realized Expired 
+
+- moves → SKU §04 Reference design 
+
+## A cold chain from plant to store 
+
+Industrial Data Ontology for a Cold Chain From Plant to Store in the United States. 
+
+16 objects · United States · DOI 10.5281/zenodo.24048543 Read the full design 
+
+material 
+
+### Product 
+
+Source: Plant manufacturing execution system 
+
+- Product family 
+
+- Listed food under the traceability rule 
+
+- Temperature range 
+
+- Shelf life 
+
+material 
+
+### Lot 
+
+Source: Plant manufacturing execution system 
+
+- Lot number 
+
+- Production date 
+
+- Transformation event 
+
+asset 
+
+### Pallet 
+
+Source: Warehouse management system 
+
+- License plate number 
+
+- Dock time 
+
+- Storage location In freezer On dock In transit Received 
+
+- docks at → Dock 
+
+- stored at → Location 
+
+- held by → Custodian 
+
+material 
+
+### Case 
+
+Source: Recall and complaint register 
+
+- Case number 
+
+- Complaint text 
+
+- Retailer 
+
+- raised by → Complaint 
+
+- references → Lot 
+
+event 
+
+### Critical tracking event 
+
+Source: Mixed: source system per event 
+
+- Event type (shipping, receiving or transformation) 
+
+- occurs at → Location 
+
+actor 
+
+### Custodian 
+
+- Custodian name 
+
+- Role (plant, cold store, carrier, retailer) 
+
+site 
+
+### Location 
+
+Source: Warehouse management system 
+
+- Site name 
+
+- Custodian 
+
+- Type (plant, cold store, distribution center, store) 
+
+- run by → Custodian 
+
+site 
+
+### Dock 
+
+Source: Warehouse management system 
+
+- Dock door 
+
+- Cold store 
+
+- Dock schedule 
+
+asset 
+
+### Truck 
+
+Source: Transportation management system 
+
+- Carrier 
+
+- Reefer unit 
+
+- Telematics feed 
+
+- reports → Reefer reading 
+
+measure 
+
+### Reefer reading 
+
+Source: Carriers' reefer telematics 
+
+- Temperature 
+
+- Measurement point (ambient, return air, supply air or product simulating) 
+
+event 
+
+### Excursion 
+
+Source: The warehouse dock log or the carriers' reefer telematics 
+
+- Reading reference 
+
+- Direction (warm or cold) 
+
+- Duration 
+
+- exposes → Lot 
+
+record 
+
+### Hold 
+
+Source: Quality hold and release system 
+
+- Hold reason 
+
+- Exposed lots 
+
+- Excursion reference 
+
+- answers → Excursion 
+
+record 
+
+### Release 
+
+Source: Quality hold and release system 
+
+- Release basis 
+
+- Evaluator 
+
+- Date 
+
+record 
+
+### Complaint 
+
+Source: Recall and complaint register 
+
+- Complaint id 
+
+- Case reference 
+
+- Lot 
+
+- references → Lot 
+
+document 
+
+### Receipt 
+
+Source: Retailers' receiving notices 
+
+- Receipt number 
+
+- Retailer 
+
+- Shipment line 
+
+- reports → Case 
+
+record 
+
+### Traceability record 
+
+Source: Produced by the object model itself 
+
+- Lot 
+
+- Full journey events 
+
+- Production time (hours) 
+
+- Requester 
+
+- traces → Lot §05 Reference design 
+
+## Carrier exception handling 
+
+A Self-Improving AI System for Carrier Exception Handling in the United States. 
+
+16 objects · United States · DOI 10.5281/zenodo.24048585 Read the full design 
+
+actor 
+
+### Shipper 
+
+Source: Customer order feeds 
+
+- Shipper account 
+
+- Service agreement 
+
+- Data terms 
+
+- Notification preference 
+
+- Required sign-off level 
+
+record 
+
+### Order 
+
+Source: Customer order feeds 
+
+- Order number 
+
+- Shipper 
+
+- Commodities 
+
+- belongs to → Shipper 
+
+record 
+
+### Shipment 
+
+Source: Transportation management system 
+
+- Shipment ID 
+
+- Load number 
+
+- Mode (truckload or less than truckload) 
+
+- moved by → Carrier 
+
+record 
+
+### Stop 
+
+Source: Transportation management system 
+
+- Sequence 
+
+- Consignee 
+
+- Appointment reference 
+
+- carries → Appointment 
+
+record 
+
+### Appointment 
+
+Source: Appointment scheduling tool 
+
+- Appointment ID 
+
+- Stop 
+
+- Window 
+
+- serves → Stop 
+
+actor 
+
+### Carrier 
+
+Source: Transportation management system 
+
+- MC / DOT number 
+
+- Contract terms 
+
+- Lanes served 
+
+- rated by → Scorecard entry 
+
+actor 
+
+### Driver 
+
+Source: Carrier tracking and visibility platform 
+
+- Carrier 
+
+- Hours of service status 
+
+- Remaining drive time 
+
+- drives for → Carrier 
+
+event 
+
+### Tracking event 
+
+Source: Carrier tracking and visibility platform 
+
+- Timestamp 
+
+- Position 
+
+- Heading and speed 
+
+event 
+
+### Exception 
+
+Source: Email and chat threads 
+
+- Exception type 
+
+- Shipment 
+
+- Raised at 
+
+- Risk band 
+
+- Cascade stops New Triaged Recovery drafted Approved Resolved Became claim 
+
+- raised on → Shipment 
+
+- classed as → Exception type 
+
+- assigned to → Exception coordinator 
+
+vocabulary 
+
+### Exception type 
+
+Source: The design's own governed vocabulary 
+
+- Type code 
+
+- Definition 
+
+- Typical causes 
+
+record 
+
+### Action 
+
+Source: Email and chat threads 
+
+- Draft 
+
+- Approver 
+
+- Sent at Drafted Awaiting approval Approved Sent Acknowledged Declined 
+
+- responds to → Exception 
+
+record 
+
+### Resolution 
+
+Source: Email and chat threads 
+
+- What was done 
+
+- Time from exception Proposed Confirmed Promoted to standing fix 
+
+- confirms → Exception 
+
+record 
+
+### Standing fix 
+
+Source: The design's own governed vocabulary 
+
+- Lane 
+
+- Carrier 
+
+- Consignee 
+
+- binds → Carrier 
+
+record 
+
+### Claim 
+
+Source: Claims system 
+
+- Claim number 
+
+- Shipment 
+
+- Amount 
+
+- settles against → Shipment 
+
+record 
+
+### Scorecard entry 
+
+Source: Carrier scorecards and contracts 
+
+- Carrier 
+
+- Period 
+
+- On time percentage 
+
+actor 
+
+### Exception coordinator 
+
+Source: The design's own governed vocabulary 
+
+- Shift 
+
+- Approval authority §06 Systems of record 
+
+## It reads the systems you already run. 
+
+The ontology is a projection of your systems of record, never another copy. The records stay in those systems, under your control. These are the sources the designs above read from. Port Community System GIS estate Sensor telemetry GIS estate and the lease register Survey archive The twin's own records The finance backbone The inspection system AIS and the Port Community System Gate system Document management system Terminal operating system Crane management system (OEM) Gate operating system Railroad switch lists Reefer monitoring system Access control and TWIC readers Incident document system The WMS site master The yard management spreadsheet, until the dock and yard module becomes the yard system of record The warehouse management system The labor management system The video management system Plant manufacturing execution system Warehouse management system Recall and complaint register Mixed: source system per event Transportation management system Carriers' reefer telematics The warehouse dock log or the carriers' reefer telematics Quality hold and release system Retailers' receiving notices Produced by the object model itself Customer order feeds Appointment scheduling tool Carrier tracking and visibility platform Email and chat threads The design's own governed vocabulary Claims system Carrier scorecards and contracts §07 Other industries 
+
+## An ontology for every industry that runs America. Ontology for 
+
+### Power and Utilities → Ontology for 
+
+### Water → Ontology for 
+
+### Rail → Ontology for 
+
+### Aerospace and Defense → Ontology for 
+
+### Energy and Mining → Ontology for 
+
+### Advanced Manufacturing → 
+
+Start here 
+
+## Build your ports and logistics ontology in house. 
+
+Your engineers build it. Your organization owns it. It runs on models you hold. Request a trial See Aineko work
+
+---
+
+Source: https://americanstack.ai/ontology/power-and-utilities/
+
+Ontology for 
+
+# Power and Utilities 
+
+The grid as one model, from the substation and the feeder to the evidence an auditor asks for. Request a trial See Aineko work 
+
+Built on open reference designs for American industry 
+
+Do not start from an empty page. Start from a published reference design for your industry. 
+
+Each design is written so that an American operator can take it in house, build the ontology with its own engineers and run it on open weight models of United States origin that it holds. 4 reference designs 60 objects modelled 53 typed links between them 35 sources of record read §01 Reference design 
+
+## Feeder Firewatch 
+
+Feeder Firewatch: Live Ignition and Outage Risk for Every Distribution Feeder. 
+
+14 objects · United States · DOI 10.5281/zenodo.23159328 Read the full design 
+
+site 
+
+### Substation 
+
+Source: SCADA 
+
+- Substation ID 
+
+- Feeder count 
+
+- PTZ camera 
+
+- Cellular coverage state 
+
+- supplies → Feeder 
+
+asset 
+
+### Feeder 
+
+Source: GIS 
+
+- Feeder ID 
+
+- Substation 
+
+- Length 
+
+- Wind exposure 
+
+- divides into → Feeder segment 
+
+asset 
+
+### Feeder segment 
+
+Source: GIS 
+
+- Segment ID 
+
+- Feeder ID 
+
+- Conductor span 
+
+- Last inspection date 
+
+- carries → Pole 
+
+asset 
+
+### Pole 
+
+Source: GIS 
+
+- Pole number 
+
+- Pole class 
+
+- Installation year 
+
+- Crossarm condition 
+
+- Inspection photo link Inspected Pending inspection Defect found Replacement scheduled 
+
+- documented by → Pole inspection record 
+
+asset 
+
+### Recloser 
+
+Source: SCADA 
+
+- Recloser ID 
+
+- Feeder segment 
+
+- Fast trip profile state 
+
+- Fault counter Closed Open Locked out Fast trip enabled Fast trip disabled 
+
+- protects → Feeder segment 
+
+asset 
+
+### Meter 
+
+Source: AMI head end 
+
+- Meter number 
+
+- Feeder segment 
+
+- Last 15-minute read 
+
+- Last gasp timestamp Reporting Last gasp Dead Restored 
+
+- monitors → Feeder segment 
+
+record 
+
+### Pole inspection record 
+
+Source: Pole inspection spreadsheet 
+
+- Pole number 
+
+- Inspection date 
+
+- Inspector 
+
+- Defects found 
+
+- Photo reference 
+
+event 
+
+### Outage event 
+
+Source: Outage management system 
+
+- Event ID 
+
+- Affected meters 
+
+- Start time 
+
+- Cause code 
+
+- Restoration time Reported Confirmed Crew assigned Restored 
+
+- → Meter 
+
+measure 
+
+### Feeder segment ignition risk score 
+
+Source: Risk model store 
+
+- Segment ID 
+
+- Score 
+
+- Forecast horizon 
+
+- Contributing signals 
+
+- Model version 
+
+- scores → Feeder segment 
+
+event 
+
+### Red flag warning 
+
+Source: Weather and mesonet subscription 
+
+- Warning ID 
+
+- Counties 
+
+- Wind gust 
+
+- Relative humidity 
+
+- Issue time Issued Expired 
+
+- drives → Feeder segment ignition risk score 
+
+asset 
+
+### Wildfire camera station 
+
+Source: Wildfire camera vendor portal 
+
+- Station ID 
+
+- Structure 
+
+- Bearing coverage 
+
+- Detection events Online Offline Buffering 
+
+- watches → Substation 
+
+actor 
+
+### Field crew 
+
+Source: Work management system 
+
+- Crew ID 
+
+- District 
+
+- AVL position 
+
+- Assigned work orders Available Dispatched On site Cleared 
+
+- works → Work order 
+
+record 
+
+### Work order 
+
+Source: Work management system 
+
+- Order number 
+
+- Asset 
+
+- Priority 
+
+- Crew 
+
+- Approval trail Draft Pending approval Approved Assigned Work done Closed 
+
+record 
+
+### PSPS decision record 
+
+Source: Originates in this design (no upstream system) 
+
+- Feeder segments 
+
+- Recommendation 
+
+- Approving operator 
+
+- Rationale 
+
+- PUCT notification reference Recommended Approved Declined De-energised Re-energised 
+
+- de-energises → Feeder segment §02 Reference design 
+
+## Grid Context Watch 
+
+Grid Context Watch: One system of context for OT Security and NERC CIP Evidence. 
+
+14 objects · United States · DOI 10.5281/zenodo.23157957 Read the full design 
+
+site 
+
+### Substation 
+
+Source: OT monitoring platform inventory (to be created) 
+
+- Substation ID 
+
+- CIP impact rating 
+
+- Electronic security perimeter boundary 
+
+- Sensor count 
+
+- Criticality Not instrumented Sensor commissioned Baseline learning Monitoring 
+
+- holds → OT Asset 
+
+- hosts → Network Sensor 
+
+- owes → CIP Evidence Artefact 
+
+asset 
+
+### OT Asset 
+
+Source: OT monitoring platform inventory 
+
+- IP/MAC address 
+
+- Protocol (DNP3, TASE.2) 
+
+- Vendor model 
+
+- Firmware version 
+
+- Last seen 
+
+- CIP categorization Passively discovered Categorized Unidentified Retired 
+
+- categorizes → CIP Evidence Artefact 
+
+asset 
+
+### Network Sensor 
+
+Source: The procured OT monitoring sensors 
+
+- SPAN/TAP source 
+
+- Capture rate 
+
+- Firmware version 
+
+- Health status Commissioned Learning Monitoring Faulted 
+
+- → OT Asset 
+
+event 
+
+### Anomaly Alert 
+
+Source: OT monitoring platform detection store 
+
+- Detection rule 
+
+- MITRE ATT&CK for ICS technique 
+
+- Associated activity group 
+
+- Affected asset 
+
+- Severity New Triaged Escalated Closed false positive 
+
+- implicates → OT Asset 
+
+- grouped into → Investigation Case 
+
+- raised by → Detection Rule 
+
+record 
+
+### Investigation Case 
+
+Source: The system of context 
+
+- Linked alerts 
+
+- Attached pcap evidence 
+
+- Assigned analyst 
+
+- Playbook applied Open In progress Pending vendor IR Closed 
+
+- locks → Pcap Evidence Record 
+
+record 
+
+### Vulnerability Finding 
+
+Source: OT monitoring platform 
+
+- CVE 
+
+- OT-corrected CVSS score 
+
+- Risk level 
+
+- Affected assets 
+
+- Compensating controls guidance New Open Risk accepted Mitigated Closed Reopened 
+
+- scores → OT Asset 
+
+- assigned to → OT Security Analyst 
+
+record 
+
+### Detection Rule 
+
+Source: OT monitoring platform 
+
+- Signature or heuristic class 
+
+- Protocol scope 
+
+- Threshold 
+
+- Tuning history Draft Tuned Disabled 
+
+- seeded by → Threat Intelligence Item 
+
+document 
+
+### Threat Intelligence Item 
+
+Source: Collective and sector intelligence feeds 
+
+- IOC set 
+
+- TTP mapping 
+
+- Source (vendor, E-ISAC, DOE, INL) 
+
+- Received date Received Evaluated Deployed to platform 
+
+record 
+
+### Pcap Evidence Record 
+
+Source: Sensor capture store 
+
+- Capture file (pcap/pcapng) 
+
+- Sensor of origin 
+
+- Linked case 
+
+- Retention clock Captured Locked to case Retention expired 
+
+document 
+
+### CIP Evidence Artefact 
+
+Source: The system of context 
+
+- Log category 
+
+- CIP standard reference (CIP-007, CIP-008) 
+
+- Retention period 
+
+- Audit reviewer Collected Reviewed Produced to auditor 
+
+person 
+
+### OT Security Analyst 
+
+Source: The operator's directory 
+
+- Role 
+
+- RBAC entitlements 
+
+- Training record 
+
+system 
+
+### SIEM 
+
+Source: SIEM 
+
+- Index set 
+
+- Forwarder health 
+
+- Data volumes 
+
+system 
+
+### Energy management system 
+
+Source: Energy management system 
+
+- Front-end RTU links 
+
+- DNP3 point list 
+
+- Scan settings 
+
+- reports to → OT Asset 
+
+system 
+
+### Substation data platform 
+
+Source: Substation data platform export 
+
+- CSV header export schema 
+
+- Export schedule 
+
+- enriches → OT Asset §03 Reference design 
+
+## OT vulnerability management at a utility 
+
+A Self-Improving AI System for OT Vulnerability Management at a Utility in the United States. 
+
+16 objects · United States · DOI 10.5281/zenodo.24048567 Read the full design 
+
+site 
+
+### Substation 
+
+Source: Asset inventory and configuration baseline system 
+
+- Substation ID 
+
+- Region 
+
+- Asset classes in scope 
+
+- Protective relay count 
+
+- Engineering workstation count 
+
+- houses → Protective relay 
+
+- hosts → Engineering workstation 
+
+asset 
+
+### Protective relay 
+
+Source: Asset inventory and configuration baseline system 
+
+- Asset ID 
+
+- Vendor 
+
+- Model 
+
+- Firmware version 
+
+- Serial number 
+
+- Substation In service Out of service 
+
+- made by → Vendor 
+
+- runs → Firmware and software version 
+
+- waits on → Outage window 
+
+asset 
+
+### Engineering workstation 
+
+Source: Asset inventory and configuration baseline system 
+
+- Asset ID 
+
+- Operating system 
+
+record 
+
+### Firmware and software version 
+
+Source: Asset inventory and configuration baseline system 
+
+- Version string 
+
+- Vendor 
+
+- affected by → Advisory 
+
+record 
+
+### Configuration baseline 
+
+Source: Asset inventory and configuration baseline system 
+
+- Baseline ID 
+
+- Asset or group 
+
+actor 
+
+### Vendor 
+
+Source: Vendors' patch and advisory feeds 
+
+- Vendor name 
+
+- Advisory feed format 
+
+- Notification lead time 
+
+- publishes → Advisory 
+
+document 
+
+### Advisory 
+
+Source: Vendors' patch and advisory feeds 
+
+- Advisory ID 
+
+- Publish date 
+
+- Affected products 
+
+- wakes → Cycle agent 
+
+record 
+
+### Vulnerability 
+
+Source: National vulnerability advisories 
+
+- CVE identifier 
+
+- Severity score 
+
+- Exploit status 
+
+- scores → Advisory 
+
+record 
+
+### Applicability decision 
+
+Source: The design's own record 
+
+- Advisory 
+
+- Affected devices Drafted Confirmed Rejected 
+
+- answers → Advisory 
+
+record 
+
+### Disposition 
+
+Source: The design's own record 
+
+- Apply or mitigate 
+
+- Outage window 
+
+- Mitigation plan Drafted Approved Scheduled Closed 
+
+- books → Outage window 
+
+- raises → Change request 
+
+- evidenced by → Evidence item 
+
+record 
+
+### Change request 
+
+Source: Change management system 
+
+- Change ID 
+
+- Requested by 
+
+- Affected assets 
+
+event 
+
+### Outage window 
+
+Source: Change management system 
+
+- Window start 
+
+- Window end 
+
+- Substation 
+
+record 
+
+### Work order 
+
+Source: Work order system 
+
+- Work order ID 
+
+- Task 
+
+- Asset 
+
+document 
+
+### Evidence item 
+
+Source: Evidence repository for audits 
+
+- Evidence ID 
+
+- Change ID 
+
+- Content hash 
+
+record 
+
+### Auditor question 
+
+Source: Evidence repository for audits 
+
+- Question 
+
+- Asked at 
+
+- Answer 
+
+actor 
+
+### Cycle agent 
+
+Source: The design's own record 
+
+- Agent name (applicability, disposition, evidence) Awaiting confirmation §04 Reference design 
+
+## Baseline vegetation mapping 
+
+Baseline: One Flight of 4 Band Orthoimagery and LiDAR for Vegetation Mapping. 
+
+16 objects · United States · DOI 10.5281/zenodo.23186673 Read the full design 
+
+site 
+
+### Mapping Site 
+
+Source: The operator's ArcGIS Enterprise 
+
+- Mapping boundary geometry 
+
+- 50-meter buffer 
+
+- Area in acres 
+
+- Purpose Acquisition pending Flown Processed Delivered Accepted 
+
+- contains → Land Unit 
+
+- contains → Dam 
+
+site 
+
+### Land Unit 
+
+Source: The operator's ArcGIS Enterprise 
+
+- Unit boundary geometry 
+
+- Class 
+
+- Area 
+
+- Stewardship owner 
+
+- contains → Watercourse 
+
+asset 
+
+### Watercourse 
+
+Source: The operator's ArcGIS Enterprise 
+
+- Alignment 
+
+- Bank vegetation class 
+
+- Identifier 
+
+asset 
+
+### Dam 
+
+Source: The operator's ArcGIS Enterprise 
+
+- Dam structure footprint 
+
+- Operating agency 
+
+- Reservoir pool extent 
+
+- impounds → Watercourse 
+
+event 
+
+### Flight Mission 
+
+Source: The survey firm's flight log 
+
+- Acquisition date 
+
+- Flight window compliance 
+
+- Sun angle 
+
+- Weather conditions 
+
+- Flight lines flown Planned Flown Reflown Aborted 
+
+- flew → 4-Band Aerial Camera System 
+
+- flew → QL1 LiDAR Sensor System 
+
+- positioned → GNSS/IMU Georeferencing Chain 
+
+- acquired → Classified LAS Point Cloud 
+
+- captured → Multispectral Orthoimagery Product 
+
+asset 
+
+### 4-Band Aerial Camera System 
+
+Source: The survey firm 
+
+- Bands R,G,B,NIR 
+
+- Ground sample distance 
+
+- Calibration date 
+
+asset 
+
+### QL1 LiDAR Sensor System 
+
+Source: The survey firm 
+
+- Pulse density setting 
+
+- Scan angle 
+
+- Calibration date 
+
+system 
+
+### GNSS/IMU Georeferencing Chain 
+
+Source: The survey firm 
+
+- Base station placement 
+
+- Correction source 
+
+- Test evidence 
+
+record 
+
+### Multispectral Orthoimagery Product 
+
+Source: The operator's ArcGIS Enterprise 
+
+- Tile scheme 
+
+- Ground sample distance (3-inch) 
+
+- Bands 
+
+- Projection 
+
+record 
+
+### Classified LAS Point Cloud 
+
+Source: The operator's ArcGIS Enterprise 
+
+- LAS 1.4 version 
+
+- Achieved pulse density 
+
+- Classification schema 
+
+- Vertical accuracy 
+
+- produced → Bare-Earth and Highest-Hit DEMs 
+
+record 
+
+### Bare-Earth and Highest-Hit DEMs 
+
+Source: The operator's ArcGIS Enterprise 
+
+- Raster type 
+
+- Cell size 
+
+- Projection 
+
+document 
+
+### QA/QC Accuracy Report 
+
+Source: The survey firm's QA 
+
+- Checkpoints used 
+
+- RMSE by axis 
+
+- Error matrix 
+
+- attests → Multispectral Orthoimagery Product 
+
+- → Classified LAS Point Cloud 
+
+document 
+
+### Professional Services Agreement 
+
+Source: The operator's contract records 
+
+- Term (one year) 
+
+- Task fee table 
+
+- governs → Monthly Itemized Invoice 
+
+document 
+
+### Monthly Itemized Invoice 
+
+Source: The operator's accounts 
+
+- PO number 
+
+- Agreement number 
+
+- Hours by person and rate 
+
+person 
+
+### Contractor Project Manager 
+
+Source: The survey firm 
+
+- Contact information 
+
+- Reporting cadence 
+
+- reports to → Operator Project Manager 
+
+person 
+
+### Operator Project Manager 
+
+Source: The operator's directory 
+
+- Direct reporting line 
+
+- Approval authority §05 Systems of record 
+
+## It reads the systems you already run. 
+
+The ontology is a projection of your systems of record, never another copy. The records stay in those systems, under your control. These are the sources the designs above read from. SCADA GIS AMI head end Pole inspection spreadsheet Outage management system Risk model store Weather and mesonet subscription Wildfire camera vendor portal Work management system Originates in this design (no upstream system) OT monitoring platform inventory (to be created) OT monitoring platform inventory The procured OT monitoring sensors OT monitoring platform detection store The system of context OT monitoring platform Collective and sector intelligence feeds Sensor capture store The operator's directory SIEM Energy management system Substation data platform export Asset inventory and configuration baseline system Vendors' patch and advisory feeds National vulnerability advisories The design's own record Change management system Work order system Evidence repository for audits The operator's ArcGIS Enterprise The survey firm's flight log The survey firm The survey firm's QA The operator's contract records The operator's accounts §06 Other industries 
+
+## An ontology for every industry that runs America. Ontology for 
+
+### Water → Ontology for 
+
+### Ports and Logistics → Ontology for 
+
+### Rail → Ontology for 
+
+### Aerospace and Defense → Ontology for 
+
+### Energy and Mining → Ontology for 
+
+### Advanced Manufacturing → 
+
+Start here 
+
+## Build your power and utilities ontology in house. 
+
+Your engineers build it. Your organization owns it. It runs on models you hold. Request a trial See Aineko work
+
+---
+
+Source: https://americanstack.ai/ontology/rail/
+
+Ontology for 
+
+# Rail 
+
+Cars, wheels and detectors read together, days before a stop alarm. Request a trial See Aineko work 
+
+Built on open reference designs for American industry 
+
+Do not start from an empty page. Start from a published reference design for your industry. 
+
+Each design is written so that an American operator can take it in house, build the ontology with its own engineers and run it on open weight models of United States origin that it holds. 2 reference designs 28 objects modelled 26 typed links between them 9 sources of record read §01 Reference design 
+
+## Consist Watch 
+
+Consist Watch: Executing the Operator's Own Fault Logic Across a 225-Car Commuter Fleet. 
+
+14 objects · United States · DOI 10.5281/zenodo.23365118 Read the full design 
+
+asset 
+
+### Commuter car 
+
+- Car number in the RRD 
+
+- Active cab (F Cab Active / R Cab Active) 
+
+- GPS location from the car system router 
+
+- Vehicle battery voltage (24 to 48 VDC nominal 37.5 V system) 
+
+- In-service status in service removed from service in yard under prototype test 
+
+- monitoring module → Onboard monitoring module 
+
+- car system router → Car system router 
+
+- digital input channel → Digital input channel 
+
+- analog input channel → Analog input channel 
+
+asset 
+
+### Onboard monitoring module 
+
+- Module serial number 
+
+- Enclosure IP62 rating and 8x8x8 inch footprint 
+
+- Firmware version 
+
+- Last telemetry heartbeat 
+
+- Spare or installed state reporting stale failed spare 
+
+asset 
+
+### Car system router 
+
+- Cellular connection state 
+
+- GPS fix quality 
+
+- NAT and port-forwarding configuration 
+
+- M12 X-code ethernet link to the module 
+
+measure 
+
+### Digital input channel 
+
+- Voltage threshold (1 when 24 to 48 VDC, not below 24 VDC) 
+
+- State 0/1 
+
+- Owning car on off 
+
+measure 
+
+### Analog input channel 
+
+- Conditioned value and unit 
+
+- Conditioning performed onboard or externally 
+
+event 
+
+### Active fault 
+
+- Activation time and clear time 
+
+- Severity 
+
+- Car and GPS location at activation active acknowledged cleared resolved 
+
+- produced by → Analog input channel 
+
+- on car → Commuter car 
+
+- logged as → Fault history record 
+
+- notifies through → Alert notification 
+
+record 
+
+### Fault history record 
+
+- Logged fault with values 
+
+- Time fault occurred and time fault cleared 
+
+- Resettable counter value (DBOL, Failed Blower, No Power) 
+
+- Car and subsystem 
+
+record 
+
+### Alert notification 
+
+- Channel (email or text message) 
+
+- Recipient group 
+
+- Severity 
+
+- Sent time and acknowledgement time sent delivered acknowledged escalated 
+
+- sent to → Notification recipient group 
+
+actor 
+
+### Mechanical desk controller 
+
+- Shift 
+
+- Fleet view or single-vehicle view in use 
+
+- User-specific configuration 
+
+- responsible for → Active fault 
+
+- works at → Control center mechanical desk 
+
+person 
+
+### Yard employee 
+
+- Yard 
+
+- Assigned smart device 
+
+- Shift 
+
+- works at → Yard office 
+
+site 
+
+### Control center mechanical desk 
+
+- Fleet-wide active fault view 
+
+- PF&I-style graphical screen 
+
+- Historical data window 
+
+site 
+
+### Yard office 
+
+- Trains in the yard 
+
+- Pre-departure fault checks 
+
+- Smart-device access 
+
+record 
+
+### Slippery rail hotspot 
+
+- GPS location 
+
+- Slip/slide counts from SS1-SS4 across all trains 
+
+- Contributing cars and dates 
+
+- Seasonal trend over 13 months 
+
+- contributing cars → Commuter car 
+
+actor 
+
+### Notification recipient group 
+
+- Severity levels routed 
+
+- Member roles 
+
+- Channels (email, text) §02 Reference design 
+
+## Wayside Trend Watch 
+
+Wayside Trend Watch: Days of Warning Before Any Stop Alarm. 
+
+14 objects · United States · DOI 10.5281/zenodo.23556421 Read the full design 
+
+asset 
+
+### Freight Car 
+
+Source: Railinc Umler registry and the railroad's CMMS master data 
+
+- Reporting mark 
+
+- Car number 
+
+- Owner railroad 
+
+- Home or foreign car 
+
+- Car type 
+
+- Capacity In service Bad ordered Set out Shopped Retired 
+
+- rides on → Wheelset 
+
+asset 
+
+### Locomotive 
+
+Source: The railroad's maintenance system (CMMS/EAM) locomotive master data 
+
+- Road number 
+
+- Model 
+
+- Build year 
+
+asset 
+
+### Axle Bearing (Roller Bearing) 
+
+Source: The railroad's maintenance system (CMMS/EAM) master data, keyed to the serialized component 
+
+- Car or locomotive id 
+
+- Axle position 
+
+asset 
+
+### Wheelset 
+
+Source: The railroad's maintenance system (CMMS/EAM) master data, keyed to the serialized component 
+
+- Car or locomotive id 
+
+- Axle position 
+
+- Wheel diameter 
+
+- paired with → Axle Bearing (Roller Bearing) 
+
+asset 
+
+### Traction Motor 
+
+Source: The railroad's maintenance system (CMMS/EAM) locomotive master data 
+
+- Locomotive id 
+
+- Truck position 
+
+- Install date 
+
+- mounted on → Locomotive 
+
+asset 
+
+### Wayside Detector 
+
+Source: Wayside detector network 
+
+- Subdivision 
+
+- Milepost 
+
+- Scan configuration 
+
+- produced → Detector Reading 
+
+asset 
+
+### Track Segment 
+
+Source: The railroad's track charts 
+
+- Subdivision 
+
+- Milepost range 
+
+- Track class 
+
+- carries → Track Geometry Exception 
+
+- spaces → Detector Reading 
+
+measure 
+
+### Detector Reading 
+
+Source: Wayside detector network 
+
+- Detector 
+
+- Train 
+
+- Car id 
+
+- Axle position 
+
+- Timestamp 
+
+- Ambient temperature 
+
+- taken by → Train 
+
+- measures → Axle Bearing (Roller Bearing) 
+
+- measures → Wheelset 
+
+record 
+
+### Trend Flag 
+
+- Flagged asset 
+
+- Source readings 
+
+- Slope 
+
+- Projected threshold crossing 
+
+- Warning interval against detector spacing 
+
+- Disposition Open Confirmed Dismissed Work order raised 
+
+- flags → Detector Reading 
+
+record 
+
+### Work Order 
+
+Source: Railroad maintenance system (CMMS/EAM) 
+
+- Work order number 
+
+- Asset 
+
+- Fault code 
+
+- resolves → Trend Flag 
+
+record 
+
+### Track Geometry Exception 
+
+Source: Contractor geometry reports, digitized into the pipeline 
+
+- Segment 
+
+- Parameter 
+
+record 
+
+### Rail Flaw Indication 
+
+Source: Contractor rail flaw reports, digitized into the pipeline 
+
+- Segment 
+
+- Milepost 
+
+- Defect type 
+
+record 
+
+### AAR Interchange Record 
+
+Source: Railinc Umler and interchange services (read only) 
+
+- Car 
+
+- Owning railroad 
+
+- files against → Freight Car 
+
+event 
+
+### Train 
+
+Source: Wayside detector network 
+
+- Symbol 
+
+- Date 
+
+- Consist 
+
+- consist → Freight Car §03 Systems of record 
+
+## It reads the systems you already run. 
+
+The ontology is a projection of your systems of record, never another copy. The records stay in those systems, under your control. These are the sources the designs above read from. Railinc Umler registry and the railroad's CMMS master data The railroad's maintenance system (CMMS/EAM) locomotive master data The railroad's maintenance system (CMMS/EAM) master data, keyed to the serialized component Wayside detector network The railroad's track charts Railroad maintenance system (CMMS/EAM) Contractor geometry reports, digitized into the pipeline Contractor rail flaw reports, digitized into the pipeline Railinc Umler and interchange services (read only) §04 Other industries 
+
+## An ontology for every industry that runs America. Ontology for 
+
+### Power and Utilities → Ontology for 
+
+### Water → Ontology for 
+
+### Ports and Logistics → Ontology for 
+
+### Aerospace and Defense → Ontology for 
+
+### Energy and Mining → Ontology for 
+
+### Advanced Manufacturing → 
+
+Start here 
+
+## Build your rail ontology in house. 
+
+Your engineers build it. Your organization owns it. It runs on models you hold. Request a trial See Aineko work
+
+---
+
+Source: https://americanstack.ai/ontology/water/
+
+Ontology for 
+
+# Water 
+
+Plants, pumps and pipes in one picture, from the well to the permit limit. Request a trial See Aineko work 
+
+Built on open reference designs for American industry 
+
+Do not start from an empty page. Start from a published reference design for your industry. 
+
+Each design is written so that an American operator can take it in house, build the ontology with its own engineers and run it on open weight models of United States origin that it holds. 1 reference designs 16 objects modelled 14 typed links between them 5 sources of record read §01 Reference design 
+
+## A water utility ontology 
+
+Industrial Data Ontology for a Water Utility in the United States. 
+
+16 objects · United States · DOI 10.5281/zenodo.23889772 Read the full design 
+
+site 
+
+### Treatment plant 
+
+Source: GIS 
+
+- Plant ID 
+
+- Permit number 
+
+- Service population 
+
+- Process units 
+
+- Distribution zone served 
+
+- held to → Permit limit 
+
+site 
+
+### Well 
+
+Source: GIS 
+
+- Well ID 
+
+- Aquifer 
+
+- Pumping capacity 
+
+site 
+
+### Distribution reservoir 
+
+Source: GIS 
+
+- Reservoir ID 
+
+- Capacity 
+
+- stores for → Pressure zone 
+
+site 
+
+### Pump station 
+
+Source: GIS 
+
+- Station ID 
+
+- Zone served 
+
+- Telemetry path (radio or leased line) 
+
+- feeds → Pressure zone 
+
+- reports through → RTU 
+
+site 
+
+### Lift station 
+
+Source: GIS 
+
+- Station ID 
+
+- Wet well size 
+
+- Force main 
+
+site 
+
+### Pressure zone 
+
+Source: GIS 
+
+- Zone ID 
+
+- Service connections 
+
+- Hydraulic grade 
+
+- served by → Treatment plant 
+
+asset 
+
+### Pump 
+
+Source: CMMS 
+
+- Asset number 
+
+- Tag 
+
+- Duty or standby 
+
+- runs at → Pump station 
+
+- maps to → Tag 
+
+asset 
+
+### Pipe segment 
+
+Source: GIS 
+
+- GIS feature ID 
+
+- Material 
+
+- Diameter 
+
+- carries for → Pressure zone 
+
+asset 
+
+### PLC 
+
+Source: Historian 
+
+- Controller model 
+
+- Original integrator 
+
+- Firmware revision 
+
+asset 
+
+### RTU 
+
+Source: Historian 
+
+- RTU ID 
+
+- Radio channel or leased line 
+
+- Scan rate 
+
+measure 
+
+### Tag 
+
+Source: Historian 
+
+- Tag name 
+
+- Namespace (legacy or new) Unmapped Proposed Confirmed 
+
+- sourced from → RTU 
+
+event 
+
+### Alarm 
+
+Source: Historian 
+
+- Alarm tag 
+
+- Priority 
+
+- Timestamp Active Acknowledged Resolved 
+
+- raised on → Tag 
+
+- attaches to → Pump 
+
+record 
+
+### Work order 
+
+Source: CMMS 
+
+- Work order number 
+
+- Asset number 
+
+- Type 
+
+- opened on → Pump 
+
+record 
+
+### Sampling point 
+
+Source: LIMS 
+
+- Sample point ID 
+
+- Permit 
+
+- Location 
+
+record 
+
+### Lab result 
+
+Source: LIMS 
+
+- Sample ID 
+
+- Parameter 
+
+- Result value 
+
+- compared to → Permit limit 
+
+- linked to → Sampling point 
+
+record 
+
+### Permit limit 
+
+Source: Permit records 
+
+- Permit ID 
+
+- Parameter 
+
+- Limit value §02 Systems of record 
+
+## It reads the systems you already run. 
+
+The ontology is a projection of your systems of record, never another copy. The records stay in those systems, under your control. These are the sources the designs above read from. GIS CMMS Historian LIMS Permit records §03 Other industries 
+
+## An ontology for every industry that runs America. Ontology for 
+
+### Power and Utilities → Ontology for 
+
+### Ports and Logistics → Ontology for 
+
+### Rail → Ontology for 
+
+### Aerospace and Defense → Ontology for 
+
+### Energy and Mining → Ontology for 
+
+### Advanced Manufacturing → 
+
+Start here 
+
+## Build your water ontology in house. 
+
+Your engineers build it. Your organization owns it. It runs on models you hold. Request a trial See Aineko work

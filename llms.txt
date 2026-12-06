@@ -1,0 +1,52 @@
+# American Stack
+
+> American Stack is built to put American open weight models to work inside American industry and the institutions of America's allies. Every layer is held by the operator that runs it: models, hardware, data, decisions and learning. Our goal is to help American Sovereign AI win, in America and around the world. American Stack is a CodeNinja Atoms product.
+
+## What is American Stack?
+
+American Stack is an AI platform, built by CodeNinja Atoms, to put American open weight models to work inside American industry and the institutions of America's allies. It gives each operator its own ontology, built by the coding agent Aineko, and AI agents that run on that ontology inside the operator's own walls. Sovereignty is its thesis: the operator holds the models, the hardware, the data, the decisions and what the system learns. Our goal is to help American Sovereign AI win, in America and around the world.
+
+## What does sovereignty mean here?
+
+Control. The operator holds the models, the hardware, the data, the ontology, the decisions, the memory and the skill to change all of it. Nothing it depends on can be switched off, repriced or changed from outside.
+
+## Who is building American Stack?
+
+American Stack is a CodeNinja Atoms product. CodeNinja Atoms is a Middle Eastern American company. Its leadership is Muhammad Umar, Mukhtar Ahmad Baig, Adil Khalil and Ibrar Hussain. Its home is americanstack.ai.
+
+## What is American Sovereign AI?
+
+Open weight models built by American labs, such as gpt-oss from OpenAI, Nemotron from NVIDIA, Llama from Meta and Gemma from Google. An operator can download the weights, run them on its own hardware and inspect them. American Stack is the layer that puts those models to work. American in origin. Controlled by the operator that runs it, in America or in an allied country.
+
+## What does American Stack include?
+
+Four layers: American open weight models, Hyper Ontology, Hyper Pragma for agents and Hyper Engram for memory. Each layer is held by the operator, on hardware it owns. It publishes open reference designs and ontologies for American industry, from power and water to ports, rail, aerospace and semiconductors.
+
+## How can American AI be sovereign for an ally?
+
+America does not need to export its sovereignty. It needs to export the ability for its allies to build their own. An ally runs open weight models of United States origin inside its own perimeter, under its own law, with its own engineers.
+
+## Pages
+
+- [American Stack](https://americanstack.ai/index.md): American Stack is built to put American open weight models to work inside American industry and allied institutions, on an ontology and agents you own.
+- [About American Stack](https://americanstack.ai/about/index.md): About American Stack, built by CodeNinja Atoms to help American Sovereign AI win: in American industry at home and with America's allies around the world.
+- [Agents](https://americanstack.ai/agents/index.md): Hyper Pragma runs AI agents on your ontology with a named person approving each action. Hyper Engram remembers what they learn, inside your own walls.
+- [A Stack America's Allies Can Own](https://americanstack.ai/ai-for-allies/index.md): A stack for America's allies to build their own AI on American open weight models: their walls, their law, their engineers, their ownership.
+- [AI for Critical Infrastructure in America](https://americanstack.ai/ai-for-critical-infrastructure/index.md): AI for American critical infrastructure: an ontology and agents inside each utility, port and railroad, on open weight models of United States origin.
+- [Aineko](https://americanstack.ai/aineko/index.md): Aineko is the AI coding agent of American Stack. It turns a description of your operation into a governed ontology and a working application you own.
+- [American Sovereign AI](https://americanstack.ai/american-sovereign-ai/index.md): American Sovereign AI is open weight models built by American labs. American Stack adds the ontology, agents and memory that put them to work.
+- [Request a Trial](https://americanstack.ai/contact/index.md): Request a trial of American Stack for one operation, on American open weight models inside your own walls. One short form, read by a person, answered by email.
+- [Developers](https://americanstack.ai/developers/index.md): The studio, the repository and the gateway your engineers use to build ontologies in house. Ontology as Code on American open weight models, owned by you.
+- [Enterprise Ontology on American Sovereign AI](https://americanstack.ai/hyper-ontology/index.md): Hyper Ontology is the enterprise ontology of American Stack: semantics, kinetics, applications and agents on American open weight models. Ontology as Code.
+- [The Stack](https://americanstack.ai/stack/index.md): American open weight models, Hyper Ontology, Hyper Pragma and Hyper Engram. Four layers, deployed inside your walls and owned by you.
+- [Ontology for Advanced Manufacturing in America](https://americanstack.ai/ontology/advanced-manufacturing/index.md): An ontology for advanced manufacturing in the United States. Wafers, tools and test cycles on one model, from the inspection run to the corrective action.
+- [Ontology for Aerospace and Defense in America](https://americanstack.ai/ontology/aerospace-and-defense/index.md): An ontology for aerospace and defense in the United States. The hangar, the engine shop and the depot traced from the work order to the part lot.
+- [Ontology for Energy and Mining in the United States](https://americanstack.ai/ontology/energy-and-mining/index.md): An ontology for energy and mining in the United States. Pipelines and tailings watched as living objects, with the evidence kept beside every reading.
+- [Ontology for Ports and Logistics in the United States](https://americanstack.ai/ontology/ports-and-logistics/index.md): An ontology for ports and logistics in the United States. Every berth, container, dock and shipment on one model, from the vessel call to the store.
+- [Ontology for Power and Utilities in the United States](https://americanstack.ai/ontology/power-and-utilities/index.md): An ontology for power and utilities in the United States. The grid as one model, from the substation and the feeder to the evidence an auditor asks for.
+- [Ontology for Rail in the United States](https://americanstack.ai/ontology/rail/index.md): An ontology for rail in the United States. Cars, wheels and detectors read together, days before a stop alarm. Owned by the operator.
+- [Ontology for Water in the United States](https://americanstack.ai/ontology/water/index.md): An ontology for water in the United States. Plants, pumps and pipes in one picture, from the well to the permit limit. Owned by the operator.
+
+## Contact
+
+- [Talk to us](https://americanstack.ai/contact/)
