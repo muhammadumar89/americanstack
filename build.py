@@ -313,7 +313,7 @@ HEAD = """<!doctype html>
 TITLES = {}  # path -> (title, description), for llms.txt
 OG_IMAGE = "https://americanstack.ai/brand/og.png"
 # Google Analytics 4: americanstack.ai needs its own property. Empty until one exists; never another site's id.
-GA_ID = ""
+GA_ID = "G-1J2YRZ6MNV"
 GA = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>\n'
       "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}"
       f"gtag('js',new Date());gtag('config','{GA_ID}')</script>\n") if GA_ID else ""
@@ -361,6 +361,20 @@ def faq_section():
 
 FAQ_LD = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
+
+
+# Plain answers on the page that owns the country's sovereign AI term (6 Dec 2026). Additions only; nothing above is rewritten.
+SOV_QA = [('What is American sovereign AI?', "American sovereign AI is AI built on open weight models from American labs that the operator holds and runs itself. The weights sit on the operator's own hardware in the United States, the records stay inside its perimeter, and nothing it depends on can be switched off, repriced or changed from outside."), ('Why does sovereign AI matter for America?', 'The models the world builds on become its standards. When American utilities, ports, railroads and fabs run on American open weight models every day, those models win at home, and allies can build their own stacks on the same foundation.'), ('How does an American operator build sovereign AI?', "It starts with one operation and one team. Aineko, our coding agent, builds the ontology with the operator's own engineers. Agents act on rules the operator wrote, a named person decides, and the system runs on premises or air gapped where the work requires it."), ('How does American sovereign AI help allies?', 'America does not need to export its sovereignty. It needs to export the ability for its allies to build their own. American Stack gives an ally the same four layers on American open weight models, held inside its own borders.')]
+
+
+def sov_qa():
+    rest = "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in SOV_QA[1:])
+    return sec("In brief", 'American sovereign AI, <em>in plain answers.</em>', e(SOV_QA[0][1]), extra=f'<div class="faq" data-after>{rest}</div>', sid="answers")
+
+
+def sov_head():
+    return globals()["ld"]({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in SOV_QA]})
 
 
 def meta_tags(path, title, desc, image=OG_IMAGE, kind="website"):
@@ -689,11 +703,12 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
               sec("How it wins", "The weights are the start. <em>The work is the win.</em>",
                   "A model becomes the standard when utilities, ports, railroads and fabs run on it every day. "
                   "American Stack adds the three layers above the model: the ontology, the agents and the memory."),
+              sov_qa(),
               cards([("/ai-for-critical-infrastructure/", "Win in America", "Critical infrastructure"),
                      ("/ai-for-allies/", "Win in the world", "A stack allies can own"),
                      ("/stack/", "Deployed as", "Four layers"), ("/aineko/", "Built by", "Aineko"),
                      ("/#industries", "Start from", "A reference design")]),
-              sovereign, goal, cta])), "american-sovereign-ai")
+              sovereign, goal, cta])), "american-sovereign-ai", head=sov_head())
     write("/ai-for-critical-infrastructure/", "AI for Critical Infrastructure in America | American Stack",
           "AI for American critical infrastructure: an ontology and agents inside each utility, port and railroad, on open weight models of United States origin.",
           ("", "\n\n".join([

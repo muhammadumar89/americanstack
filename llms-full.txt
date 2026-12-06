@@ -685,7 +685,23 @@ The policy documents linked here are public documents of the United States gover
 
 ## The weights are the start. The work is the win. 
 
-A model becomes the standard when utilities, ports, railroads and fabs run on it every day. American Stack adds the three layers above the model: the ontology, the agents and the memory. Win in America 
+A model becomes the standard when utilities, ports, railroads and fabs run on it every day. American Stack adds the three layers above the model: the ontology, the agents and the memory. §11 In brief 
+
+## American sovereign AI, in plain answers. 
+
+American sovereign AI is AI built on open weight models from American labs that the operator holds and runs itself. The weights sit on the operator's own hardware in the United States, the records stay inside its perimeter, and nothing it depends on can be switched off, repriced or changed from outside. 
+
+### Why does sovereign AI matter for America? 
+
+The models the world builds on become its standards. When American utilities, ports, railroads and fabs run on American open weight models every day, those models win at home, and allies can build their own stacks on the same foundation. 
+
+### How does an American operator build sovereign AI? 
+
+It starts with one operation and one team. Aineko, our coding agent, builds the ontology with the operator's own engineers. Agents act on rules the operator wrote, a named person decides, and the system runs on premises or air gapped where the work requires it. 
+
+### How does American sovereign AI help allies? 
+
+America does not need to export its sovereignty. It needs to export the ability for its allies to build their own. American Stack gives an ally the same four layers on American open weight models, held inside its own borders. Win in America 
 
 ### Critical infrastructure → Win in the world 
 
@@ -695,11 +711,11 @@ A model becomes the standard when utilities, ports, railroads and fabs run on it
 
 ### Aineko → Start from 
 
-### A reference design → §11 Sovereign by design 
+### A reference design → §12 Sovereign by design 
 
 ## It runs inside your walls, on American open weights. 
 
-Open weight models of United States origin on hardware you own, air gapped where it needs to be. The records never leave, and what the system learns stays with you. Sovereign by design What sovereignty means §12 The goal 
+Open weight models of United States origin on hardware you own, air gapped where it needs to be. The records never leave, and what the system learns stays with you. Sovereign by design What sovereignty means §13 The goal 
 
 ## Help American Sovereign AI win, in America and around the world. 
 
