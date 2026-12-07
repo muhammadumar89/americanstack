@@ -26,6 +26,10 @@ Open weight models built by American labs, such as gpt-oss from OpenAI, Nemotron
 
 Four layers: American open weight models, Hyper Ontology, Hyper Pragma for agents and Hyper Engram for memory. Each layer is held by the operator, on hardware it owns. It publishes open reference designs and ontologies for American industry, from power and water to ports, rail, aerospace and semiconductors. 
 
+### Is American Stack the American AI Stack? 
+
+Yes. American Stack is the American AI Stack: the four layers an American operator holds to run American open weight models on its own work, inside its own walls. People search for it as American Stack or the American AI Stack; both name the same product at americanstack.ai. 
+
 ### How can American AI be sovereign for an ally? 
 
 America does not need to export its sovereignty. It needs to export the ability for its allies to build their own. An ally runs open weight models of United States origin inside its own perimeter, under its own law, with its own engineers. §02 About 

@@ -323,7 +323,7 @@ GA_ID = "G-1J2YRZ6MNV"
 GA = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>\n'
       "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}"
       f"gtag('js',new Date());gtag('config','{GA_ID}')</script>\n") if GA_ID else ""
-ORG = {"@type": "Organization", "@id": "https://americanstack.ai/#org", "name": "American Stack",
+ORG = {"@type": "Organization", "@id": "https://americanstack.ai/#org", "name": "American Stack", "alternateName": ["American AI Stack", "The American AI Stack"],
        "url": "https://americanstack.ai/", "logo": "https://americanstack.ai/brand/logo.png",
        "description": "American Stack is an AI platform, built by CodeNinja Atoms, to put American open weight models to work inside American industry and the institutions of America's allies. Sovereignty is its thesis: the operator holds the models, the hardware, the data, the decisions and what the system learns.",
        "sameAs": ["https://codeatoms.ai"],
@@ -354,6 +354,9 @@ FAQ = [
      "Four layers: American open weight models, Hyper Ontology, Hyper Pragma for agents and Hyper Engram for memory. "
      "Each layer is held by the operator, on hardware it owns. "
      "It publishes open reference designs and ontologies for American industry, from power and water to ports, rail, aerospace and semiconductors."),
+    ("Is American Stack the American AI Stack?",
+     "Yes. American Stack is the American AI Stack: the four layers an American operator holds to run American open weight models on its own work, inside its own walls. "
+     "People search for it as American Stack or the American AI Stack; both name the same product at americanstack.ai."),
     ("How can American AI be sovereign for an ally?",
      "America does not need to export its sovereignty. It needs to export the ability for its allies to build their own. "
      "An ally runs open weight models of United States origin inside its own perimeter, under its own law, with its own engineers."),
@@ -571,7 +574,7 @@ def site():
               + post_cards(newest)) if newest else ""
     home = "\n\n".join(x for x in [B["HERO"], marquee(), B["SOVEREIGNTY"], B["PUBLIC SECTOR"], B["AINEKO"], B["STATEMENT"], B["FOUNDATION"], products,
                                     B["POINT OF VIEW"], B["BUILD NOT BUY"], marquee(True), latest, B["INDUSTRIES"], cta] if x)
-    write("/", "American Stack | Helping American Sovereign AI Win",
+    write("/", "American Stack | The American AI Stack, Helping Sovereign AI Win",
           "American Stack is built to put American open weight models to work inside American industry and allied institutions, "
           "on an ontology and agents you own.", (announce, home), cls="", graph=True)
 
