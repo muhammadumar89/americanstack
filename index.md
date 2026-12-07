@@ -176,9 +176,17 @@ It should be an asset your engineers own and improve, never a license you renew.
 
 ## The software you buy was modelled on someone else's business. 
 
-An imported platform arrives with its own idea of an order, a customer and a shift. You pay to bend your company to fit it, then pay again every year to keep it. With coding agents, building your own model is now the cheaper path. Buying a platform American Stack Model The vendor's objects Your objects, your words Ownership A license you renew Ontology as Code, in your repository Talent Their consultants fly in Your engineers, with agents Data Leaves your perimeter Never leaves your walls Models A closed model behind a rented endpoint American open weights on your hardware Learning Stays with the vendor Stays with you and trains your models Change Wait for their roadmap Ship it this week 
+An imported platform arrives with its own idea of an order, a customer and a shift. You pay to bend your company to fit it, then pay again every year to keep it. With coding agents, building your own model is now the cheaper path. Buying a platform American Stack Model The vendor's objects Your objects, your words Ownership A license you renew Ontology as Code, in your repository Talent Their consultants fly in Your engineers, with agents Data Leaves your perimeter Never leaves your walls Models A closed model behind a rented endpoint American open weights on your hardware Learning Stays with the vendor Stays with you and trains your models Change Wait for their roadmap Ship it this week §05 From the blog 
 
-§05 · Ontologies by industry 
+## One problem at a time, solved in the open. 
+
+Each post takes one public problem at an American operator and shows the design that solves it. Read the blog 7 December 2026 · Food supply chain 
+
+### Find the ingredient: American sovereign AI for outbreak traceback 
+
+An outbreak sickened 51 people and the ingredient was never found. Sovereign AI lets each company trace its own batches on American open weight models. → 
+
+§06 · Ontologies by industry 
 
 ## An ontology for every industry that runs America. 
 

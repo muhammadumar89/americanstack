@@ -46,6 +46,8 @@ America does not need to export its sovereignty. It needs to export the ability 
 - [Ontology for Power and Utilities in the United States](https://americanstack.ai/ontology/power-and-utilities/index.md): An ontology for power and utilities in the United States. The grid as one model, from the substation and the feeder to the evidence an auditor asks for.
 - [Ontology for Rail in the United States](https://americanstack.ai/ontology/rail/index.md): An ontology for rail in the United States. Cars, wheels and detectors read together, days before a stop alarm. Owned by the operator.
 - [Ontology for Water in the United States](https://americanstack.ai/ontology/water/index.md): An ontology for water in the United States. Plants, pumps and pipes in one picture, from the well to the permit limit. Owned by the operator.
+- [Blog](https://americanstack.ai/blog/index.md): One public problem at an American operator in every post, and the design that solves it on American open weight models you hold.
+- [American Sovereign AI for Outbreak Traceback](https://americanstack.ai/blog/outbreak-traceback-us/index.md): An outbreak sickened 51 people and the ingredient was never found. Sovereign AI lets each company trace its own batches on American open weight models.
 
 ## Contact
 

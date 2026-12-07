@@ -207,9 +207,17 @@ It should be an asset your engineers own and improve, never a license you renew.
 
 ## The software you buy was modelled on someone else's business. 
 
-An imported platform arrives with its own idea of an order, a customer and a shift. You pay to bend your company to fit it, then pay again every year to keep it. With coding agents, building your own model is now the cheaper path. Buying a platform American Stack Model The vendor's objects Your objects, your words Ownership A license you renew Ontology as Code, in your repository Talent Their consultants fly in Your engineers, with agents Data Leaves your perimeter Never leaves your walls Models A closed model behind a rented endpoint American open weights on your hardware Learning Stays with the vendor Stays with you and trains your models Change Wait for their roadmap Ship it this week 
+An imported platform arrives with its own idea of an order, a customer and a shift. You pay to bend your company to fit it, then pay again every year to keep it. With coding agents, building your own model is now the cheaper path. Buying a platform American Stack Model The vendor's objects Your objects, your words Ownership A license you renew Ontology as Code, in your repository Talent Their consultants fly in Your engineers, with agents Data Leaves your perimeter Never leaves your walls Models A closed model behind a rented endpoint American open weights on your hardware Learning Stays with the vendor Stays with you and trains your models Change Wait for their roadmap Ship it this week §05 From the blog 
 
-§05 · Ontologies by industry 
+## One problem at a time, solved in the open. 
+
+Each post takes one public problem at an American operator and shows the design that solves it. Read the blog 7 December 2026 · Food supply chain 
+
+### Find the ingredient: American sovereign AI for outbreak traceback 
+
+An outbreak sickened 51 people and the ingredient was never found. Sovereign AI lets each company trace its own batches on American open weight models. → 
+
+§06 · Ontologies by industry 
 
 ## An ontology for every industry that runs America. 
 
@@ -5248,3 +5256,107 @@ Start here
 ## Build your water ontology in house. 
 
 Your engineers build it. Your organization owns it. It runs on models you hold. Request a trial See Aineko work
+
+---
+
+Source: https://americanstack.ai/blog/
+
+Blog 
+
+# One problem at a time, solved in the open. 
+
+Each post takes one public problem at an American operator and shows the design that solves it. 7 December 2026 · Food supply chain 
+
+### Find the ingredient: American sovereign AI for outbreak traceback 
+
+An outbreak sickened 51 people and the ingredient was never found. Sovereign AI lets each company trace its own batches on American open weight models. → 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls. Request a trial See Aineko work
+
+---
+
+Source: https://americanstack.ai/blog/outbreak-traceback-us/
+
+Blog · Food supply chain 
+
+# Find the ingredient: American sovereign AI for outbreak traceback 
+
+When an outbreak crosses many companies, each one should own the AI that traces its own batches, on American open weight models it holds. 
+
+Photo: Tim Mossholder, Santa Maria, California · Pexels 
+
+7 December 2026 · Muhammad Umar · Cofounder, American Stack 
+
+## The problem 
+
+In December 2026 the Food and Drug Administration posted its summary of an E. coli O157:H7 outbreak traced to chicken salad wraps. Food Safety News reported it on 4 December. 
+
+The outbreak sickened 51 people and put 10 of them in hospital. One patient developed a type of kidney failure. 
+
+The summary was posted on 2 December, by the account of a food safety law firm that follows these cases. It gives the same count: 51 sick, 10 in hospital, one with kidney failure. 
+
+Investigators did the work. Food Safety News reports a traceback at 13 points of service tied to 13 cases in nine states, a request for traceback records, an inspection and 13 import samples that tested negative. 
+
+The wraps were confirmed as the vehicle. A specific ingredient could not be determined from the shipment and production information. 
+
+## How it runs today 
+
+A wrap is many ingredients from many companies. Each grower, processor, plant, distributor and store keeps its own batch records, in its own system and its own words. 
+
+A lot code at one company is a pallet number at the next and a delivery line at the third. Joining them is done by people, with requests, spreadsheets and phone calls. 
+
+That takes days when the chain is short and weeks when it is long. By then the product is eaten or withdrawn, and the evidence that would name one ingredient has thinned. 
+
+No company in the chain can fix this alone by sending its records to someone else. Suppliers, customers and volumes are the most sensitive records a food business holds. 
+
+## What the AI does 
+
+Each company keeps one record of every ingredient batch it receives, makes and ships. The ontology writes down what a lot, a batch, a pallet and a shipment mean in that company's own operation. 
+
+Agents keep the joins current every day, so the path of a batch is already known before anyone asks. When investigators name a product and a window of dates, the company can answer in hours. 
+
+The answer names the batches, the suppliers behind them and the shipments that match the places where people fell ill. It carries the records behind each link, so the next company up the chain can run the same question on its own side. 
+
+It makes no claim about any one outbreak. It makes sure the question that ended without an answer here can be asked of every link, quickly, by the people who hold the records. 
+
+## How it is deployed 
+
+The system runs inside each company, over the systems it already has. It reads the receiving, production and shipping records and changes none of them. 
+
+Agents draft and people decide, by name. A named food safety lead approves what is shared with investigators, and every release is recorded with the role, the time and a written reason. 
+
+Nothing is pooled. Each company answers for its own link, and the chain is traced one approved answer at a time. 
+
+## Why this is American sovereign AI 
+
+The models are American open weight models. The company downloads the weights, runs them on its own hardware and depends on no endpoint. 
+
+The records stay inside its walls, in the United States. What the system learns from every traceback stays with the company that did the work. 
+
+That is what American sovereign AI means in practice: nothing the operator depends on can be switched off, repriced or changed from outside. It is also why the same design works for an ally , on the same models, inside its own borders. 
+
+## The reference design 
+
+The open design for this problem is Industrial Data Ontology for a Cold Chain From Plant to Store in the United States , published by CodeNinja Atoms. It covers one cold chain ontology, agents that draft the joins, and named people who approve. 
+
+On American Stack that design runs on American open weight models the operator holds. The object model it draws on is the American Stack ontology for Ports and Logistics . 
+
+This piece is written from public news reports and that open design. 
+
+## The goal 
+
+This is one problem in one industry. American Stack exists to help American Sovereign AI win, in America and in the world. 
+
+The models the world builds on become its standards. They become standards when the work of every day runs on them. Read the reference design Open the ontology 
+
+More from American Stack: American Sovereign AI · AI for critical infrastructure 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls. Request a trial See Aineko work
