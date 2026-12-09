@@ -62,7 +62,11 @@ It starts with one operation and one team. Aineko, our coding agent, builds the 
 
 ### How does American sovereign AI help allies? 
 
-America does not need to export its sovereignty. It needs to export the ability for its allies to build their own. American Stack gives an ally the same four layers on American open weight models, held inside its own borders. Win in America 
+America does not need to export its sovereignty. It needs to export the ability for its allies to build their own. American Stack gives an ally the same four layers on American open weight models, held inside its own borders. §12 The register 
+
+## Which American model can an operator run itself? 
+
+Five American open weight families, with the sizes and the licence each publishes, dated and sourced. Open the American open weight model register Win in America 
 
 ### Critical infrastructure → Win in the world 
 
@@ -72,11 +76,11 @@ America does not need to export its sovereignty. It needs to export the ability 
 
 ### Aineko → Start from 
 
-### A reference design → §12 Sovereign by design 
+### A reference design → §13 Sovereign by design 
 
 ## It runs inside your walls, on American open weights. 
 
-Open weight models of United States origin on hardware you own, air gapped where it needs to be. The records never leave, and what the system learns stays with you. Sovereign by design What sovereignty means §13 The goal 
+Open weight models of United States origin on hardware you own, air gapped where it needs to be. The records never leave, and what the system learns stays with you. Sovereign by design What sovereignty means §14 The goal 
 
 ## Help American Sovereign AI win, in America and around the world. 
 

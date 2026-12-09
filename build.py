@@ -713,6 +713,9 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
                   "A model becomes the standard when utilities, ports, railroads and fabs run on it every day. "
                   "American Stack adds the three layers above the model: the ontology, the agents and the memory."),
               sov_qa(),
+              sec("The register", "Which American model <em>can an operator run itself?</em>",
+                  "Five American open weight families, with the sizes and the licence each publishes, dated and sourced.",
+                  extra='<div class="cta" data-after><a class="btn dark" href="/american-open-weight-models/">Open the American open weight model register</a></div>', cls="tint"),
               cards([("/ai-for-critical-infrastructure/", "Win in America", "Critical infrastructure"),
                      ("/ai-for-allies/", "Win in the world", "A stack allies can own"),
                      ("/stack/", "Deployed as", "Four layers"), ("/aineko/", "Built by", "Aineko"),
@@ -769,6 +772,36 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
                      ("/hyper-ontology/", "The ontology", "Hyper Ontology"), ("/agents/", "Agents and memory", "Pragma and Engram"),
                      ("/#industries", "Start from", "A reference design")]),
               goal_sec("One allied institution at a time, each on a stack it owns and models it controls."), cta])))
+    REG = [  # read from each maker's Hugging Face repository on 9 December 2026
+        ("OpenAI", "gpt-oss", "20B, 120B", "Apache 2.0", "2025-08-04", "https://huggingface.co/openai/gpt-oss-120b", "General reasoning and tool use on the operator's own servers"),
+        ("NVIDIA", "Nemotron 3 and 3.5", "Ultra 550B (55B active), Super VL 120B (12B active), smaller edge models", "OpenMDW 1.1", "2026-06-03", "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16", "Large reasoning and vision language work in the data center"),
+        ("Meta", "Llama 4", "Scout 17B (16 experts), Maverick 17B (128 experts)", "Llama 4 Community License, gated", "2025-04-02", "https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct", "Long documents and multimodal input"),
+        ("Google", "Gemma 4", "31B, 12B, E4B, E2B", "Apache 2.0 (Gemma 4 license page)", "2026-03-12", "https://huggingface.co/google/gemma-4-31B", "Single accelerator and on device deployments"),
+        ("Amazon", "Chronos 3", "tiny, mini, small, base, large", "Apache 2.0", "2026-11-27", "https://huggingface.co/amazon/chronos-3-large", "Time series forecasting: load, demand, sensor readings"),
+    ]
+    rows = "".join(f'<tr><td>{e(a)}</td><td><a href="{u}">{e(b)}</a></td><td>{e(c)}</td><td>{e(d)}</td><td class="mono">{e(nice_date(f))}</td><td>{e(g)}</td></tr>' for a, b, c, d, f, u, g in REG)
+    table = ('<section class="wide"><div class="reg"><table><thead><tr><th>Maker</th><th>Model family</th><th>Published sizes</th><th>Licence</th>'
+             '<th>Weights repository created</th><th>Fits</th></tr></thead><tbody>' + rows + '</tbody></table>'
+             '<p class="mono">As of 9 December 2026. Maker, sizes, licence and date are read from each maker\'s own Hugging Face repository. Dates are when the weights repository was created there.</p></div></section>')
+    dataset = ld({"@context": "https://schema.org", "@type": "Dataset", "name": "American open weight model register",
+                  "description": "Open weight model families published by American labs: maker, sizes, licence, where the weights are published and what each fits.",
+                  "url": ORIGIN + "/american-open-weight-models/", "dateModified": "2026-12-09", "creator": {"@type": "Organization", "name": "American Stack", "url": ORIGIN},
+                  "isAccessibleForFree": True, "license": "https://creativecommons.org/licenses/by/4.0/",
+                  "variableMeasured": ["maker", "model family", "published sizes", "licence", "weights repository created", "fits"]})
+    write("/american-open-weight-models/", "American Open Weight Models: A Dated Register | American Stack",
+          "A dated register of American open weight models: maker, sizes, licence and where the weights are published, for operators who run their own AI.",
+          ("", "\n\n".join([
+              hero("The register", "American open weight models, in one table.",
+                   "Which American model can an operator download and run on its own hardware? Five families, read from the makers' own repositories, with the licence and the sizes each one publishes."),
+              table,
+              sec("How to read it", "The licence decides <em>what the operator may do.</em>",
+                  "Apache 2.0 allows use, change and redistribution. OpenMDW and the Llama licence carry their own terms, and Llama weights are released after a request to the maker. "
+                  "Read the licence on the maker's page before a deployment.", cls="tint"),
+              sec("Why it matters", "The models the world builds on <em>become its standards.</em>",
+                  "American Sovereign AI wins when operators at home and allies abroad run American models on hardware they own. "
+                  "American Stack adds the ontology, the agents and the memory above whichever model the operator picks.",
+                  extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/contact/">Request a trial</a></div>'),
+              goal, cta])), head=dataset)
     print("built home and 9 pages")
     ps = blog(cta)
     sitemap(ps)

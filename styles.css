@@ -549,3 +549,10 @@ body.sub main>section.aineko:first-of-type{padding-top:40px}
 .designs.six{grid-template-columns:repeat(3,1fr)}.designs.six a{padding-bottom:64px}
 @media (max-width:1000px){.designs.six{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.designs.six{grid-template-columns:1fr}}
+
+/* register table (9 Dec 2026) */
+.reg{overflow-x:auto;max-width:1200px;margin:0 auto}
+.reg table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
+.reg th,.reg td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid rgba(0,0,0,.12)}
+.reg th{font-weight:600;white-space:nowrap}
+.reg p.mono{margin-top:14px;font-size:12px;opacity:.75}
