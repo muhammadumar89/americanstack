@@ -1,0 +1,60 @@
+{
+ "name": "American open weight model register",
+ "url": "https://americanstack.ai/american-open-weight-models/",
+ "as_of": "2026-12-09",
+ "source": "each maker's own Hugging Face repository, read on 9 December 2026; repository_created is when the weights repository was created there",
+ "license": "CC BY 4.0",
+ "publisher": "American Stack, a CodeNinja Atoms product",
+ "models": [
+  {
+   "maker": "OpenAI",
+   "family": "gpt-oss",
+   "sizes": "20B, 120B",
+   "licence": "Apache 2.0",
+   "repository_created": "2025-08-04",
+   "weights_url": "https://huggingface.co/openai/gpt-oss-120b",
+   "fits": "General reasoning and tool use on the operator's own servers",
+   "as_of": "2026-12-09"
+  },
+  {
+   "maker": "NVIDIA",
+   "family": "Nemotron 3 and 3.5",
+   "sizes": "Ultra 550B (55B active), Super VL 120B (12B active), smaller edge models",
+   "licence": "OpenMDW 1.1",
+   "repository_created": "2026-06-03",
+   "weights_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+   "fits": "Large reasoning and vision language work in the data center",
+   "as_of": "2026-12-09"
+  },
+  {
+   "maker": "Meta",
+   "family": "Llama 4",
+   "sizes": "Scout 17B (16 experts), Maverick 17B (128 experts)",
+   "licence": "Llama 4 Community License, gated",
+   "repository_created": "2025-04-02",
+   "weights_url": "https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct",
+   "fits": "Long documents and multimodal input",
+   "as_of": "2026-12-09"
+  },
+  {
+   "maker": "Google",
+   "family": "Gemma 4",
+   "sizes": "31B, 12B, E4B, E2B",
+   "licence": "Apache 2.0 (Gemma 4 license page)",
+   "repository_created": "2026-03-12",
+   "weights_url": "https://huggingface.co/google/gemma-4-31B",
+   "fits": "Single accelerator and on device deployments",
+   "as_of": "2026-12-09"
+  },
+  {
+   "maker": "Amazon",
+   "family": "Chronos 3",
+   "sizes": "tiny, mini, small, base, large",
+   "licence": "Apache 2.0",
+   "repository_created": "2026-11-27",
+   "weights_url": "https://huggingface.co/amazon/chronos-3-large",
+   "fits": "Time series forecasting: load, demand, sensor readings",
+   "as_of": "2026-12-09"
+  }
+ ]
+}

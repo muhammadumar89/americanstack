@@ -1,0 +1,6 @@
+maker,family,sizes,licence,repository_created,weights_url,fits,as_of
+OpenAI,gpt-oss,"20B, 120B",Apache 2.0,2025-08-04,https://huggingface.co/openai/gpt-oss-120b,General reasoning and tool use on the operator's own servers,2026-12-09
+NVIDIA,Nemotron 3 and 3.5,"Ultra 550B (55B active), Super VL 120B (12B active), smaller edge models",OpenMDW 1.1,2026-06-03,https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16,Large reasoning and vision language work in the data center,2026-12-09
+Meta,Llama 4,"Scout 17B (16 experts), Maverick 17B (128 experts)","Llama 4 Community License, gated",2025-04-02,https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct,Long documents and multimodal input,2026-12-09
+Google,Gemma 4,"31B, 12B, E4B, E2B",Apache 2.0 (Gemma 4 license page),2026-03-12,https://huggingface.co/google/gemma-4-31B,Single accelerator and on device deployments,2026-12-09
+Amazon,Chronos 3,"tiny, mini, small, base, large",Apache 2.0,2026-11-27,https://huggingface.co/amazon/chronos-3-large,"Time series forecasting: load, demand, sensor readings",2026-12-09

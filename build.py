@@ -779,14 +779,27 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
         ("Google", "Gemma 4", "31B, 12B, E4B, E2B", "Apache 2.0 (Gemma 4 license page)", "2026-03-12", "https://huggingface.co/google/gemma-4-31B", "Single accelerator and on device deployments"),
         ("Amazon", "Chronos 3", "tiny, mini, small, base, large", "Apache 2.0", "2026-11-27", "https://huggingface.co/amazon/chronos-3-large", "Time series forecasting: load, demand, sensor readings"),
     ]
+    import csv
+    cols = ["maker", "family", "sizes", "licence", "repository_created", "weights_url", "fits", "as_of"]
+    recs = [dict(zip(cols, [a, b, c, d, f, u, g, "2026-12-09"])) for a, b, c, d, f, u, g in REG]
+    with open(os.path.join(HERE, "american-open-weight-models.csv"), "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=cols); w.writeheader(); w.writerows(recs)
+    with open(os.path.join(HERE, "american-open-weight-models.json"), "w") as fh:
+        json.dump({"name": "American open weight model register", "url": ORIGIN + "/american-open-weight-models/", "as_of": "2026-12-09",
+                   "source": "each maker's own Hugging Face repository, read on 9 December 2026; repository_created is when the weights repository was created there",
+                   "license": "CC BY 4.0", "publisher": "American Stack, a CodeNinja Atoms product", "models": recs}, fh, indent=1, ensure_ascii=False)
     rows = "".join(f'<tr><td>{e(a)}</td><td><a href="{u}">{e(b)}</a></td><td>{e(c)}</td><td>{e(d)}</td><td class="mono">{e(nice_date(f))}</td><td>{e(g)}</td></tr>' for a, b, c, d, f, u, g in REG)
     table = ('<section class="wide"><div class="reg"><table><thead><tr><th>Maker</th><th>Model family</th><th>Published sizes</th><th>Licence</th>'
              '<th>Weights repository created</th><th>Fits</th></tr></thead><tbody>' + rows + '</tbody></table>'
-             '<p class="mono">As of 9 December 2026. Maker, sizes, licence and date are read from each maker\'s own Hugging Face repository. Dates are when the weights repository was created there.</p></div></section>')
+             '<p class="mono">As of 9 December 2026. Maker, sizes, licence and date are read from each maker\'s own Hugging Face repository. Dates are when the weights repository was created there.</p>'
+             '<p class="mono">Download the data: <a href="/american-open-weight-models.csv">CSV</a> · <a href="/american-open-weight-models.json">JSON</a>. '
+             'Free to reuse under CC BY 4.0. Cite as: American Stack, American open weight model register, 9 December 2026, americanstack.ai.</p></div></section>')
     dataset = ld({"@context": "https://schema.org", "@type": "Dataset", "name": "American open weight model register",
                   "description": "Open weight model families published by American labs: maker, sizes, licence, where the weights are published and what each fits.",
                   "url": ORIGIN + "/american-open-weight-models/", "dateModified": "2026-12-09", "creator": {"@type": "Organization", "name": "American Stack", "url": ORIGIN},
                   "isAccessibleForFree": True, "license": "https://creativecommons.org/licenses/by/4.0/",
+                  "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": ORIGIN + "/american-open-weight-models.csv"},
+                                   {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": ORIGIN + "/american-open-weight-models.json"}],
                   "variableMeasured": ["maker", "model family", "published sizes", "licence", "weights repository created", "fits"]})
     write("/american-open-weight-models/", "American Open Weight Models: A Dated Register | American Stack",
           "A dated register of American open weight models: maker, sizes, licence and where the weights are published, for operators who run their own AI.",
@@ -1011,6 +1024,8 @@ def llms():
             with open(os.path.join(HERE, p.strip("/"), "index.md"), "w") as f:
                 f.write(f"Canonical: {ORIGIN}{p}\n\n{body}\n")
         full += ["", "---", "", f"Source: {ORIGIN}{p}", "", body]
+    lines += ["", "## Data", "", f"- [American open weight model register, CSV]({ORIGIN}/american-open-weight-models.csv): maker, family, sizes, licence, repository date, weights URL",
+              f"- [American open weight model register, JSON]({ORIGIN}/american-open-weight-models.json): the same rows with source and as of date"]
     lines += ["", "## Contact", "", "- [Talk to us](https://americanstack.ai/contact/)", ""]
     with open(os.path.join(HERE, "llms.txt"), "w") as f:
         f.write("\n".join(lines))

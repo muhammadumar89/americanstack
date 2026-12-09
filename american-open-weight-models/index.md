@@ -6,7 +6,9 @@ The register
 
 Which American model can an operator download and run on its own hardware? Five families, read from the makers' own repositories, with the licence and the sizes each one publishes. Request a trial See Aineko work Maker Model family Published sizes Licence Weights repository created Fits OpenAI gpt-oss 20B, 120B Apache 2.0 4 August 2025 General reasoning and tool use on the operator's own servers NVIDIA Nemotron 3 and 3.5 Ultra 550B (55B active), Super VL 120B (12B active), smaller edge models OpenMDW 1.1 3 June 2026 Large reasoning and vision language work in the data center Meta Llama 4 Scout 17B (16 experts), Maverick 17B (128 experts) Llama 4 Community License, gated 2 April 2025 Long documents and multimodal input Google Gemma 4 31B, 12B, E4B, E2B Apache 2.0 (Gemma 4 license page) 12 March 2026 Single accelerator and on device deployments Amazon Chronos 3 tiny, mini, small, base, large Apache 2.0 27 November 2026 Time series forecasting: load, demand, sensor readings 
 
-As of 9 December 2026. Maker, sizes, licence and date are read from each maker's own Hugging Face repository. Dates are when the weights repository was created there. §01 How to read it 
+As of 9 December 2026. Maker, sizes, licence and date are read from each maker's own Hugging Face repository. Dates are when the weights repository was created there. 
+
+Download the data: CSV · JSON . Free to reuse under CC BY 4.0. Cite as: American Stack, American open weight model register, 9 December 2026, americanstack.ai. §01 How to read it 
 
 ## The licence decides what the operator may do. 
 

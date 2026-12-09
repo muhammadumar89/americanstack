@@ -55,6 +55,11 @@ America does not need to export its sovereignty. It needs to export the ability 
 - [American Sovereign AI for Aircraft Fleet Maintenance](https://americanstack.ai/blog/fleet-maintenance-memory-us/index.md): A flight school found fuel servo contamination in 40 of 44 trainers. American sovereign AI lets a shop read its fleet repair history on models it holds.
 - [American Sovereign AI for Outbreak Traceback](https://americanstack.ai/blog/outbreak-traceback-us/index.md): An outbreak sickened 51 people and the ingredient was never found. Sovereign AI lets each company trace its own batches on American open weight models.
 
+## Data
+
+- [American open weight model register, CSV](https://americanstack.ai/american-open-weight-models.csv): maker, family, sizes, licence, repository date, weights URL
+- [American open weight model register, JSON](https://americanstack.ai/american-open-weight-models.json): the same rows with source and as of date
+
 ## Contact
 
 - [Talk to us](https://americanstack.ai/contact/)
