@@ -751,6 +751,10 @@ The models the world builds on become its standards. When American utilities, po
 
 It starts with one operation and one team. Aineko, our coding agent, builds the ontology with the operator's own engineers. Agents act on rules the operator wrote, a named person decides, and the system runs on premises or air gapped where the work requires it. 
 
+### What does federal policy say about open weight models? 
+
+America's AI Action Plan, published by the White House in July 2025, has a section that encourages open weight AI. It says many businesses and governments hold sensitive data they cannot send to closed model vendors, and that open weight models let them adopt AI without depending on one provider. American sovereign AI is that principle put to work inside an operator. 
+
 ### How does American sovereign AI help allies? 
 
 America does not need to export its sovereignty. It needs to export the ability for its allies to build their own. American Stack gives an ally the same four layers on American open weight models, held inside its own borders. §12 The register 
