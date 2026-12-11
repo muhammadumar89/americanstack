@@ -4,7 +4,7 @@
 Reads each design's ontology/objects.json from the research repository and writes
 ontology/<industry>/index.html. Run again whenever a design is added:  python3 build.py
 """
-import datetime, html, json, os, re, subprocess, sys
+import datetime, html, json, os, re, subprocess, sys, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RESEARCH = os.environ.get("RESEARCH_DIR", os.path.expanduser("~/codeninja-research"))
@@ -715,7 +715,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
               sov_qa(),
               sec("The register", "Which American model <em>can an operator run itself?</em>",
                   "Five American open weight families, with the sizes and the licence each publishes, dated and sourced.",
-                  extra='<div class="cta" data-after><a class="btn dark" href="/american-open-weight-models/">Open the American open weight model register</a></div>', cls="tint"),
+                  extra='<div class="cta" data-after><a class="btn dark" href="/american-open-weight-models/">Open the American open weight model register</a><a class="btn out" href="/which-american-open-weight-model/">Which model fits your operation</a></div>', cls="tint"),
               cards([("/ai-for-critical-infrastructure/", "Win in America", "Critical infrastructure"),
                      ("/ai-for-allies/", "Win in the world", "A stack allies can own"),
                      ("/stack/", "Deployed as", "Four layers"), ("/aineko/", "Built by", "Aineko"),
@@ -815,6 +815,41 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
                   "American Stack adds the ontology, the agents and the memory above whichever model the operator picks.",
                   extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/contact/">Request a trial</a></div>'),
               goal, cta])), head=dataset)
+
+    # Move 8 (11 Dec 2026): a chooser over the register; filters only on facts the register states
+    SMALL = {"OpenAI": ("20B", 20), "NVIDIA": ("smaller edge models", 0), "Meta": ("Scout 17B active, 16 experts", 109),
+             "Google": ("E2B", 2), "Amazon": ("tiny", 0)}  # smallest size each family publishes; 0 = the maker labels it edge or tiny
+    PERMISSIVE = {"Apache 2.0", "Apache 2.0 (Gemma 4 license page)"}
+    data = json.dumps([{"maker": a, "family": b, "sizes": c, "licence": d, "date": nice_date(f), "url": u, "fits": g,
+                        "smallest": SMALL[a][0], "edge": SMALL[a][1] <= 20, "permissive": d in PERMISSIVE} for a, b, c, d, f, u, g in REG], ensure_ascii=False)
+    chooser = ('<section class="wide"><div class="reg chooser"><form id="ch" onsubmit="return false">'
+               '<fieldset><legend>1. Must the weights be of United States origin?</legend>'
+               '<label><input type="radio" name="o" value="y" checked> Yes, by rule or by contract</label><label><input type="radio" name="o" value="n"> No rule on origin</label></fieldset>'
+               '<fieldset><legend>2. What hardware does the operation hold?</legend>'
+               '<label><input type="radio" name="h" value="rack" checked> A rack of accelerators</label><label><input type="radio" name="h" value="server"> One GPU server</label>'
+               '<label><input type="radio" name="h" value="edge"> An edge device on site</label></fieldset>'
+               '<fieldset><legend>3. Which licence terms can the operation accept?</legend>'
+               '<label><input type="radio" name="l" value="any" checked> Any published licence, read before use</label><label><input type="radio" name="l" value="perm"> Apache 2.0 only</label></fieldset>'
+               '</form><div id="out" aria-live="polite"></div>'
+               '<p class="mono">Only facts from the <a href="/american-open-weight-models/">register</a> are shown, as of 9 December 2026. Every family here is published by an American maker. '
+               'For an edge device the chooser keeps families that publish a size of 20B or below, or one the maker labels edge or tiny. Read the licence and the model card on the maker\'s page before a deployment.</p></div></section>'
+               '<script>(function(){var D=' + data.replace("</", "<\\/") + ';'
+               'function v(n){return document.querySelector("input[name="+n+"]:checked").value}'
+               'function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML}'
+               'function run(){var h=v("h"),l=v("l"),r=D.filter(function(m){return (h!=="edge"||m.edge)&&(l!=="perm"||m.permissive)});'
+               'document.getElementById("out").innerHTML="<p class=\\"mono\\">"+r.length+" of "+D.length+" families fit</p>"+(r.length?"<table><thead><tr><th>Maker</th><th>Model family</th><th>Smallest published size</th><th>Licence</th><th>Fits</th></tr></thead><tbody>"+r.map(function(m){return "<tr><td>"+esc(m.maker)+"</td><td><a href=\\""+m.url+"\\">"+esc(m.family)+"</a></td><td>"+esc(m.smallest)+"</td><td>"+esc(m.licence)+"</td><td>"+esc(m.fits)+"</td></tr>"}).join("")+"</tbody></table>":"<p>No family in the register fits all three answers. Talk to us about the closest fit.</p>")}'
+               'document.getElementById("ch").addEventListener("change",run);run()})();</script>')
+    write("/which-american-open-weight-model/", "Which American Open Weight Model Fits Your Operation | American Stack",
+          "Answer three questions on origin, hardware and licence, and see which American open weight model families fit, read from a dated register.",
+          ("", "\n\n".join([
+              hero("The chooser", "Which American open weight model fits your operation?",
+                   "Three questions: the origin rule the operation works under, the hardware it holds and the licence terms it can accept. The answer is the register rows that fit, each linked to the maker's own repository.", cta=False),
+              chooser,
+              sec("Why it matters", "The model is the start. <em>What runs above it is the win.</em>",
+                  "American Sovereign AI wins when operators run American models on hardware they own. "
+                  "American Stack adds the ontology, the agents and the memory above whichever model fits.",
+                  extra='<div class="cta" data-after><a class="btn dark" href="/contact/?start=' + urllib.parse.quote("Which American open weight model fits our operation") + '">Request a trial</a><a class="btn out" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-open-weight-models/">Open the register</a></div>', cls="tint"),
+              goal, cta])))
     print("built home and 9 pages")
     ps = blog(cta)
     sitemap(ps)

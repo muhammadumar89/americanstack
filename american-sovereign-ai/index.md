@@ -70,7 +70,7 @@ America does not need to export its sovereignty. It needs to export the ability 
 
 ## Which American model can an operator run itself? 
 
-Five American open weight families, with the sizes and the licence each publishes, dated and sourced. Open the American open weight model register Win in America 
+Five American open weight families, with the sizes and the licence each publishes, dated and sourced. Open the American open weight model register Which model fits your operation Win in America 
 
 ### Critical infrastructure → Win in the world 
 

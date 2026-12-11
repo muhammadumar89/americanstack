@@ -556,3 +556,7 @@ body.sub main>section.aineko:first-of-type{padding-top:40px}
 .reg th,.reg td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid rgba(0,0,0,.12)}
 .reg th{font-weight:600;white-space:nowrap}
 .reg p.mono{margin-top:14px;font-size:12px;opacity:.75}
+/* model chooser (11 Dec 2026) */
+.chooser fieldset{border:0;margin:0 0 18px;padding:0}
+.chooser legend{font-weight:600;margin-bottom:8px}
+.chooser label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
