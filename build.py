@@ -715,7 +715,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
               sov_qa(),
               sec("The register", "Which American model <em>can an operator run itself?</em>",
                   "Five American open weight families, with the sizes and the licence each publishes, dated and sourced.",
-                  extra='<div class="cta" data-after><a class="btn dark" href="/american-open-weight-models/">Open the American open weight model register</a><a class="btn out" href="/which-american-open-weight-model/">Which model fits your operation</a></div>', cls="tint"),
+                  extra='<div class="cta" data-after><a class="btn dark" href="/american-open-weight-models/">Open the American open weight model register</a><a class="btn out" href="/which-american-open-weight-model/">Which model fits your operation</a><a class="btn out" href="/american-open-weight-policy-timeline/">Federal open weight policy, dated</a></div>', cls="tint"),
               cards([("/ai-for-critical-infrastructure/", "Win in America", "Critical infrastructure"),
                      ("/ai-for-allies/", "Win in the world", "A stack allies can own"),
                      ("/stack/", "Deployed as", "Four layers"), ("/aineko/", "Built by", "Aineko"),
@@ -848,8 +848,9 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
               sec("Why it matters", "The model is the start. <em>What runs above it is the win.</em>",
                   "American Sovereign AI wins when operators run American models on hardware they own. "
                   "American Stack adds the ontology, the agents and the memory above whichever model fits.",
-                  extra='<div class="cta" data-after><a class="btn dark" href="/contact/?start=' + urllib.parse.quote("Which American open weight model fits our operation") + '">Request a trial</a><a class="btn out" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-open-weight-models/">Open the register</a></div>', cls="tint"),
+                  extra='<div class="cta" data-after><a class="btn dark" href="/contact/?start=' + urllib.parse.quote("Which American open weight model fits our operation") + '">Request a trial</a><a class="btn out" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-open-weight-models/">Open the register</a><a class="btn out" href="/american-open-weight-policy-timeline/">Federal policy, dated</a></div>', cls="tint"),
               goal, cta])))
+    timeline(cta, goal)
     print("built home and 9 pages")
     ps = blog(cta)
     sitemap(ps)
@@ -864,6 +865,49 @@ VERIFY = {"google5c8034f5c559d4ab.html": "google-site-verification: google5c8034
 PAGES = []  # every path written by write(), for the sitemap
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
           "November", "December"]
+
+
+POLICY = [  # move 11, 12 Dec 2026: each row read on its primary source that day
+    ("2024-02-26", "Request for comment: dual use foundation models with widely available model weights", "National Telecommunications and Information Administration, Department of Commerce",
+     "Opens a public consultation on the risks, benefits and policy approaches for models whose weights are widely available, as an October 2023 executive order directed.",
+     "https://www.federalregister.gov/documents/2024/02/26/2024-03763/dual-use-foundation-artificial-intelligence-models-with-widely-available-model-weights"),
+    ("2024-07-30", "Dual Use Foundation Models with Widely Available Model Weights Report", "National Telecommunications and Information Administration, Department of Commerce",
+     "Concludes that current evidence is not sufficient to determine that restrictions on open weight models are warranted, and recommends that the government monitor the risks actively.",
+     "https://www.ntia.gov/issues/artificial-intelligence/open-model-weights-report"),
+    ("2025-07-23", "America's AI Action Plan", "The White House",
+     "Has a section that encourages open weight AI: America needs leading open models founded on American values, and the federal government should create a supportive environment for open models.",
+     "https://www.whitehouse.gov/wp-content/uploads/2025/07/Americas-AI-Action-Plan.pdf"),
+    ("2025-07-23", "Executive Order 14320, Promoting the Export of the American AI Technology Stack", "The White House",
+     "Establishes a national effort to promote the export of full stack American AI technology packages to partners and allies.",
+     "https://www.whitehouse.gov/presidential-actions/2025/07/promoting-the-export-of-the-american-ai-technology-stack/"),
+    ("2026-04-10", "American AI Exports Program: call for proposals for pre set consortia", "International Trade Administration, Department of Commerce",
+     "Invites full stack American AI export packages, and sets an ownership rule for packages that carry open weight models, including that no model may come from an entity based in a country of concern.",
+     "https://www.federalregister.gov/documents/2026/04/10/2026-06952/american-ai-exports-program-call-for-proposals-for-pre-set-consortia"),
+]
+
+
+def timeline(cta, goal):
+    """Move 11 (12 Dec 2026): a dated timeline of federal actions on open weight AI, primary sources only."""
+    READ = "2026-12-12"
+    rows = "".join(f'<tr><td class="mono">{e(nice_date(d))}</td><td><a href="{e(u)}">{e(t)}</a></td><td>{e(o)}</td><td>{e(l)}</td></tr>' for d, t, o, l, u in POLICY)
+    table = ('<section class="wide"><div class="reg"><table><thead><tr><th>Date</th><th>Document</th><th>Issued by</th><th>What it says about open weight AI</th></tr></thead><tbody>'
+             + rows + '</tbody></table>'
+             f'<p class="mono">Each row was read on its primary source on {nice_date(READ)}. Each line restates only what the document says. The timeline grows when a new federal document names open weight models.</p></div></section>')
+    art = ld({"@context": "https://schema.org", "@type": "Article", "headline": "American Open Weight AI Policy: A Dated Timeline",
+              "url": ORIGIN + "/american-open-weight-policy-timeline/", "dateModified": READ, "author": {"@type": "Person", "name": "Muhammad Umar"},
+              "publisher": {"@type": "Organization", "name": "American Stack", "url": ORIGIN},
+              "citation": [{"@type": "CreativeWork", "name": t, "datePublished": d, "url": u} for d, t, o, l, u in POLICY]})
+    write("/american-open-weight-policy-timeline/", "American Open Weight AI Policy: A Dated Timeline | American Stack",
+          "A dated timeline of United States federal documents on open weight AI models and the export of the American AI stack, each linked to its primary source.",
+          ("", "\n\n".join([
+              hero("The timeline", "Federal policy on open weight AI, in date order.",
+                   "Every federal document that speaks to open weight models or to exporting the American AI stack, with the office that issued it and a link to the source.", cta=False),
+              table,
+              sec("What it adds up to", "Open weights held at home. <em>A full stack exported to allies.</em>",
+                  "Read in order, the documents move from studying open weight models to encouraging them, and then to exporting the full American stack. "
+                  "American Sovereign AI is that policy put to work inside an operator: American open weight models on hardware the operator owns.",
+                  extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-open-weight-models/">The model register</a><a class="btn out" href="/ai-for-allies/">A stack allies can own</a></div>', cls="tint"),
+              goal, cta])), head=art)
 
 
 def nice_date(iso):

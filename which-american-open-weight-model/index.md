@@ -10,7 +10,7 @@ Only facts from the register are shown, as of 9 December 2026. Every family here
 
 ## The model is the start. What runs above it is the win. 
 
-American Sovereign AI wins when operators run American models on hardware they own. American Stack adds the ontology, the agents and the memory above whichever model fits. Request a trial What American Sovereign AI means Open the register §02 The goal 
+American Sovereign AI wins when operators run American models on hardware they own. American Stack adds the ontology, the agents and the memory above whichever model fits. Request a trial What American Sovereign AI means Open the register Federal policy, dated §02 The goal 
 
 ## Help American Sovereign AI win, in America and around the world. 
 
