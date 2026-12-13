@@ -10,7 +10,7 @@ Each row was read on its primary source on 12 December 2026. Each line restates 
 
 ## Open weights held at home. A full stack exported to allies. 
 
-Read in order, the documents move from studying open weight models to encouraging them, and then to exporting the full American stack. American Sovereign AI is that policy put to work inside an operator: American open weight models on hardware the operator owns. What American Sovereign AI means The model register A stack allies can own §02 The goal 
+Read in order, the documents move from studying open weight models to encouraging them, and then to exporting the full American stack. American Sovereign AI is that policy put to work inside an operator: American open weight models on hardware the operator owns. What American Sovereign AI means The model register A stack allies can own The definition, version 1.0 §02 The goal 
 
 ## Help American Sovereign AI win, in America and around the world. 
 

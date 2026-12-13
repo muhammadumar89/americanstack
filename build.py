@@ -715,7 +715,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
               sov_qa(),
               sec("The register", "Which American model <em>can an operator run itself?</em>",
                   "Five American open weight families, with the sizes and the licence each publishes, dated and sourced.",
-                  extra='<div class="cta" data-after><a class="btn dark" href="/american-open-weight-models/">Open the American open weight model register</a><a class="btn out" href="/which-american-open-weight-model/">Which model fits your operation</a><a class="btn out" href="/american-open-weight-policy-timeline/">Federal open weight policy, dated</a></div>', cls="tint"),
+                  extra='<div class="cta" data-after><a class="btn dark" href="/american-open-weight-models/">Open the American open weight model register</a><a class="btn out" href="/which-american-open-weight-model/">Which model fits your operation</a><a class="btn out" href="/american-open-weight-policy-timeline/">Federal open weight policy, dated</a><a class="btn out" href="/american-sovereign-ai/definition/">The definition, version 1.0</a></div>', cls="tint"),
               cards([("/ai-for-critical-infrastructure/", "Win in America", "Critical infrastructure"),
                      ("/ai-for-allies/", "Win in the world", "A stack allies can own"),
                      ("/stack/", "Deployed as", "Four layers"), ("/aineko/", "Built by", "Aineko"),
@@ -851,6 +851,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
                   extra='<div class="cta" data-after><a class="btn dark" href="/contact/?start=' + urllib.parse.quote("Which American open weight model fits our operation") + '">Request a trial</a><a class="btn out" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-open-weight-models/">Open the register</a><a class="btn out" href="/american-open-weight-policy-timeline/">Federal policy, dated</a></div>', cls="tint"),
               goal, cta])))
     timeline(cta, goal)
+    definition(cta, goal)
     print("built home and 9 pages")
     ps = blog(cta)
     sitemap(ps)
@@ -906,7 +907,50 @@ def timeline(cta, goal):
               sec("What it adds up to", "Open weights held at home. <em>A full stack exported to allies.</em>",
                   "Read in order, the documents move from studying open weight models to encouraging them, and then to exporting the full American stack. "
                   "American Sovereign AI is that policy put to work inside an operator: American open weight models on hardware the operator owns.",
-                  extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-open-weight-models/">The model register</a><a class="btn out" href="/ai-for-allies/">A stack allies can own</a></div>', cls="tint"),
+                  extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-open-weight-models/">The model register</a><a class="btn out" href="/ai-for-allies/">A stack allies can own</a><a class="btn out" href="/american-sovereign-ai/definition/">The definition, version 1.0</a></div>', cls="tint"),
+              goal, cta])), head=art)
+
+
+DEF_VERSION, DEF_DATE = "1.0", "2026-12-13"
+DEF_TESTS = [
+    ("American open weight models", "The models are open weight models from American labs, and the operator holds a copy of the weights."),
+    ("Hardware the operator holds, in the United States", "The weights run on hardware the operator owns or controls inside the United States, on premises or air gapped where the work requires it."),
+    ("Records inside the perimeter", "The data, the ontology, the rules and the record of every action stay inside the operator's own perimeter."),
+    ("A named person decides", "Agents act on rules the operator wrote, and a named person at the operator approves every decision that matters."),
+]
+
+
+def definition(cta, goal):
+    """Move 14 (13 Dec 2026): a citable, versioned definition of American sovereign AI."""
+    url = ORIGIN + "/american-sovereign-ai/definition/"
+    text = SOV_QA[0][1]
+    tests = "".join(f"<h3>{i}. {e(t)}</h3><p>{e(d)}</p>" for i, (t, d) in enumerate(DEF_TESTS, 1))
+    plain = f"Muhammad Umar. American Sovereign AI: A Definition, version {DEF_VERSION}. American Stack, {nice_date(DEF_DATE)}. {url}"
+    bib = ("@misc{americanstack_sovereign_ai_" + DEF_VERSION.replace(".", "_") + ",\n  author = {Umar, Muhammad},\n"
+           "  title = {American Sovereign AI: A Definition, version " + DEF_VERSION + "},\n  publisher = {American Stack, CodeNinja Atoms},\n"
+           "  year = {2026},\n  month = dec,\n  url = {" + url + "}\n}")
+    cite = (f'<div class="faq" data-after><h3>Plain citation</h3><p class="mono">{e(plain)}</p>'
+            f'<h3>BibTeX</h3><pre class="mono">{e(bib)}</pre></div>')
+    log = (f'<section class="wide"><div class="reg"><table><thead><tr><th>Version</th><th>Date</th><th>Change</th></tr></thead><tbody>'
+           f'<tr><td class="mono">{DEF_VERSION}</td><td class="mono">{e(nice_date(DEF_DATE))}</td><td>First published: the definition and its four tests.</td></tr>'
+           '</tbody></table><p class="mono">A new version keeps this address and adds a row here. Earlier wording stays listed.</p></div></section>')
+    art = ld({"@context": "https://schema.org", "@type": "DefinedTerm", "name": "American sovereign AI", "description": text,
+              "url": url, "termCode": "american-sovereign-ai", "version": DEF_VERSION, "dateModified": DEF_DATE,
+              "inDefinedTermSet": {"@type": "DefinedTermSet", "name": "American Stack definitions", "url": ORIGIN + "/american-sovereign-ai/"},
+              "author": {"@type": "Person", "name": "Muhammad Umar"}, "publisher": {"@type": "Organization", "name": "American Stack", "url": ORIGIN}})
+    write("/american-sovereign-ai/definition/", "American Sovereign AI: A Definition, Version 1.0 | American Stack",
+          "A citable, versioned definition of American sovereign AI: American open weight models, run on hardware the operator holds, with four tests anyone can check.",
+          ("", "\n\n".join([
+              hero("The definition, version " + DEF_VERSION, "American sovereign AI, defined.", text, cta=False),
+              sec("Four tests", "An operator can check each one. <em>All four must hold.</em>",
+                  "A system is American sovereign AI when it passes all four tests below. Each one is a fact about the operator, not a claim by a vendor.",
+                  extra=f'<div class="faq" data-after>{tests}</div>'),
+              sec("Cite this", "Use the term. <em>Link the version.</em>",
+                  "Writers, analysts and policy teams may quote this definition. Please cite the version you used.", extra=cite, cls="tint"),
+              log,
+              sec("Read next", "The policy behind it. <em>The models that pass the first test.</em>",
+                  "America's AI Action Plan encourages open weight AI. The register lists the American open weight families an operator can hold today.",
+                  extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-open-weight-policy-timeline/">Federal policy, dated</a><a class="btn out" href="/american-open-weight-models/">The model register</a></div>'),
               goal, cta])), head=art)
 
 
