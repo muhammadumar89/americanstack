@@ -715,7 +715,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
               sov_qa(),
               sec("The register", "Which American model <em>can an operator run itself?</em>",
                   "Five American open weight families, with the sizes and the licence each publishes, dated and sourced.",
-                  extra='<div class="cta" data-after><a class="btn dark" href="/american-open-weight-models/">Open the American open weight model register</a><a class="btn out" href="/which-american-open-weight-model/">Which model fits your operation</a><a class="btn out" href="/american-open-weight-policy-timeline/">Federal open weight policy, dated</a><a class="btn out" href="/american-sovereign-ai/definition/">The definition, version 1.0</a></div>', cls="tint"),
+                  extra='<div class="cta" data-after><a class="btn dark" href="/american-open-weight-models/">Open the American open weight model register</a><a class="btn out" href="/which-american-open-weight-model/">Which model fits your operation</a><a class="btn out" href="/american-open-weight-policy-timeline/">Federal open weight policy, dated</a><a class="btn out" href="/american-sovereign-ai/definition/">The definition, version 1.0</a><a class="btn out" href="/american-sovereign-ai/news/">News, dated</a></div>', cls="tint"),
               cards([("/ai-for-critical-infrastructure/", "Win in America", "Critical infrastructure"),
                      ("/ai-for-allies/", "Win in the world", "A stack allies can own"),
                      ("/stack/", "Deployed as", "Four layers"), ("/aineko/", "Built by", "Aineko"),
@@ -852,6 +852,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
               goal, cta])))
     timeline(cta, goal)
     definition(cta, goal)
+    news(cta, goal)
     print("built home and 9 pages")
     ps = blog(cta)
     sitemap(ps)
@@ -950,7 +951,49 @@ def definition(cta, goal):
               log,
               sec("Read next", "The policy behind it. <em>The models that pass the first test.</em>",
                   "America's AI Action Plan encourages open weight AI. The register lists the American open weight families an operator can hold today.",
-                  extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-open-weight-policy-timeline/">Federal policy, dated</a><a class="btn out" href="/american-open-weight-models/">The model register</a></div>'),
+                  extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-open-weight-policy-timeline/">Federal policy, dated</a><a class="btn out" href="/american-open-weight-models/">The model register</a><a class="btn out" href="/american-sovereign-ai/news/">News, dated</a></div>'),
+              goal, cta])), head=art)
+
+
+NEWS = [  # move 17, 14 Dec 2026: newest first; each entry read on its primary source and one other outlet the day it was added
+    ("2026-12-11", "NSPM-19: Strengthening American Cybersecurity in the Era of Super Intelligence", "The White House",
+     "Federal civilian agencies get 30 days to inventory every internet facing IT and OT system, 90 days to assess the risk to each one, and 12 months to remove or replace outdated systems, using AI for the work where authorized.",
+     "An operator that controls physical equipment needs AI it holds itself to read its own OT inventory: the inventory, the risk record and the model stay inside its perimeter.",
+     "https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/",
+     "https://www.nextgov.com/cybersecurity/2026/12/trump-gives-civilian-agencies-90-days-assess-cyber-risks-internet-facing-systems/417749/"),
+    ("2026-04-10", "American AI Exports Program: call for proposals for pre set consortia", "International Trade Administration, Department of Commerce",
+     "Invites full stack American AI export packages and sets an ownership rule for packages that carry open weight models, including that no model may come from an entity based in a country of concern.",
+     "An ally can hold the whole American stack, weights included, and run it on hardware it owns: the same test an American operator applies at home.",
+     "https://www.federalregister.gov/documents/2026/04/10/2026-06952/american-ai-exports-program-call-for-proposals-for-pre-set-consortia",
+     "https://www.whitehouse.gov/presidential-actions/2025/07/promoting-the-export-of-the-american-ai-technology-stack/"),
+]
+
+
+def news(cta, goal):
+    """Move 17 (14 Dec 2026): a dated log of events that bear on American sovereign AI, newest first."""
+    url = ORIGIN + "/american-sovereign-ai/news/"
+    items = "".join(
+        f'<article data-after><p class="mono">{e(nice_date(d))} · {e(o)}</p><h3><a href="{e(u)}">{e(t)}</a></h3>'
+        f'<p>{e(what)}</p><p><strong>For an operator:</strong> {e(mean)}</p>'
+        f'<p class="mono"><a href="{e(u)}">Primary source</a> · <a href="{e(c)}">Also reported</a></p></article>'
+        for d, t, o, what, mean, u, c in NEWS)
+    body = ('<section class="wide"><div class="faq">' + items +
+            '<p class="mono">Each entry was read on its primary source and one other outlet the day it was added. '
+            'An entry is added only when a primary source names AI, open weight models or critical infrastructure.</p></div></section>')
+    art = ld({"@context": "https://schema.org", "@type": "ItemList", "name": "American Sovereign AI News: A Dated Log", "url": url,
+              "dateModified": NEWS[0][0],
+              "itemListElement": [{"@type": "ListItem", "position": i, "item": {"@type": "NewsArticle", "headline": t, "datePublished": d,
+                                   "url": u, "author": {"@type": "Organization", "name": o}}}
+                                  for i, (d, t, o, what, mean, u, c) in enumerate(NEWS, 1)]})
+    write("/american-sovereign-ai/news/", "American Sovereign AI News: A Dated Log | American Stack",
+          "A dated log of federal and industry events that bear on American sovereign AI, newest first, each with its primary source and what it means for an operator.",
+          ("", "\n\n".join([
+              hero("The news log", "American sovereign AI, as it happens.",
+                   "Each entry is one dated event, its primary source, and one line on what it means for an operator that holds its own American models.", cta=False),
+              body,
+              sec("Read next", "The definition. <em>The policy behind it.</em>",
+                  "The definition sets four tests an operator can check. The timeline lists every federal document on open weight models.",
+                  extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-sovereign-ai/definition/">The definition, version 1.0</a><a class="btn out" href="/american-open-weight-policy-timeline/">Federal policy, dated</a></div>', cls="tint"),
               goal, cta])), head=art)
 
 
