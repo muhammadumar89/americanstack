@@ -14,7 +14,7 @@ Federal civilian agencies get 30 days to inventory every internet facing IT and 
 
 For an operator: An operator that controls physical equipment needs AI it holds itself to read its own OT inventory: the inventory, the risk record and the model stay inside its perimeter. 
 
-Primary source · Also reported 
+Primary source · Also reported · The operator plan by deadline 
 
 10 April 2026 · International Trade Administration, Department of Commerce 
 

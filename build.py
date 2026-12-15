@@ -715,7 +715,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
               sov_qa(),
               sec("The register", "Which American model <em>can an operator run itself?</em>",
                   "Five American open weight families, with the sizes and the licence each publishes, dated and sourced.",
-                  extra='<div class="cta" data-after><a class="btn dark" href="/american-open-weight-models/">Open the American open weight model register</a><a class="btn out" href="/which-american-open-weight-model/">Which model fits your operation</a><a class="btn out" href="/american-open-weight-policy-timeline/">Federal open weight policy, dated</a><a class="btn out" href="/american-sovereign-ai/definition/">The definition, version 1.0</a><a class="btn out" href="/american-sovereign-ai/news/">News, dated</a></div>', cls="tint"),
+                  extra='<div class="cta" data-after><a class="btn dark" href="/american-open-weight-models/">Open the American open weight model register</a><a class="btn out" href="/which-american-open-weight-model/">Which model fits your operation</a><a class="btn out" href="/american-open-weight-policy-timeline/">Federal open weight policy, dated</a><a class="btn out" href="/american-sovereign-ai/definition/">The definition, version 1.0</a><a class="btn out" href="/american-sovereign-ai/news/">News, dated</a><a class="btn out" href="/american-sovereign-ai/nspm-19/">NSPM-19, an operator plan</a></div>', cls="tint"),
               cards([("/ai-for-critical-infrastructure/", "Win in America", "Critical infrastructure"),
                      ("/ai-for-allies/", "Win in the world", "A stack allies can own"),
                      ("/stack/", "Deployed as", "Four layers"), ("/aineko/", "Built by", "Aineko"),
@@ -853,6 +853,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
     timeline(cta, goal)
     definition(cta, goal)
     news(cta, goal)
+    nspm(cta, goal)
     print("built home and 9 pages")
     ps = blog(cta)
     sitemap(ps)
@@ -975,7 +976,7 @@ def news(cta, goal):
     items = "".join(
         f'<article data-after><p class="mono">{e(nice_date(d))} · {e(o)}</p><h3><a href="{e(u)}">{e(t)}</a></h3>'
         f'<p>{e(what)}</p><p><strong>For an operator:</strong> {e(mean)}</p>'
-        f'<p class="mono"><a href="{e(u)}">Primary source</a> · <a href="{e(c)}">Also reported</a></p></article>'
+        f'<p class="mono"><a href="{e(u)}">Primary source</a> · <a href="{e(c)}">Also reported</a>' + (' · <a href="/american-sovereign-ai/nspm-19/">The operator plan by deadline</a>' if 'NSPM-19' in t else '') + '</p></article>'
         for d, t, o, what, mean, u, c in NEWS)
     body = ('<section class="wide"><div class="faq">' + items +
             '<p class="mono">Each entry was read on its primary source and one other outlet the day it was added. '
@@ -995,6 +996,59 @@ def news(cta, goal):
                   "The definition sets four tests an operator can check. The timeline lists every federal document on open weight models.",
                   extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-sovereign-ai/definition/">The definition, version 1.0</a><a class="btn out" href="/american-open-weight-policy-timeline/">Federal policy, dated</a></div>', cls="tint"),
               goal, cta])), head=art)
+
+
+NSPM_URL = "https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/"
+NSPM_ALSO = "https://www.nextgov.com/cybersecurity/2026/12/trump-gives-civilian-agencies-90-days-assess-cyber-risks-internet-facing-systems/417749/"
+NSPM = [  # move 20 (15 Dec 2026): section 2(a) of the memo of 11 Dec 2026, read on whitehouse.gov and Nextgov the same day
+    ("30 days", "2(a)(i)", "Inventory every internet facing IT and OT system, kept current, using automated discovery where appropriate.",
+     "Reads the operator's own network records, asset lists and device configurations, and drafts one inventory of every system that faces the internet, including the programmable devices that move physical equipment.",
+     "Inside the operator's perimeter, on hardware it holds, with an American open weight model whose weights it keeps.",
+     "The system owner for each asset confirms every entry before it enters the inventory."),
+    ("60 days", "2(a)(v) and (vi)", "Name the high impact systems in that inventory; then, within 60 days of naming them, assess the risk to each.",
+     "Ranks each system by what fails if it fails, drafts the high impact list with its reasons, and drafts a risk record for each one from the operator's own incident and maintenance history.",
+     "Inside the perimeter. The ranking, the reasons and the risk records never leave it.",
+     "The chief information security officer approves the high impact list and each risk record."),
+    ("90 days", "2(a)(ii)", "Assess the risk to every inventoried system; fix what can be fixed, document controls where it cannot, and remove internet exposure that is not needed.",
+     "Drafts the risk assessment for each system, the fix where one exists, the control where patching cannot secure it, and the exposure that can be removed, each with the evidence behind it.",
+     "Inside the perimeter, next to the OT it assesses, so no device configuration is sent to an outside service.",
+     "The engineer responsible for each system approves every fix, control and exposure removal before it takes effect."),
+    ("12 months", "2(a)(iii)", "Remove or replace outdated and end of life systems on a prioritized roadmap.",
+     "Drafts the roadmap from the risk records: which system goes first, what replaces it, and what stays in place under documented controls until then.",
+     "Inside the perimeter, on the same model, so the roadmap learns from every assessment the operator approved.",
+     "The agency or operator leadership approves the roadmap; each step is on the record."),
+]
+
+
+def nspm(cta, goal):
+    """Move 20 (15 Dec 2026): NSPM-19's dated duties turned into what an AI the operator holds does, where it runs, and who approves."""
+    url = ORIGIN + "/american-sovereign-ai/nspm-19/"
+    rows = "".join(
+        f'<article data-after><p class="mono">Within {e(d)} · Section {e(s)}</p><h3>{e(duty)}</h3>'
+        f'<p><strong>What the AI does:</strong> {e(does)}</p><p><strong>Where it runs:</strong> {e(where)}</p>'
+        f'<p><strong>Who approves:</strong> {e(who)}</p></article>'
+        for d, s, duty, does, where, who in NSPM)
+    body = ('<section class="wide"><div class="faq">' + rows +
+            f'<p class="mono">Read on the <a href="{NSPM_URL}">primary source</a> and <a href="{NSPM_ALSO}">Nextgov</a> on 15 December 2026. '
+            'The memo binds federal civilian agencies; critical infrastructure operators can run the same plan on their own systems.</p></div></section>')
+    howto = ld({"@context": "https://schema.org", "@type": "HowTo", "name": "American sovereign AI under NSPM-19: an operator plan by deadline",
+                "url": url, "totalTime": "P12M", "dateModified": "2026-12-15",
+                "step": [{"@type": "HowToStep", "position": i, "name": f"Within {d}: {duty}", "text": f"{does} {where} {who}"}
+                         for i, (d, s, duty, does, where, who) in enumerate(NSPM, 1)]})
+    write("/american-sovereign-ai/nspm-19/", "American Sovereign AI and NSPM-19: Plan by Deadline | American Stack",
+          "NSPM-19 gives federal civilian agencies 30, 60 and 90 days and 12 months for dated cyber duties. What an AI the operator holds does for each, and who approves.",
+          ("", "\n\n".join([
+              hero("NSPM-19, by deadline", "Four deadlines. One AI the operator holds.",
+                   "On 11 December 2026 a national security memorandum set dated cyber duties for federal civilian agencies, IT and OT alike. This page turns each duty into the work an American sovereign AI deployment does.", cta=False),
+              sec("Current state", "The duties are dated. <em>The systems they cover are physical.</em>",
+                  "The memo names operational technology: programmable systems that interact with the physical environment. Its inventory, risk records and roadmap describe the most sensitive map an operator has."),
+              sec("How", "Each duty, <em>worked through.</em>",
+                  "For each deadline: what the memo asks, what the AI drafts, where it runs and the named person who approves.", cls="tint"),
+              body,
+              sec("Value", "The map stays <em>with the operator.</em>",
+                  "An inventory of every exposed system is the record an attacker wants most. When the AI that builds it runs on American open weight models the operator holds, the map, the reasons and the learning stay inside its perimeter, on the record.",
+                  extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-sovereign-ai/news/">News, dated</a><a class="btn out" href="/american-open-weight-models/">The model register</a><a class="btn out" href="/contact/?start=' + urllib.parse.quote("NSPM-19 operator plan") + '">Request a deployment</a></div>'),
+              goal, cta])), head=howto)
 
 
 def nice_date(iso):
