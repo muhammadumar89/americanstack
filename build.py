@@ -855,6 +855,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
     definition(cta, goal)
     news(cta, goal)
     nspm(cta, goal)
+    ci_tests(cta, goal)
     print("built home and 9 pages")
     ps = blog(cta)
     sitemap(ps)
@@ -953,7 +954,7 @@ def definition(cta, goal):
               log,
               sec("Read next", "The policy behind it. <em>The models that pass the first test.</em>",
                   "America's AI Action Plan encourages open weight AI. The register lists the American open weight families an operator can hold today.",
-                  extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-open-weight-policy-timeline/">Federal policy, dated</a><a class="btn out" href="/american-open-weight-models/">The model register</a><a class="btn out" href="/american-sovereign-ai/news/">News, dated</a></div>'),
+                  extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-open-weight-policy-timeline/">Federal policy, dated</a><a class="btn out" href="/american-open-weight-models/">The model register</a><a class="btn out" href="/american-sovereign-ai/news/">News, dated</a><a class="btn out" href="/american-sovereign-ai/critical-infrastructure-tests/">The tests applied to six designs</a></div>'),
               goal, cta])), head=art)
 
 
@@ -1048,8 +1049,69 @@ def nspm(cta, goal):
               body,
               sec("Value", "The map stays <em>with the operator.</em>",
                   "An inventory of every exposed system is the record an attacker wants most. When the AI that builds it runs on American open weight models the operator holds, the map, the reasons and the learning stay inside its perimeter, on the record.",
-                  extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-sovereign-ai/news/">News, dated</a><a class="btn out" href="/american-open-weight-models/">The model register</a><a class="btn out" href="/contact/?start=' + urllib.parse.quote("NSPM-19 operator plan") + '">Request a deployment</a></div>'),
+                  extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-sovereign-ai/news/">News, dated</a><a class="btn out" href="/american-open-weight-models/">The model register</a><a class="btn out" href="/american-sovereign-ai/critical-infrastructure-tests/">The tests applied to six designs</a><a class="btn out" href="/contact/?start=' + urllib.parse.quote("NSPM-19 operator plan") + '">Request a deployment</a></div>'),
               goal, cta])), head=howto)
+
+
+CI_TESTS = [  # move 23 (16 Dec 2026): the definition 1.0 applied to the six US critical infrastructure designs on codeatoms.ai, read 16 Dec 2026. Each cell quotes the design or the codeatoms.ai hub; nothing inferred.
+    ("Water utility", "Industrial Data Ontology for a Water Utility in the United States", "https://codeatoms.ai/water-utility-ontology-us/",
+     ["Two open weight models, gpt-oss-120b among them, run on the utility's own server.",
+      "The utility's own air cooled server with two cards of the 48 GB PCIe class.",
+      "The historian is read only through a mirror behind a hardware data diode; no credentials are held in the control network.",
+      "The operator on shift confirms each alarm context pack; the compliance manager approves the monthly permit report draft."]),
+    ("Electric utility, OT patch cycle", "A Self-Improving AI System for OT Vulnerability Management at a Utility in the United States", "https://codeatoms.ai/ot-vulnerability-utility-us/",
+     ["Open weights of United States origin.",
+      "The model runs entirely on the utility's own hardware.",
+      "Nothing about its assets leaves its network.",
+      "The asset owner approves each patch disposition; named people confirm or reject every draft."]),
+    ("Gas transmission pipeline", "Pipeline Integrity Watch", "https://codeatoms.ai/pipeline-integrity-gas-transmission-us/",
+     ["Open weights on premises is one of the design's fixed rules.",
+      "Everything runs on premises in the gas control centers and at the stations.",
+      "No data leaves the operator's boundary; telemetry leaves each station zone only through a hardware one way diode.",
+      "A pipeline controller decides every action."]),
+    ("Freight railroad", "Wayside Trend Watch", "https://codeatoms.ai/wayside-detector-trending-rail-us/",
+     ["Every model must run as open weights; the design names US origin weights because of the Entity List.",
+      "The railroad's own hardware, in its own data center.",
+      "No data leaves the railroad's boundary; detectors are read only and no vital circuit is touched.",
+      "A named person on the railroad decides every set out and every slow order; dispatch keeps the stop decision."]),
+    ("Port", "Port Twin", "https://codeatoms.ai/port-digital-twin-us/",
+     ["The hub lists every model in the port design as open weights the operator controls.",
+      "Virtual machines the port already operates, inside the continental United States.",
+      "Port data stays inside the continental United States, segmented across DMZ, industrial control and administrative zones.",
+      "The system proposes; a named person decides, and the decision record carries their identity."]),
+    ("Vehicle rebuild depot", "Depot Operating Object Model", "https://codeatoms.ai/factory-ontology-rebuild-depot-us/",
+     ["US origin open weights.",
+      "The depot's server room, on government hardware inside the government boundary.",
+      "Every machine interface stays read only; drawings and test data are handled as controlled unclassified information.",
+      "The test cell operator signs off every release or return."]),
+]
+
+
+def ci_tests(cta, goal):
+    """Move 23 (16 Dec 2026): the definition applied to six published designs, one row each, with Dataset JSON-LD."""
+    url = ORIGIN + "/american-sovereign-ai/critical-infrastructure-tests/"
+    head_row = "<tr><th>Operation</th>" + "".join(f"<th>{i}. {e(t)}</th>" for i, (t, _) in enumerate(DEF_TESTS, 1)) + "</tr>"
+    rows = "".join(f'<tr><td><b>{e(op)}</b><br><a href="{e(u)}">{e(name)}</a></td>' + "".join(f"<td>{e(c)}</td>" for c in cells) + "</tr>" for op, name, u, cells in CI_TESTS)
+    table = ('<section class="wide"><div class="reg" data-after><table><thead>' + head_row + '</thead><tbody>' + rows + '</tbody></table>'
+             f'<p class="mono">Definition version {DEF_VERSION}. Each cell quotes the published design or the <a href="https://codeatoms.ai/critical-infrastructure-cybersecurity/">critical infrastructure cybersecurity hub</a>, read on 16 December 2026. A test a design does not state would read "not stated"; all six state all four.</p></div></section>')
+    data = ld({"@context": "https://schema.org", "@type": "Dataset", "name": "American sovereign AI tests applied to six critical infrastructure designs",
+               "description": "Six published US critical infrastructure AI designs checked against the four tests of the American sovereign AI definition, version " + DEF_VERSION + ".",
+               "url": url, "dateModified": "2026-12-16", "version": DEF_VERSION, "license": "https://creativecommons.org/licenses/by/4.0/",
+               "creator": {"@type": "Person", "name": "Muhammad Umar"}, "publisher": {"@type": "Organization", "name": "American Stack", "url": ORIGIN},
+               "isBasedOn": [ORIGIN + "/american-sovereign-ai/definition/"] + [u for _, _, u, _ in CI_TESTS],
+               "variableMeasured": [t for t, _ in DEF_TESTS]})
+    write("/american-sovereign-ai/critical-infrastructure-tests/", "American Sovereign AI Tests on Six US Infrastructure Designs",
+          "The four tests of American sovereign AI applied to six published critical infrastructure designs: water, power, pipeline, rail, port and a rebuild depot.",
+          ("", "\n\n".join([
+              hero("The definition, applied", "Six infrastructure designs. Four tests each.",
+                   "Water, power, pipeline, rail, a port and a rebuild depot. Each published design is checked against the four tests of American sovereign AI, with the line that answers each test.", cta=False),
+              sec("Current state", "A definition is only useful <em>when it can be checked.</em>",
+                  "The four tests are facts about the operator: whose weights, whose hardware, whose records, whose decision. Here they are checked against real designs an American operator can read today."),
+              table,
+              sec("Value", "Operators keep the weights, the records <em>and the decision.</em>",
+                  "Every one of the six passes all four tests. That is the shape American Sovereign AI takes inside critical infrastructure: American open weight models, on hardware the operator holds, with a named person deciding.",
+                  extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/definition/">The definition, version 1.0</a><a class="btn out" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-sovereign-ai/nspm-19/">NSPM-19, an operator plan</a><a class="btn out" href="/contact/?start=' + urllib.parse.quote("American sovereign AI tests for our operation") + '">Request a deployment</a></div>', cls="tint"),
+              goal, cta])), head=data)
 
 
 def nice_date(iso):

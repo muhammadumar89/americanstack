@@ -58,7 +58,7 @@ Read on the primary source and Nextgov on 15 December 2026. The memo binds feder
 
 ## The map stays with the operator. 
 
-An inventory of every exposed system is the record an attacker wants most. When the AI that builds it runs on American open weight models the operator holds, the map, the reasons and the learning stay inside its perimeter, on the record. What American Sovereign AI means News, dated The model register Request a deployment §04 The goal 
+An inventory of every exposed system is the record an attacker wants most. When the AI that builds it runs on American open weight models the operator holds, the map, the reasons and the learning stay inside its perimeter, on the record. What American Sovereign AI means News, dated The model register The tests applied to six designs Request a deployment §04 The goal 
 
 ## Help American Sovereign AI win, in America and around the world. 
 
