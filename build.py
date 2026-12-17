@@ -1095,29 +1095,117 @@ def plat_block():
             f'<ul role="list">{rows}</ul></div></section>')
 
 
+PP_SITE = {'op': 'Pump station restart', 'objs': ['pump', 'power feed', 'main line', 'valve'], 'approver': 'shift engineer', 'placecap': 'The United States', 'mission': 'Helping American Sovereign AI win, in America and around the world.', 'sov': '/american-sovereign-ai/', 'sovl': 'What American Sovereign AI means', 'st': {'pragma': ('Agents on American open weights.', 'Governed by your rules, inside your perimeter, better after every run.'), 'engram': ("Your operation's judgment, kept.", 'Every decision stays inside your perimeter and becomes weights you own.'), 'noesis': ('A model you hold is a model you can read.', 'Open American open weights and see what your model judges with.')}}  # 17 Dec 2026 (Umar): richer product pages in the codeatoms.ai language, in this Stack's own context
+
+
+def _pp_win(title, side, rows):
+    """A drawn product window: an illustration of the design, built from rows (kind, a, b)."""
+    out = []
+    for r in rows:
+        kind, a, b = (list(r) + ["", ""])[:3]
+        if kind == "h":
+            out.append(f'<p class="w-h">{e(a)}</p>')
+        elif kind == "msg":
+            out.append(f'<p class="w-msg">{e(a)}</p>')
+        elif kind == "say":
+            out.append(f'<p class="w-say">{e(a)}</p>')
+        elif kind == "ok":
+            out.append(f'<p class="w-ok"><i></i>{e(a)}<span>{e(b)}</span></p>')
+        elif kind == "card":
+            out.append(f'<div class="w-card"><b>{e(a)}</b><span>{e(b)}</span></div>')
+        elif kind == "rule":
+            out.append(f'<p class="w-rule">{e(a)}</p>')
+        elif kind == "kv":
+            out.append(f'<p class="w-kv"><span>{e(a)}</span><b>{e(b)}</b></p>')
+        elif kind == "bar":
+            out.append(f'<div class="w-bar"><span>{e(a)}</span><u><i style="width:{int(b)}%"></i></u></div>')
+        elif kind == "spark":
+            out.append('<svg class="w-spark" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="2" points="0,40 30,38 60,41 90,37 120,39 150,36 180,38 210,30 240,22 270,16 300,12"/></svg>')
+    sd = "".join(f'<li class="{"on" if i == 0 else ""}">{e(x)}</li>' for i, x in enumerate(side))
+    return (f'<div class="pp-win" aria-hidden="true"><div class="w-bar-top"><i></i><i></i><i></i><span class="mono">{e(title)}</span></div>'
+            f'<div class="w-body"><ul class="w-side">{sd}</ul><div class="w-main">{"".join(out)}</div></div></div>')
+
+
+def _pp_steps(items):
+    return '<ol class="pp-steps">' + "".join(f'<li><b>{"ABCD"[i]}</b><p>{e(t)}</p></li>' for i, t in enumerate(items)) + "</ol>"
+
+
 def platform_pages(cta, goal):
-    """One page for Hyper Pragma, Hyper Engram and Hyper Noesis (Hyper Ontology keeps its own page), with how each model we deploy fits."""
-    S = PLAT_SITE
-    loop = ('<div class="cta" data-after>' + "".join(f'<a class="btn out" href="{path}">{e(name)}</a>' for _k, name, _l, path, _w, _h in PLAT)
-            + '<a class="btn out" href="/deploy/">Every model we deploy</a></div>')
+    """Hyper Pragma, Hyper Engram and Hyper Noesis: a dark hero with the wordmark, a two tone statement, a product window with lettered steps,
+    the model stack, four numbered features, this Stack's mission, and the four platforms. Hyper Ontology keeps its own page."""
+    S, P = PLAT_SITE, PP_SITE
+    fr = next((m for m in DEPLOY if m["tier"] == "Frontier"), DEPLOY[0]); lo = next((m for m in DEPLOY if m["tier"] == "Local"), DEPLOY[-1])
+    F, L, op, objs, appr, who, place = fr["name"], lo["name"], P["op"], P["objs"], P["approver"], S["who"], S["place"]
+    D = {
+     "pragma": dict(short="Pragma", how_h="Agents that run the operation, and learn from every run.",
+        how_l=f"Hyper Pragma puts {F} to work as agents that read your ontology, take governed actions and get better after every run.",
+        win=("Pragma", ["New chat", "Chats", "Projects", "Tasks"], [("msg", f"Run the {op.lower()} check and draft what is needed."), ("say", "I will read the ontology first, then pull the open records."),
+             ("ok", "search the ontology", f"{objs[0]}, {objs[1]}"), ("ok", f"read {objs[2]} records", "inside your boundary"), ("card", "Draft ready for approval", f"Routed to the {appr}"), ("kv", "Model", f"{F} · on your hardware")]),
+        steps=["Before it acts, the agent reads the ontology: what each object means, and which actions it may take.", "It checks what already exists, so it never does the same work twice.",
+               f"It drafts through the ontology's own actions, cites the records, and leaves the decision to the {appr}."],
+        feats=[("Built on your ontology", ["An agent never guesses what a record means. It reads the ontology first: every object, every link and the actions your operation allows.", "The rules travel with the agent. Every agent carries the same rules, enforced on every run."],
+                ("Ontology", ["Objects", "Rules"], [("h", f"{op} ontology")] + [("card", o, "An object every agent reads before it acts") for o in objs[:3]] + [("rule", "Never close a record. Only propose it."), ("rule", "Never act twice on one case. Check first.")])),
+               ("The right model for each job", [f"{F} takes the long reasoning in the data centre. {L} runs on one machine at the site.", "Hyper Pragma routes each job to the model that fits it. Swap a model and the context, the memory and the rules stay."],
+                ("Routing", ["Models", "Routes"], [("h", "Which model does what"), ("kv", "Long reasoning", F), ("kv", "At the site, no link out", L), ("kv", "Approval", appr.capitalize()), ("rule", "Swap the model. Keep the context.")])),
+               ("A fleet on a schedule", ["Each agent has one job: watch, triage, gather evidence, maintain, audit.", "They run on their own schedule, inside your walls, and every agent carries the same hard rules."],
+                ("Scheduled", ["Tasks", "Runs"], [("h", "Scheduled tasks"), ("kv", "intake", "every 30 minutes"), ("kv", "triage", "twice an hour"), ("kv", "evidence", "hourly"), ("kv", "maintainer", "hourly"), ("kv", "audit", "weekly")])),
+               ("Better after every run", ["After each run a judge grades the work against the workflow's own instructions, with a reason.", "The workflow writes a lesson from the grade and starts its next run with its best lessons. A person can stop any lesson."],
+                ("Memory", ["Runs", "Lessons"], [("h", "Self improving memory"), ("kv", "Latest run", "Strong"), ("bar", "Score", 92), ("rule", "Lesson: end every run with one line of counts."), ("rule", "Lesson: look for an existing record before creating one.")]))]),
+     "engram": dict(short="Engram", how_h="Every decision kept. Then turned into a model you own.",
+        how_l="Hyper Engram records what your people and agents decide, keeps it inside your boundary, and distills it into weights that belong to you.",
+        win=("Engram", ["Decisions", "Corrections", "Lessons", "Distillation"], [("h", "Decision record"), ("card", f"{op}: draft approved", f"{appr.capitalize()} · reason recorded"), ("card", f"{op}: draft changed", "The correction is kept as a lesson"),
+             ("kv", "Kept inside", P["placecap"]), ("bar", "Decisions toward distillation", 64), ("kv", "Teacher", F), ("kv", "Distilled into", L)]),
+        steps=["Every draft, approval, change and rejection is kept, with who decided and why.", "The record never leaves your boundary, and no training data is exported.",
+               "When there are enough decisions, they are distilled into a model that carries your own expertise."],
+        feats=[("Every decision, on the record", ["Agents draft and people decide. Both sides of that exchange are kept.", f"A correction by the {appr} is worth more than a thousand documents, so it is never lost."],
+                ("Decisions", ["All", "Changed"], [("h", "This week"), ("card", "Approved as drafted", "Kept with the approver's name"), ("card", "Changed before approval", "Kept with the reason"), ("card", "Rejected", "Kept, and never drafted that way again")])),
+               ("Inside your boundary", ["Memory builds up in your own environment, on storage you hold.", f"Nothing learned from your operation leaves {place}."],
+                ("Boundary", ["Store", "Access"], [("h", "Where the memory lives"), ("kv", "Memory store", "Your own servers"), ("kv", "Country", P["placecap"]), ("kv", "Exported training data", "None"), ("kv", "Held by", f"The {who}")])),
+               ("From a frontier model to one you own", [f"{F} does the work first, and every correction is kept.", f"That judgment is distilled into a small model such as {L}, which runs on one machine."],
+                ("Distillation", ["Teacher", "Student"], [("h", "Distillation"), ("kv", "Teacher", F), ("bar", "Decision density", 64), ("kv", "Student", L), ("rule", "The student belongs to you.")])),
+               ("Yours outright", ["The decision archive and the distilled model are yours.", "They stay when a contract ends, and they move with you to the next model."],
+                ("Holdings", ["Assets"], [("h", "What you hold"), ("ok", "The decision archive", ""), ("ok", "The lessons", ""), ("ok", "The distilled weights", ""), ("ok", "The right to inspect them", "")]))]),
+     "noesis": dict(short="Noesis", how_h="Open the model. See what it judges with.",
+        how_l="Hyper Noesis opens the weights you hold, surfaces the concepts the model uses, and watches them for drift.",
+        win=("Noesis", ["Models", "Concepts", "Drift", "Corrections"], [("h", "Concepts in use"), ("bar", f"{objs[0]} overdue", 82), ("bar", f"{objs[3]} missing", 67), ("bar", "approval outstanding", 41),
+             ("kv", "Model", f"{L} · weights you hold"), ("card", "Drift watch", "No concept moved this week")]),
+        steps=["It opens a model you hold: the one Hyper Engram distilled, or an open weight model you run.", "It surfaces the concepts the model uses when it judges a case.",
+               "It watches those concepts over time and tells you when one drifts."],
+        feats=[("Only possible on weights you hold", ["A model behind someone else's service cannot be opened.", f"{L} ships with open weights, so the model can be read as well as run."],
+                ("Models", ["Held", "Inspect"], [("h", "Models you can open"), ("kv", L, "Open weights, held by you"), ("kv", F, "Open weights, held by you"), ("kv", "Your distilled model", "Yours outright"), ("rule", "A model you hold is a model you can study.")])),
+               ("Concepts, in plain words", ["Each concept is named in the words of your own operation.", "Your engineers see which concepts fired on a case, and how strongly."],
+                ("Concepts", ["Case", "All"], [("h", "On this case"), ("bar", f"{objs[0]} overdue", 82), ("bar", f"{objs[1]} worn", 58), ("bar", f"{objs[3]} missing", 67), ("bar", "approval outstanding", 41)])),
+               ("Drift, caught early", ["A concept that shifts is a model that is changing its mind.", "Hyper Noesis flags the shift before it reaches a decision."],
+                ("Drift", ["Watch", "Alerts"], [("h", f"{objs[0]} overdue · twelve weeks"), ("spark", "", ""), ("kv", "Status", "Rising, flagged"), ("kv", "Sent to", appr.capitalize())])),
+               ("Correct it and carry it forward", ["What you find goes back to Hyper Engram as a correction.", "The next distilled model carries the fix."],
+                ("Corrections", ["Open", "Closed"], [("h", "Corrections"), ("ok", "Concept reviewed", ""), ("ok", "Correction recorded in Hyper Engram", ""), ("ok", "Carried into the next model", "")]))]),
+    }
     for key, name, layer, path, what, how in PLAT:
         if key == "ontology":
             continue
-        fits = '<div class="faq" data-after>' + "".join(
-            f'<h3>{e(name)} and <a href="/deploy/{m["slug"]}/">{e(m["name"])}</a></h3><p>{e(PLAT_FIT[key][m["slug"]])}</p>' for m in DEPLOY if m["slug"] in PLAT_FIT[key]) + "</div>"
-        hows = '<div class="faq" data-after>' + "".join(f"<p>{e(x)}</p>" for x in how) + "</div>"
-        start = urllib.parse.quote(name + ": ")
+        d = D[key]; a, b = P["st"][key]; start = urllib.parse.quote(name + ": ")
+        idx = "".join(f'<li><a href="#{h}">{e(t)}</a></li>' for h, t in [("how", "How it works"), ("models", "The model stack"), ("f1", d["feats"][0][0]), ("mission", "The mission")])
+        heroh = (f'<section class="pp-hero"><div class="pp-stage">{_pp_win(*d["win"])}</div><div class="pp-foot"><div><p class="mono">{e(S["stack"])} · Hyper Anthologies · {e(layer)}</p>'
+                 f'<h1 class="pp-wm"><span>Hyper</span> {e(d["short"])}.</h1><p class="pp-d">{e(S["d"][key])}.</p></div><ul class="pp-idx mono">{idx}<li><a href="/contact/?start={start}">Request a deployment →</a></li></ul></div></section>')
+        state = (f'<section class="pp-state"><div class="pp-top mono"><span>Hyper <i>{{</i> {e(d["short"])} <i>}}</i></span><a href="/contact/?start={start}">Request a deployment</a></div>'
+                 f'<h2 data-glide><span>{e(a)}</span> <span class="m">{e(b)}</span></h2><p class="mono pp-sf">{e(what)}</p></section>')
+        howh = (f'<section class="pp-blk" id="how"><div class="pp-in" data-glide><p class="pp-eye">How it works</p><div class="pp-two"><h2>{e(d["how_h"])}</h2><p class="pp-lede">{e(d["how_l"])}</p></div>'
+                f'<div class="pp-demo">{_pp_win(*d["win"])}{_pp_steps(d["steps"])}</div><p class="mono pp-cap">Illustrative screen. Operation shown: {e(op.lower())}.</p></div></section>')
+        rows = "".join(f'<li><div><p class="mono">{e(m["tier"])} model</p><h3><a href="/deploy/{m["slug"]}/">{e(m["name"])}</a></h3><p class="pp-hw">{e(m["hw_short"])}</p></div><p>{e(PLAT_FIT[key][m["slug"]])}</p></li>'
+                       for m in DEPLOY if m["slug"] in PLAT_FIT[key])
+        models = (f'<section class="pp-blk pp-models" id="models"><div class="pp-in" data-glide><p class="pp-eye">The model stack</p><div class="pp-two"><h2>How {e(S["models"])} fit {e(name)}.</h2>'
+                  f'<p class="pp-lede">Each model we deploy is served differently, because each one is different. This is the deployment design for the models on {e(S["stack"])} today.</p></div><ul class="pp-mrows">{rows}</ul>'
+                  '<p class="mono pp-cap"><a href="/deploy/">Every model we deploy</a></p></div></section>')
+        feats = "".join(f'<section class="pp-blk pp-f{" alt" if i % 2 == 0 else ""}" id="f{i}"><div class="pp-in" data-glide><div class="pp-fgrid"><div><p class="mono pp-num">/0.{i}</p><h3>{e(t)}</h3>{_pp_steps(st)}</div>{_pp_win(*w)}</div></div></section>'
+                        for i, (t, st, w) in enumerate(d["feats"], 1))
+        mission = (f'<section class="pp-mission" id="mission"><div class="pp-in" data-glide><p class="mono">The mission</p><h2>{e(P["mission"])}</h2>'
+                   f'<p>{e(name)} is one of the four platforms {e(S["stack"])} deploys toward it, on hardware the {e(who)} holds in {e(place)}.</p>'
+                   f'<div class="cta"><a class="btn white" href="/contact/?start={start}">Request a deployment</a><a class="btn line" href="{P["sov"]}">{e(P["sovl"])}</a></div></div></section>')
+        title, desc = TITLES[path] if path in TITLES else ("", "")
         write(path, {"pragma": f'Hyper Pragma: Governed AI Agents on Open Weights | {S["stack"]}', "engram": f'Hyper Engram: The AI Memory You Own | {S["stack"]}',
                      "noesis": f'Hyper Noesis: Inspect the AI Model You Hold | {S["stack"]}'}[key],
               S["d"][key] + f'. {name}: {layer.lower()} of Hyper Anthologies.',
-              ("", "\n\n".join([
-                  hero(f"Hyper Anthologies · {layer}", name + ".", S["d"][key] + ".", cta=False),
-                  sec("What it is", f"{e(layer)}, <em>inside your boundary.</em>", e(what), extra=hows),
-                  sec("The models", f"How {e(S['models'])} <em>fit {e(name)}.</em>", f"Each model we deploy is served differently, because each one is different. This is the deployment design for the models on {e(S['stack'])} today.", extra=fits, cls="tint"),
-                  sec("The loop", "Four platforms, <em>one loop.</em>", "Hyper Ontology comes first. Hyper Pragma turns it into governed action, Hyper Engram keeps what the work teaches, and Hyper Noesis makes it inspectable. You can adopt them one at a time.", extra=loop),
-                  sec("What you hold", "Deployed by us. <em>Owned by you.</em>", f"Our engineers work inside your environment in {e(S['place'])}. Everything built from your operation stays with the {e(S['who'])}.",
-                      extra=f'<div class="cta" data-after><a class="btn dark" href="/contact/?start={start}">Request a deployment</a><a class="btn out" href="/deploy/">Every model we deploy</a></div>', cls="tint"),
-                  goal, cta])))
+              ("", "\n\n".join([heroh, state, howh, models, feats, mission, plat_block(), goal, cta]) + GLIDE_JS), cls="sub pp")
 
 
 # ------------------------------------------------------------------ goal two (Umar, 17 Dec 2026): the deployment platform. One dict per model; every fact read on the maker's page and linked.
