@@ -14,7 +14,7 @@ Definition version 1.0. Each cell quotes the published design or the critical in
 
 ## Operators keep the weights, the records and the decision. 
 
-Every one of the six passes all four tests. That is the shape American Sovereign AI takes inside critical infrastructure: American open weight models, on hardware the operator holds, with a named person deciding. The definition, version 1.0 What American Sovereign AI means NSPM-19, an operator plan Request a deployment §03 The goal 
+Every one of the six passes all four tests. That is the shape American Sovereign AI takes inside critical infrastructure: American open weight models, on hardware the operator holds, with a named person deciding. The definition, version 1.0 What American Sovereign AI means NSPM-19, an operator plan For consulting partners Request a deployment §03 The goal 
 
 ## Help American Sovereign AI win, in America and around the world. 
 

@@ -858,6 +858,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
     news(cta, goal)
     nspm(cta, goal)
     ci_tests(cta, goal)
+    partners_kit(cta, goal)
     print("built home and 9 pages")
     ps = blog(cta)
     sitemap(ps)
@@ -956,8 +957,47 @@ def definition(cta, goal):
               log,
               sec("Read next", "The policy behind it. <em>The models that pass the first test.</em>",
                   "America's AI Action Plan encourages open weight AI. The register lists the American open weight families an operator can hold today.",
-                  extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-open-weight-policy-timeline/">Federal policy, dated</a><a class="btn out" href="/american-open-weight-models/">The model register</a><a class="btn out" href="/american-sovereign-ai/news/">News, dated</a><a class="btn out" href="/american-sovereign-ai/critical-infrastructure-tests/">The tests applied to six designs</a></div>'),
+                  extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-open-weight-policy-timeline/">Federal policy, dated</a><a class="btn out" href="/american-open-weight-models/">The model register</a><a class="btn out" href="/american-sovereign-ai/news/">News, dated</a><a class="btn out" href="/american-sovereign-ai/critical-infrastructure-tests/">The tests applied to six designs</a><a class="btn out" href="/american-sovereign-ai/for-consulting-partners/">For consulting partners</a></div>'),
               goal, cta])), head=art)
+
+
+def partners_kit(cta, goal):
+    """Move 26 (17 Dec 2026): the partner kit for US consulting firms that deliver AI to operators; test sheet, citation and a text badge."""
+    url = ORIGIN + "/american-sovereign-ai/definition/"
+    steps = [("Run the four tests with your client", "Sit with the operator and check each test against its own system: whose weights, whose hardware, whose records, whose decision."),
+             ("Hand over the test sheet", "Leave the one page sheet below with the client, filled in with the answers you found together. It is theirs to keep and to show."),
+             ("Cite the version", "In your proposal or on your own page, cite the definition by its version, so your client can read the same four tests you used.")]
+    st = '<ol class="steps" data-after>' + "".join(f'<li><p class="mono">Step {i}</p><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, (t, d) in enumerate(steps, 1)) + "</ol>"
+    sheet = ('<div class="faq sheet" data-after><p class="mono">Test sheet: American Sovereign AI, definition ' + DEF_VERSION + '. Operator: ________________ Date: ________</p>'
+             + "".join(f"<h3>{i}. {e(t)}</h3><p>{e(d)}</p><p class=\"mono\">Answer: ____________________________________________ Holds: yes / no</p>" for i, (t, d) in enumerate(DEF_TESTS, 1))
+             + f'<p class="mono">All four must hold. Definition: {e(url)}</p></div>'
+             '<div class="cta" data-after><button class="btn dark" type="button" onclick="window.print()">Print the test sheet</button></div>')
+    plain = f"Muhammad Umar. American Sovereign AI: A Definition, version {DEF_VERSION}. American Stack, {nice_date(DEF_DATE)}. {url}"
+    badge = f'<a href="{url}">Tested against American Sovereign AI, definition {DEF_VERSION}</a>'
+    kit = (f'<div class="faq" data-after><h3>Plain citation</h3><pre class="mono" id="pk-cite">{e(plain)}</pre>'
+           f'<h3>Text badge for your page or proposal</h3><pre class="mono" id="pk-badge">{e(badge)}</pre></div>'
+           '<div class="cta" data-after><button class="btn dark" type="button" id="pk-copy-cite">Copy the citation</button><button class="btn out" type="button" id="pk-copy-badge">Copy the badge</button></div>'
+           '<p class="mono" id="pk-msg" aria-live="polite"></p>')
+    js = ("<script>(function(){var m=document.getElementById('pk-msg');function c(id,kind){var t=document.getElementById(id).textContent;"
+          "if(!navigator.clipboard){m.textContent='Select the text and copy it.';return}navigator.clipboard.writeText(t).then(function(){m.textContent='Copied.';try{if(window.gtag)gtag('event','partner_kit_copied',{kind:kind})}catch(x){}},function(){m.textContent='Select the text and copy it.'})}"
+          "document.getElementById('pk-copy-cite').addEventListener('click',function(){c('pk-cite','citation')});"
+          "document.getElementById('pk-copy-badge').addEventListener('click',function(){c('pk-badge','badge')})})();</script>")
+    write("/american-sovereign-ai/for-consulting-partners/", "American Sovereign AI for Consulting Partners | American Stack",
+          "For US consulting firms that deliver AI to operators: run the four tests of American sovereign AI with a client, hand over the sheet, cite the version.",
+          ("", "\n\n".join([
+              hero("For consulting partners", "Deliver American sovereign AI your client can check.",
+                   "For the US firms that bring AI to operators in water, power, pipelines, rail, ports and plants. Run four tests with your client, leave them the sheet, and cite the version you used.", cta=False),
+              sec("Current state", "Clients hear the word sovereign <em>in every proposal.</em>",
+                  "Without a shared definition, each vendor means something different. Four tests, each a fact about the operator, give your client a way to check what they are buying.",
+                  extra=st),
+              sec("The test sheet", "One page, <em>four tests.</em>",
+                  "Print it, fill it in with the operator, and leave it with them. American open weight models only, on hardware the operator holds in the United States.", extra=sheet, cls="tint"),
+              sec("Cite it", "A citation and a badge, <em>for your own proposals.</em>",
+                  "Both link to the versioned definition, so a reader of your proposal can check the same four tests.", extra=kit + js),
+              sec("Read next", "The definition, the tests applied, <em>and how CodeNinja Atoms works with partners.</em>",
+                  "American Sovereign AI wins when operators hold the weights, the records and the decision.",
+                  extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/definition/">The definition, version 1.0</a><a class="btn out" href="/american-sovereign-ai/critical-infrastructure-tests/">The tests applied to six designs</a><a class="btn out" href="https://codeatoms.ai/partners/">Partner with CodeNinja Atoms</a><a class="btn out" href="/contact/?start=' + urllib.parse.quote("Consulting partner: a client deployment") + '">Talk to us about a client</a></div>', cls="tint"),
+              goal, cta])))
 
 
 NEWS = [  # move 17, 14 Dec 2026: newest first; each entry read on its primary source and one other outlet the day it was added
@@ -1112,7 +1152,7 @@ def ci_tests(cta, goal):
               table,
               sec("Value", "Operators keep the weights, the records <em>and the decision.</em>",
                   "Every one of the six passes all four tests. That is the shape American Sovereign AI takes inside critical infrastructure: American open weight models, on hardware the operator holds, with a named person deciding.",
-                  extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/definition/">The definition, version 1.0</a><a class="btn out" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-sovereign-ai/nspm-19/">NSPM-19, an operator plan</a><a class="btn out" href="/contact/?start=' + urllib.parse.quote("American sovereign AI tests for our operation") + '">Request a deployment</a></div>', cls="tint"),
+                  extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/definition/">The definition, version 1.0</a><a class="btn out" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-sovereign-ai/nspm-19/">NSPM-19, an operator plan</a><a class="btn out" href="/american-sovereign-ai/for-consulting-partners/">For consulting partners</a><a class="btn out" href="/contact/?start=' + urllib.parse.quote("American sovereign AI tests for our operation") + '">Request a deployment</a></div>', cls="tint"),
               goal, cta])), head=data)
 
 

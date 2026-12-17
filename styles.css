@@ -560,3 +560,10 @@ body.sub main>section.aineko:first-of-type{padding-top:40px}
 .chooser fieldset{border:0;margin:0 0 18px;padding:0}
 .chooser legend{font-weight:600;margin-bottom:8px}
 .chooser label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+
+/* move 26 (17 Dec 2026): print the partner test sheet with reveal content visible */
+@media print {
+  header, nav, footer, .mq, .cta, #pk-msg { display: none !important; }
+  [data-after], [data-rise] { opacity: 1 !important; transform: none !important; visibility: visible !important; }
+  body { background: #fff !important; color: #000 !important; }
+}
