@@ -62,7 +62,7 @@ Hyper Engram keeps every decision and correction made while Inkling 2 Mini works
 
 ### Hyper Noesis and Inkling 2 Mini 
 
-Because you hold the weights, Hyper Noesis can open them. It surfaces the concepts the model judges with and watches them for drift. Hyper Ontology Agents and memory The whole stack §05 Steps and timeline 
+Because you hold the weights, Hyper Noesis can open them. It surfaces the concepts the model judges with and watches them for drift. Hyper Ontology Hyper Pragma Hyper Engram Hyper Noesis The whole stack §05 Steps and timeline 
 
 ## Ninety days, one operation. 
 

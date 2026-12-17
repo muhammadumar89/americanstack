@@ -83,21 +83,33 @@ A utility, a port or a depot is sovereign in AI when nothing it depends on can b
 
 - Talent The operator's own engineers build it and own it, working with coding agents. The capacity stays in the country. 
 
-- Continuity The ontology, the code and the memory belong to the operator. Each model keeps its maker's license, and the operator chooses the model. A better model goes in underneath and everything learned is kept. What American Sovereign AI means The four layers §02 The platform 
+- Continuity The ontology, the code and the memory belong to the operator. Each model keeps its maker's license, and the operator chooses the model. A better model goes in underneath and everything learned is kept. What American Sovereign AI means The four layers 
 
-## One agent, one ontology, and everything built on it. 
+Hyper Anthologies · The platform for American open weights 
 
-Each part has its own page. Each is a layer the operator owns. Start with Aineko to watch an ontology being built. The coding agent 
+- 
 
-### Aineko → The ontology 
+### Hyper Pragma 
 
-### Hyper Ontology → Agents and memory 
+Run American open weight models as governed agents, inside your perimeter /0.1 
 
-### Pragma and Engram → For your engineers 
+- 
 
-### Developers → The four layers 
+### Hyper Ontology 
 
-### The Stack → 
+Give every American model the meaning and the rules of your operation /0.2 
+
+- 
+
+### Hyper Engram 
+
+Keep what your operation learns, and distill it into weights you own /0.3 
+
+- 
+
+### Hyper Noesis 
+
+Open the weights you hold, and see the concepts your model judges with /0.4 
 
 Start here 
 
@@ -972,7 +984,7 @@ The inspection: the concepts your model judges with, opened and watched for drif
 
 ### Hyper Praxis 
 
-The simulation: the operation is modelled and measured before anything is installed. Hyper Ontology Agents and memory The whole stack §03 Where it runs 
+The simulation: the operation is modelled and measured before anything is installed. Hyper Ontology Hyper Pragma Hyper Engram Hyper Noesis The whole stack §03 Where it runs 
 
 ## Three environments, all of them yours. 
 
@@ -1080,7 +1092,7 @@ Hyper Engram keeps every decision and correction made while Amazon Ergo works, a
 
 ### Hyper Noesis and Amazon Ergo 
 
-Because you hold the weights, Hyper Noesis can open them. It surfaces the concepts the model judges with and watches them for drift. Hyper Ontology Agents and memory The whole stack §05 Steps and timeline 
+Because you hold the weights, Hyper Noesis can open them. It surfaces the concepts the model judges with and watches them for drift. Hyper Ontology Hyper Pragma Hyper Engram Hyper Noesis The whole stack §05 Steps and timeline 
 
 ## Ninety days, one operation. 
 
@@ -1232,7 +1244,7 @@ Hyper Engram keeps every decision and correction made while Inkling 2 Mini works
 
 ### Hyper Noesis and Inkling 2 Mini 
 
-Because you hold the weights, Hyper Noesis can open them. It surfaces the concepts the model judges with and watches them for drift. Hyper Ontology Agents and memory The whole stack §05 Steps and timeline 
+Because you hold the weights, Hyper Noesis can open them. It surfaces the concepts the model judges with and watches them for drift. Hyper Ontology Hyper Pragma Hyper Engram Hyper Noesis The whole stack §05 Steps and timeline 
 
 ## Ninety days, one operation. 
 
@@ -1388,7 +1400,7 @@ Hyper Engram keeps every decision and correction made while Inkling 2 Small work
 
 ### Hyper Noesis and Inkling 2 Small 
 
-Because you hold the weights, Hyper Noesis can open them. It surfaces the concepts the model judges with and watches them for drift. Hyper Ontology Agents and memory The whole stack §05 Steps and timeline 
+Because you hold the weights, Hyper Noesis can open them. It surfaces the concepts the model judges with and watches them for drift. Hyper Ontology Hyper Pragma Hyper Engram Hyper Noesis The whole stack §05 Steps and timeline 
 
 ## Ninety days, one operation. 
 
@@ -1550,6 +1562,118 @@ Start with a guided trial on your own data, inside your own walls. Request a tri
 
 ---
 
+Source: https://americanstack.ai/hyper-engram/
+
+Hyper Anthologies · The Memory Layer 
+
+# Hyper Engram. 
+
+Keep what your operation learns, and distill it into weights you own. §01 What it is 
+
+## The Memory Layer, inside your boundary. 
+
+Hyper Engram keeps the decisions and the judgment created through the work, as memory that never leaves your boundary. When there is enough of it, that judgment is distilled into model weights you own. 
+
+Every draft, approval and correction is kept, with who decided and why. 
+
+The memory stays inside your boundary. No training data is exported. 
+
+When decisions are dense enough, they are distilled into a model that carries your own expertise. 
+
+The distilled model belongs to you outright. §02 The models 
+
+## How American open weight models fit Hyper Engram. 
+
+Each model we deploy is served differently, because each one is different. This is the deployment design for the models on American Stack today. 
+
+### Hyper Engram and Amazon Ergo 
+
+Every draft Ergo writes and every correction a person makes is kept. That record is the teaching material for the model you will own. 
+
+### Hyper Engram and Inkling 2 Small 
+
+Every draft Inkling 2 Small writes and every correction a person makes is kept, pictures included, tied to the object they show. 
+
+### Hyper Engram and Inkling 2 Mini 
+
+The judgment gathered from larger models is distilled into a small model such as Inkling 2 Mini, so a site keeps its expertise on one machine. §03 The loop 
+
+## Four platforms, one loop. 
+
+Hyper Ontology comes first. Hyper Pragma turns it into governed action, Hyper Engram keeps what the work teaches, and Hyper Noesis makes it inspectable. You can adopt them one at a time. Hyper Pragma Hyper Ontology Hyper Engram Hyper Noesis Every model we deploy §04 What you hold 
+
+## Deployed by us. Owned by you. 
+
+Our engineers work inside your environment in the United States. Everything built from your operation stays with the operator. Request a deployment Every model we deploy §05 The goal 
+
+## Help American Sovereign AI win, in America and around the world. 
+
+One operator at a time, one problem at a time. The model wins when the work runs on it. 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls. Request a trial See Aineko work
+
+---
+
+Source: https://americanstack.ai/hyper-noesis/
+
+Hyper Anthologies · The Interpretability Layer 
+
+# Hyper Noesis. 
+
+Open the weights you hold, and see the concepts your model judges with. §01 What it is 
+
+## The Interpretability Layer, inside your boundary. 
+
+Hyper Noesis makes the intelligence you own inspectable. It opens the model, surfaces the concepts it judges with, and watches them for drift. It is possible only because the weights are yours. 
+
+Open the model Hyper Engram distills, and any open weight model you hold. 
+
+See the concepts the model uses when it judges a case. 
+
+Watch those concepts over time and be told when they drift. 
+
+Correct what you find, and carry the intelligence forward. §02 The models 
+
+## How American open weight models fit Hyper Noesis. 
+
+Each model we deploy is served differently, because each one is different. This is the deployment design for the models on American Stack today. 
+
+### Hyper Noesis and Amazon Ergo 
+
+Ergo's licence lets you run, fine tune and modify the weights, so Hyper Noesis can inspect the model you run and any model distilled from it. 
+
+### Hyper Noesis and Inkling 2 Small 
+
+Inkling 2 Small ships under Apache 2.0 with open weights, so nothing stands between Hyper Noesis and the model. 
+
+### Hyper Noesis and Inkling 2 Mini 
+
+Inkling 2 Mini ships under Apache 2.0 and is small enough to study closely, which makes it a good first model to open and understand. §03 The loop 
+
+## Four platforms, one loop. 
+
+Hyper Ontology comes first. Hyper Pragma turns it into governed action, Hyper Engram keeps what the work teaches, and Hyper Noesis makes it inspectable. You can adopt them one at a time. Hyper Pragma Hyper Ontology Hyper Engram Hyper Noesis Every model we deploy §04 What you hold 
+
+## Deployed by us. Owned by you. 
+
+Our engineers work inside your environment in the United States. Everything built from your operation stays with the operator. Request a deployment Every model we deploy §05 The goal 
+
+## Help American Sovereign AI win, in America and around the world. 
+
+One operator at a time, one problem at a time. The model wins when the work runs on it. 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls. Request a trial See Aineko work
+
+---
+
 Source: https://americanstack.ai/hyper-ontology/
 
 Swipe the drawing → 
@@ -1609,6 +1733,62 @@ Sources of record named in the published United States reference designs Built b
 ### Pragma and Engram → Start from 
 
 ### An industry ontology → 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls. Request a trial See Aineko work
+
+---
+
+Source: https://americanstack.ai/hyper-pragma/
+
+Hyper Anthologies · The Agentic Layer 
+
+# Hyper Pragma. 
+
+Run American open weight models as governed agents, inside your perimeter. §01 What it is 
+
+## The Agentic Layer, inside your boundary. 
+
+Hyper Pragma turns the context of your operation into governed action. Agents run inside your boundary, on weights you hold, and a named person approves every action that matters. 
+
+Dedicated inference for the models you hold, on your own hardware. 
+
+Agents read the ontology before they act, so no agent guesses what a record means. 
+
+The model is a component. Swap it when a better one ships and keep the context, the memory and the configuration. 
+
+Every workflow is graded against its own instructions after each run, and starts the next run with what it learned. §02 The models 
+
+## How American open weight models fit Hyper Pragma. 
+
+Each model we deploy is served differently, because each one is different. This is the deployment design for the models on American Stack today. 
+
+### Hyper Pragma and Amazon Ergo 
+
+Ergo carries the long agentic work. With a context window of 1 million tokens it reads a whole operation's records in one pass, and Hyper Pragma routes each action it drafts to a named approver. 
+
+### Hyper Pragma and Inkling 2 Small 
+
+Inkling 2 Small reads text and images, so Hyper Pragma agents can work from drawings, photographs and scanned records as well as tables. 
+
+### Hyper Pragma and Inkling 2 Mini 
+
+Inkling 2 Mini runs on one machine, so Hyper Pragma places an agent at the site itself: a depot, a plant or a control room with no link out. §03 The loop 
+
+## Four platforms, one loop. 
+
+Hyper Ontology comes first. Hyper Pragma turns it into governed action, Hyper Engram keeps what the work teaches, and Hyper Noesis makes it inspectable. You can adopt them one at a time. Hyper Pragma Hyper Ontology Hyper Engram Hyper Noesis Every model we deploy §04 What you hold 
+
+## Deployed by us. Owned by you. 
+
+Our engineers work inside your environment in the United States. Everything built from your operation stays with the operator. Request a deployment Every model we deploy §05 The goal 
+
+## Help American Sovereign AI win, in America and around the world. 
+
+One operator at a time, one problem at a time. The model wins when the work runs on it. 
 
 Start here 
 

@@ -34,7 +34,7 @@ The inspection: the concepts your model judges with, opened and watched for drif
 
 ### Hyper Praxis 
 
-The simulation: the operation is modelled and measured before anything is installed. Hyper Ontology Agents and memory The whole stack §03 Where it runs 
+The simulation: the operation is modelled and measured before anything is installed. Hyper Ontology Hyper Pragma Hyper Engram Hyper Noesis The whole stack §03 Where it runs 
 
 ## Three environments, all of them yours. 
 

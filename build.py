@@ -584,7 +584,7 @@ def site():
                 + "</div></div></section>" + FEAT_JS)
     def moved(h):  # 17 Dec 2026: sections moved off the home page keep working links
         return h.replace('href="#aineko"', 'href="/aineko/"').replace('href="#industries"', 'href="/industries/"').replace('href="#idea"', 'href="/thesis/#idea"').replace('href="#pov"', 'href="/thesis/#pov"')
-    home = moved("\n\n".join([B["HERO"], platform, B["SOVEREIGNTY"], products, cta]))
+    home = moved("\n\n".join([B["HERO"], platform, B["SOVEREIGNTY"], plat_block(), cta]))
     home = re.sub(r' data-(?:type|after)(?=[ >])', '', home) + GLIDE_JS
     write("/industries/", "Industries: AI Reference Designs | American Stack", "Open reference designs for American industry and the public sector: each one an ontology, agents and a named approver, on models the operator holds.",
           ("", "\n\n".join([hero("Industries", "Reference designs for American industry.", "Each design starts from one public problem and shows the ontology, the agents and the named approver that solve it.", cta=False), B["PUBLIC SECTOR"], B["INDUSTRIES"], cta])))
@@ -874,6 +874,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
     ci_tests(cta, goal)
     partners_kit(cta, goal)
     deploy_pages(cta, goal)
+    platform_pages(cta, goal)
     print("built home and 9 pages")
     ps = blog(cta)
     sitemap(ps)
@@ -1047,6 +1048,78 @@ window.addEventListener('scroll',kick,{passive:true});window.addEventListener('r
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script>"""
 
 
+# ------------------------------------------------------------------ the four platforms of Hyper Anthologies (Umar, 17 Dec 2026): the same platforms on every Stack, each described in this Stack's own context
+PLAT_SITE = {'stack': 'American Stack', 'label': 'The platform for American open weights', 'who': 'operator', 'place': 'the United States', 'models': 'American open weight models', 'd': {'pragma': 'Run American open weight models as governed agents, inside your perimeter', 'ontology': 'Give every American model the meaning and the rules of your operation', 'engram': 'Keep what your operation learns, and distill it into weights you own', 'noesis': 'Open the weights you hold, and see the concepts your model judges with'}}
+PLAT = [  # (key, name, layer, path, what it is, how it works)
+    ("pragma", "Hyper Pragma", "The Agentic Layer", "/hyper-pragma/",
+     "Hyper Pragma turns the context of your operation into governed action. Agents run inside your boundary, on weights you hold, and a named person approves every action that matters.",
+     ["Dedicated inference for the models you hold, on your own hardware.", "Agents read the ontology before they act, so no agent guesses what a record means.",
+      "The model is a component. Swap it when a better one ships and keep the context, the memory and the configuration.",
+      "Every workflow is graded against its own instructions after each run, and starts the next run with what it learned."]),
+    ("ontology", "Hyper Ontology", "The Foundation Layer", "/hyper-ontology/",
+     "Hyper Ontology carries what your operation means and how it moves: every object, field and link with a meaning an agent can read, and only the actions that are legal right now under the rules you set.", []),
+    ("engram", "Hyper Engram", "The Memory Layer", "/hyper-engram/",
+     "Hyper Engram keeps the decisions and the judgment created through the work, as memory that never leaves your boundary. When there is enough of it, that judgment is distilled into model weights you own.",
+     ["Every draft, approval and correction is kept, with who decided and why.", "The memory stays inside your boundary. No training data is exported.",
+      "When decisions are dense enough, they are distilled into a model that carries your own expertise.", "The distilled model belongs to you outright."]),
+    ("noesis", "Hyper Noesis", "The Interpretability Layer", "/hyper-noesis/",
+     "Hyper Noesis makes the intelligence you own inspectable. It opens the model, surfaces the concepts it judges with, and watches them for drift. It is possible only because the weights are yours.",
+     ["Open the model Hyper Engram distills, and any open weight model you hold.", "See the concepts the model uses when it judges a case.",
+      "Watch those concepts over time and be told when they drift.", "Correct what you find, and carry the intelligence forward."]),
+]
+PLAT_FIT = {  # how each platform serves each model we deploy; a deployment design, written from the model's own facts
+    "pragma": {"amazon-ergo": "Ergo carries the long agentic work. With a context window of 1 million tokens it reads a whole operation's records in one pass, and Hyper Pragma routes each action it drafts to a named approver.",
+               "inkling-2-small": "Inkling 2 Small reads text and images, so Hyper Pragma agents can work from drawings, photographs and scanned records as well as tables.",
+               "inkling-2-mini": "Inkling 2 Mini runs on one machine, so Hyper Pragma places an agent at the site itself: a depot, a plant or a control room with no link out.",
+               "glm-5-3": "GLM 5.3 is built for long engineering tasks, so Hyper Pragma gives it the work that runs for hours: reconciliations, code and plans with many steps.",
+               "ternary-bonsai-2-5-27b": "Bonsai fits in 5.93 GB, so Hyper Pragma places an agent at the site itself: a depot, a plant or a control room with no link out."},
+    "engram": {"amazon-ergo": "Every draft Ergo writes and every correction a person makes is kept. That record is the teaching material for the model you will own.",
+               "inkling-2-small": "Every draft Inkling 2 Small writes and every correction a person makes is kept, pictures included, tied to the object they show.",
+               "inkling-2-mini": "The judgment gathered from larger models is distilled into a small model such as Inkling 2 Mini, so a site keeps its expertise on one machine.",
+               "glm-5-3": "Every plan GLM 5.3 drafts and every correction a person makes is kept. That record is the teaching material for the model you will own.",
+               "ternary-bonsai-2-5-27b": "The judgment gathered from larger models is distilled into a small model such as Bonsai, so a site keeps its expertise on one machine."},
+    "noesis": {"amazon-ergo": "Ergo's licence lets you run, fine tune and modify the weights, so Hyper Noesis can inspect the model you run and any model distilled from it.",
+               "inkling-2-small": "Inkling 2 Small ships under Apache 2.0 with open weights, so nothing stands between Hyper Noesis and the model.",
+               "inkling-2-mini": "Inkling 2 Mini ships under Apache 2.0 and is small enough to study closely, which makes it a good first model to open and understand.",
+               "glm-5-3": "GLM 5.3 ships under its maker's own licence, so read it first. Hyper Noesis works on the weights you hold and on any model Hyper Engram distills.",
+               "ternary-bonsai-2-5-27b": "Bonsai ships under Apache 2.0 and is small enough to study closely, which makes it a good first model to open and understand."},
+}
+
+
+def plat_block():
+    """Home page: the platforms list, after Palantir's: a large name, one line in this Stack's context, a number, a hairline."""
+    S = PLAT_SITE
+    rows = "".join(f'<li><a href="{path}"><h3><span>Hyper</span> {e(name.split(" ", 1)[1])}</h3><p>{e(S["d"][key])}</p><i class="mono" aria-hidden="true">/0.{i}</i></a></li>'
+                   for i, (key, name, _l, path, _w, _h) in enumerate(PLAT, 1))
+    return (f'<section class="plat" id="platforms"><div class="plat-in" data-glide><p class="mono plat-k">Hyper Anthologies · {e(S["label"])}</p>'
+            f'<ul role="list">{rows}</ul></div></section>')
+
+
+def platform_pages(cta, goal):
+    """One page for Hyper Pragma, Hyper Engram and Hyper Noesis (Hyper Ontology keeps its own page), with how each model we deploy fits."""
+    S = PLAT_SITE
+    loop = ('<div class="cta" data-after>' + "".join(f'<a class="btn out" href="{path}">{e(name)}</a>' for _k, name, _l, path, _w, _h in PLAT)
+            + '<a class="btn out" href="/deploy/">Every model we deploy</a></div>')
+    for key, name, layer, path, what, how in PLAT:
+        if key == "ontology":
+            continue
+        fits = '<div class="faq" data-after>' + "".join(
+            f'<h3>{e(name)} and <a href="/deploy/{m["slug"]}/">{e(m["name"])}</a></h3><p>{e(PLAT_FIT[key][m["slug"]])}</p>' for m in DEPLOY if m["slug"] in PLAT_FIT[key]) + "</div>"
+        hows = '<div class="faq" data-after>' + "".join(f"<p>{e(x)}</p>" for x in how) + "</div>"
+        start = urllib.parse.quote(name + ": ")
+        write(path, {"pragma": f'Hyper Pragma: Governed AI Agents on Open Weights | {S["stack"]}', "engram": f'Hyper Engram: The AI Memory You Own | {S["stack"]}',
+                     "noesis": f'Hyper Noesis: Inspect the AI Model You Hold | {S["stack"]}'}[key],
+              S["d"][key] + f'. {name}: {layer.lower()} of Hyper Anthologies.',
+              ("", "\n\n".join([
+                  hero(f"Hyper Anthologies · {layer}", name + ".", S["d"][key] + ".", cta=False),
+                  sec("What it is", f"{e(layer)}, <em>inside your boundary.</em>", e(what), extra=hows),
+                  sec("The models", f"How {e(S['models'])} <em>fit {e(name)}.</em>", f"Each model we deploy is served differently, because each one is different. This is the deployment design for the models on {e(S['stack'])} today.", extra=fits, cls="tint"),
+                  sec("The loop", "Four platforms, <em>one loop.</em>", "Hyper Ontology comes first. Hyper Pragma turns it into governed action, Hyper Engram keeps what the work teaches, and Hyper Noesis makes it inspectable. You can adopt them one at a time.", extra=loop),
+                  sec("What you hold", "Deployed by us. <em>Owned by you.</em>", f"Our engineers work inside your environment in {e(S['place'])}. Everything built from your operation stays with the {e(S['who'])}.",
+                      extra=f'<div class="cta" data-after><a class="btn dark" href="/contact/?start={start}">Request a deployment</a><a class="btn out" href="/deploy/">Every model we deploy</a></div>', cls="tint"),
+                  goal, cta])))
+
+
 # ------------------------------------------------------------------ goal two (Umar, 17 Dec 2026): the deployment platform. One dict per model; every fact read on the maker's page and linked.
 DEPLOY_DAY = "17 December 2026"
 DEPLOY_SITE = {'stack': 'American Stack', 'who': 'operator', 'place': 'the United States', 'approver': 'person at the operator', 'hub_title': 'Deploy American Open Weight Models | American Stack', 'hub_desc': 'American Stack deploys American open weight models on hardware an operator holds: the model, where it runs, the stack above it and what it costs.', 'h1': 'We deploy American open weight models inside your perimeter.', 'lead': 'American Stack deploys frontier and local American open weight models on hardware an operator holds, with the ontology, the agents, the memory and the inspection above them. Every model here is made in the United States.', 'rule': 'Every model on this page is made in the United States. Federal, defence and critical infrastructure deployments use United States origin open weights only.', 'page_tail': 'on Your Own Hardware', 'req': 'Request this deployment'}
@@ -1074,7 +1147,7 @@ def deploy_pages(cta, goal):
                 f'<h3>Hyper Pragma on {e(n)}</h3><p>Hyper Pragma runs {e(n)} as the reasoning model behind governed agents, inside your boundary, on weights you hold. The model is a component: when a better one ships it goes in underneath, and your context, memory and configuration stay.</p>'
                 f'<h3>Hyper Engram with {e(n)}</h3><p>Hyper Engram keeps every decision and correction made while {e(n)} works, as memory that stays inside your boundary. When there is enough of it, that judgment is distilled into weights you own.</p>'
                 f'<h3>Hyper Noesis and {e(n)}</h3><p>Because you hold the weights, Hyper Noesis can open them. It surfaces the concepts the model judges with and watches them for drift.</p></div>'
-                '<div class="cta" data-after><a class="btn out" href="/hyper-ontology/">Hyper Ontology</a><a class="btn out" href="/agents/">Agents and memory</a><a class="btn out" href="/stack/">The whole stack</a></div>')
+                '<div class="cta" data-after><a class="btn out" href="/hyper-ontology/">Hyper Ontology</a><a class="btn out" href="/hyper-pragma/">Hyper Pragma</a><a class="btn out" href="/hyper-engram/">Hyper Engram</a><a class="btn out" href="/hyper-noesis/">Hyper Noesis</a><a class="btn out" href="/stack/">The whole stack</a></div>')
 
     def steps(n):
         rows = [("Weeks 1 to 2", "Simulate", "We model one operation in Hyper Praxis and agree the measure with you before anything is installed."),
@@ -1122,7 +1195,7 @@ def deploy_pages(cta, goal):
               '<h3>Hyper Engram</h3><p>The memory: decisions kept inside your boundary and distilled into weights you own.</p>'
               '<h3>Hyper Noesis</h3><p>The inspection: the concepts your model judges with, opened and watched for drift.</p>'
               '<h3>Hyper Praxis</h3><p>The simulation: the operation is modelled and measured before anything is installed.</p></div>'
-              '<div class="cta" data-after><a class="btn out" href="/hyper-ontology/">Hyper Ontology</a><a class="btn out" href="/agents/">Agents and memory</a><a class="btn out" href="/stack/">The whole stack</a></div>')
+              '<div class="cta" data-after><a class="btn out" href="/hyper-ontology/">Hyper Ontology</a><a class="btn out" href="/hyper-pragma/">Hyper Pragma</a><a class="btn out" href="/hyper-engram/">Hyper Engram</a><a class="btn out" href="/hyper-noesis/">Hyper Noesis</a><a class="btn out" href="/stack/">The whole stack</a></div>')
     localsec = f'<div class="faq" data-after><h3>Small models</h3><p>The local track above runs on a laptop, a desktop or one GPU.</p><h3>Kindi</h3><p>{e(KINDI)} <a href="{KINDI_URL}">Kindi</a></p></div>'
     items = ld({"@context": "https://schema.org", "@type": "ItemList", "name": f"Open weight models deployed by {S['stack']}",
                 "itemListElement": [{"@type": "ListItem", "position": i, "name": m["name"], "url": f'{ORIGIN}/deploy/{m["slug"]}/'} for i, m in enumerate(DEPLOY, 1)]})

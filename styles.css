@@ -636,3 +636,17 @@ section.featured .lbl h3 span{font-weight:300;opacity:.85;white-space:nowrap}
 @media (max-width:820px){section.featured{padding:28px 0 48px}section.featured .card{aspect-ratio:3/4}section.featured .lbl{left:12px;top:12px;max-width:calc(100% - 24px);padding:16px 18px 18px}section.featured .lbl h3{font-size:22px}section.featured .lbl .ear{font-size:12px;margin-bottom:9px}}
 section.featured .lbl h3{max-width:23ch}
 section.featured .lbl h3 span{font-size:.72em;font-weight:400;opacity:.8;margin-left:.15em;position:relative;top:-.08em}
+
+/* 17 Dec 2026 (Umar): the platforms list on the home page, after Palantir's */
+section.plat{background:#fff;color:#1E1F2B;padding:88px 0 96px}
+section.plat .plat-in{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+section.plat .plat-k{font-size:12px;color:#666874;margin:0 0 18px}
+section.plat ul{list-style:none;margin:0;padding:0;border-top:1px solid rgba(30,31,43,.14)}
+section.plat li{border-bottom:1px solid rgba(30,31,43,.14)}
+section.plat li a{position:relative;display:block;padding:26px 90px 30px 0;color:inherit;text-decoration:none}
+section.plat h3{font:300 clamp(44px,6.6vw,92px)/1 var(--sans);letter-spacing:-.045em;margin:0;color:#1E1F2B;transition:color .25s,transform .35s cubic-bezier(.2,.7,.2,1)}
+section.plat h3 span{color:#A3A6AE}
+section.plat p{font:400 clamp(16px,1.35vw,19px)/1.4 var(--sans);letter-spacing:-.01em;color:#1E1F2B;margin:14px 0 0;max-width:62ch}
+section.plat i{position:absolute;right:0;top:30px;font-style:normal;font-size:13px;color:#666874;transition:color .25s}
+section.plat li a:hover h3{color:#B31942;transform:translateX(10px)}section.plat li a:hover h3 span{color:#B31942;opacity:.55}section.plat li a:hover i{color:#B31942}
+@media (max-width:820px){section.plat{padding:56px 0 64px}section.plat li a{padding:20px 44px 24px 0}section.plat i{top:24px;font-size:12px}section.plat h3{font-size:clamp(38px,11vw,56px)}}

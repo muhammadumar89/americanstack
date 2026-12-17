@@ -48,21 +48,33 @@ A utility, a port or a depot is sovereign in AI when nothing it depends on can b
 
 - Talent The operator's own engineers build it and own it, working with coding agents. The capacity stays in the country. 
 
-- Continuity The ontology, the code and the memory belong to the operator. Each model keeps its maker's license, and the operator chooses the model. A better model goes in underneath and everything learned is kept. What American Sovereign AI means The four layers §02 The platform 
+- Continuity The ontology, the code and the memory belong to the operator. Each model keeps its maker's license, and the operator chooses the model. A better model goes in underneath and everything learned is kept. What American Sovereign AI means The four layers 
 
-## One agent, one ontology, and everything built on it. 
+Hyper Anthologies · The platform for American open weights 
 
-Each part has its own page. Each is a layer the operator owns. Start with Aineko to watch an ontology being built. The coding agent 
+- 
 
-### Aineko → The ontology 
+### Hyper Pragma 
 
-### Hyper Ontology → Agents and memory 
+Run American open weight models as governed agents, inside your perimeter /0.1 
 
-### Pragma and Engram → For your engineers 
+- 
 
-### Developers → The four layers 
+### Hyper Ontology 
 
-### The Stack → 
+Give every American model the meaning and the rules of your operation /0.2 
+
+- 
+
+### Hyper Engram 
+
+Keep what your operation learns, and distill it into weights you own /0.3 
+
+- 
+
+### Hyper Noesis 
+
+Open the weights you hold, and see the concepts your model judges with /0.4 
 
 Start here 
 
