@@ -591,3 +591,5 @@ body.sub main>section.aineko:first-of-type{padding-top:40px}
 section.film.hero::before{content:"";position:absolute;inset:0;z-index:1;background:#0A3161;mix-blend-mode:multiply;opacity:.5;pointer-events:none}
 .pt:nth-child(odd){border-top:2px solid #B31942}.pt:nth-child(even){border-top:2px solid #4A7BD0}
 .pt:nth-child(odd) .mono{color:#F0546A;opacity:1}.pt:nth-child(even) .mono{color:#8FB2EE;opacity:1}.pt:hover{border-color:#fff}.ptiles .pt-h a{color:#F0546A;opacity:1}
+/* 17 Dec 2026: standalone register tables have no typed heading to trigger their reveal, so show them */
+section.wide>.reg[data-after],section.wide>[data-after]{opacity:1!important;transform:none!important}
