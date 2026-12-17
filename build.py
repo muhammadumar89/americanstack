@@ -575,20 +575,17 @@ def site():
                   extra='<div class="cta" data-after><a class="btn dark" href="/blog/">Read the blog</a></div>', sid="blog")
               + post_cards(newest)) if newest else ""
 
-    def ptile(href, kick, title, img=""):
-        st = f' style="background-image:url({img})"' if img else ""
-        return f'<a class="pt" href="{href}"{st}><p class="mono">{kick}</p><h3>{title}</h3><span class="go mono">Open →</span></a>'
-    platform = ('<section class="ptiles" id="platform"><div class="pt-h"><h2>The platform</h2><a class="mono" href="/deploy/">Every model we deploy →</a></div><div class="pt-row">'
-                + ptile("/deploy/", "Deploy", "Open weight models, deployed inside your walls", "/assets/home-tile.jpg")
-                + ptile("/deploy/amazon-ergo/", "Frontier model", "Amazon Ergo, on hardware you hold", "/assets/home.jpg")
-                + ptile("/deploy/inkling-2-mini/", "Local AI", "Inkling 2 Mini, on one machine")
-                + ptile("/american-sovereign-ai/", "Sovereignty", "American Sovereign AI, defined")
-                + ptile("/hyper-ontology/", "Hyper Ontology", "The operation, written down as code")
-                + ptile("/industries/", "Industries", "Reference designs for American industry")
-                + "</div></section>")
+    FEAT = [('Deploy', 'Deploy', 'American open weight models, deployed inside your perimeter', '/deploy/', '/assets/featured/f0.jpg'), ('Amazon Ergo', 'Frontier model', 'Amazon Ergo, on hardware the operator holds', '/deploy/amazon-ergo/', '/assets/featured/f1.jpg'), ('Sovereignty', 'Sovereignty', 'American Sovereign AI, defined in four tests', '/american-sovereign-ai/', '/assets/featured/f2.jpg'), ('Local AI', 'Local AI', 'Inkling 2 Mini, running on one machine', '/deploy/inkling-2-mini/', '/assets/featured/f3.jpg'), ('Industries', 'Industries', 'Reference designs for American industry', '/industries/', '/assets/featured/f4.jpg')]  # 17 Dec 2026 (Umar): the featured strip, ported from codeatoms.ai: chips, large image cards, auto advance
+    _arrow = lambda d: f'<svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="{d}" stroke="currentColor" stroke-width="1.2"/></svg>'
+    platform = ('<section class="featured" id="platform" aria-label="The platform"><div data-glide><div class="fhead"><div class="chips">'
+                + "".join(f'<a href="#f{i}" class="{"on" if i == 0 else ""}">{e(ch)}</a>' for i, (ch, _k, _t, _h, _im) in enumerate(FEAT))
+                + f'</div><div class="fnav"><button type="button" class="prev" aria-label="Previous">{_arrow("M9 2 4 7l5 5")}</button><button type="button" class="next" aria-label="Next">{_arrow("M5 2l5 5-5 5")}</button></div></div><div class="ftrack">'
+                + "".join(f'<a class="card" id="f{i}" href="{h}" draggable="false"><img src="{im}" alt="" width="1600" height="752" loading="{"eager" if i < 2 else "lazy"}" decoding="async" draggable="false"><div class="lbl"><p class="mono">{e(kk)}</p><h3>{e(t)}</h3></div></a>' for i, (_c, kk, t, h, im) in enumerate(FEAT))
+                + "</div></div></section>" + FEAT_JS)
     def moved(h):  # 17 Dec 2026: sections moved off the home page keep working links
         return h.replace('href="#aineko"', 'href="/aineko/"').replace('href="#industries"', 'href="/industries/"').replace('href="#idea"', 'href="/thesis/#idea"').replace('href="#pov"', 'href="/thesis/#pov"')
     home = moved("\n\n".join([B["HERO"], platform, B["SOVEREIGNTY"], products, cta]))
+    home = re.sub(r' data-(?:type|after)(?=[ >])', '', home) + GLIDE_JS
     write("/industries/", "Industries: AI Reference Designs | American Stack", "Open reference designs for American industry and the public sector: each one an ontology, agents and a named approver, on models the operator holds.",
           ("", "\n\n".join([hero("Industries", "Reference designs for American industry.", "Each design starts from one public problem and shows the ontology, the agents and the named approver that solve it.", cta=False), B["PUBLIC SECTOR"], B["INDUSTRIES"], cta])))
     write("/thesis/", "The Idea Behind American Stack | American Stack", "Why American operators should own the AI that runs them: the idea, the foundation, the point of view and the case for building over buying.",
@@ -1016,6 +1013,38 @@ def partners_kit(cta, goal):
                   "American Sovereign AI wins when operators hold the weights, the records and the decision.",
                   extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/definition/">The definition, version 1.0</a><a class="btn out" href="/american-sovereign-ai/critical-infrastructure-tests/">The tests applied to six designs</a><a class="btn out" href="https://codeatoms.ai/partners/">The partner programme</a><a class="btn out" href="/contact/?start=' + urllib.parse.quote("Consulting partner: a client deployment") + '">Talk to us about a client</a></div>', cls="tint"),
               goal, cta])))
+
+
+FEAT_JS = """<script>(function(){var r=document.getElementById('platform');if(!r)return;var t=r.querySelector('.ftrack'),cs=[].slice.call(t.querySelectorAll('.card')),ch=[].slice.call(r.querySelectorAll('.chips a')),pv=r.querySelector('.prev'),nx=r.querySelector('.next');
+function cur(){var x=t.scrollLeft,b=0,d=1e9;cs.forEach(function(c,i){var q=Math.abs(c.offsetLeft-cs[0].offsetLeft-x);if(q<d){d=q;b=i}});return b}
+function to(i){i=Math.max(0,Math.min(cs.length-1,i));t.scrollTo({left:cs[i].offsetLeft-cs[0].offsetLeft,behavior:'smooth'})}
+function mark(){var i=cur();ch.forEach(function(a,j){a.classList.toggle('on',j===i)});pv.disabled=t.scrollLeft<4;nx.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4}
+ch.forEach(function(a,j){a.addEventListener('click',function(e){e.preventDefault();to(j)})});pv.addEventListener('click',function(){to(cur()-1)});nx.addEventListener('click',function(){to(cur()+1)});
+t.addEventListener('scroll',function(){requestAnimationFrame(mark)},{passive:true});
+var down=false,sx=0,sl=0,moved=false;t.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=t.scrollLeft});
+window.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>4){moved=true;t.classList.add('drag')}t.scrollLeft=sl-dx});
+window.addEventListener('pointerup',function(){if(!down)return;down=false;if(moved){t.classList.remove('drag');to(cur())}});
+t.addEventListener('click',function(e){if(moved){e.preventDefault();moved=false}},true);
+var DWELL=3200,el=0,seen=false,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function touch(){el=0;paint()}function paint(){var i=cur();ch.forEach(function(a,j){a.style.setProperty('--p',j===i?Math.min(1,el/DWELL):0)})}
+['wheel','touchstart','pointerdown','keydown'].forEach(function(ev){r.addEventListener(ev,touch,{passive:true})});
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting},{threshold:.4}).observe(t);else seen=true;
+var lt=0;function loop(ts){var dt=lt?Math.min(ts-lt,100):0;lt=ts;if(seen&&!document.hidden&&!down){el+=dt;if(el>=DWELL){el=0;var i=cur();to(i>=cs.length-1?0:i+1)}paint()}requestAnimationFrame(loop)}if(!still)requestAnimationFrame(loop);
+mark()})();</script>"""
+
+GLIDE_JS = """<script>(function(){function init(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var els=[].slice.call(document.querySelectorAll('[data-glide],main>section.sec>.body,main>section.found,main>section.founder>.founder-in,main>section.film:not(.hero)>.inner,main>section.cards,main>.cards'));if(!els.length)return;
+var S=els.map(function(e){e.style.willChange='transform,opacity';e.style.transformOrigin='50% 0';
+ var tx=[].slice.call(e.querySelectorAll('h2')).map(function(t){var cs=getComputedStyle(t),lh=parseFloat(cs.lineHeight);if(isNaN(lh))lh=parseFloat(cs.fontSize)*1.15;return {el:t,lh:lh}});
+ return {el:e,cur:-1,tgt:0,tx:tx}});
+function ease(x){return 1-Math.pow(1-x,3)}
+function paint(o){var p=o.cur,e=o.el;e.style.transform='translate3d(0,'+((1-p)*170).toFixed(1)+'px,0) scale('+(.95+.05*p).toFixed(4)+')';e.style.opacity=(.18+.82*p).toFixed(3);
+ o.tx.forEach(function(t){t.el.style.lineHeight=(t.lh*(1+.3*(1-p))).toFixed(1)+'px'})}
+function measure(){var vh=window.innerHeight;S.forEach(function(o){var top=o.el.parentElement.getBoundingClientRect().top;o.tgt=ease(Math.max(0,Math.min(1,(vh-top)/(vh*.9))));if(o.cur<0||document.hidden){o.cur=o.tgt;paint(o)}})}
+var run=false;function loop(){var busy=false;S.forEach(function(o){var d=o.tgt-o.cur;if(Math.abs(d)>.0008){o.cur+=d*.11;busy=true;paint(o)}else if(d){o.cur=o.tgt;paint(o)}});if(busy)requestAnimationFrame(loop);else run=false}
+function kick(){measure();if(!run&&!document.hidden){run=true;requestAnimationFrame(loop)}}
+window.addEventListener('scroll',kick,{passive:true});window.addEventListener('resize',kick);measure()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script>"""
 
 
 # ------------------------------------------------------------------ goal two (Umar, 17 Dec 2026): the deployment platform. One dict per model; every fact read on the maker's page and linked.
