@@ -74,7 +74,7 @@ It is also why the same design works for [an ally](/ai-for-allies/), on the same
 
 ## The reference design
 
-The open design for this problem is [Industrial AI Reference Architecture for an Engine MRO Shop Floor in the United States](https://codeatoms.ai/engine-mro-shop-us/), published by CodeNinja Atoms.
+The open design for this problem is [Industrial AI Reference Architecture for an Engine MRO Shop Floor in the United States](https://codeatoms.ai/engine-mro-shop-us/).
 It covers one maintenance ontology, agents that link findings across the fleet, and named people who approve.
 
 On American Stack that design runs on American open weight models the operator holds.

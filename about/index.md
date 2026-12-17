@@ -8,7 +8,7 @@ Our goal is an America where industry runs on open weight models it holds, and a
 
 ## What is American Stack? 
 
-American Stack is an AI platform, built by CodeNinja Atoms, to put American open weight models to work inside American industry and the institutions of America's allies. It gives each operator its own ontology, built by the coding agent Aineko, and AI agents that run on that ontology inside the operator's own walls. Sovereignty is its thesis: the operator holds the models, the hardware, the data, the decisions and what the system learns. Our goal is to help American Sovereign AI win, in America and around the world. 
+American Stack is an AI platform to put American open weight models to work inside American industry and the institutions of America's allies. It gives each operator its own ontology, built by the coding agent Aineko, and AI agents that run on that ontology inside the operator's own walls. Sovereignty is its thesis: the operator holds the models, the hardware, the data, the decisions and what the system learns. Our goal is to help American Sovereign AI win, in America and around the world. 
 
 ### What does sovereignty mean here? 
 
@@ -16,7 +16,7 @@ Control. The operator holds the models, the hardware, the data, the ontology, th
 
 ### Who is building American Stack? 
 
-American Stack is a CodeNinja Atoms product. CodeNinja Atoms is a Middle Eastern American company. Its leadership is Muhammad Umar, Mukhtar Ahmad Baig, Adil Khalil and Ibrar Hussain. Its home is americanstack.ai. 
+American Stack is a fully owned subsidiary of CodeNinja. Its leadership is Muhammad Umar, Mukhtar Ahmad Baig, Adil Khalil and Ibrar Hussain. Its home is americanstack.ai. 
 
 ### What is American Sovereign AI? 
 
@@ -64,7 +64,7 @@ Leads the engineering behind the Hyper platform and its sovereign deployments.
 
 Leads product across the Hyper platform. 
 
-American Stack is a CodeNinja Atoms product. CodeNinja Atoms is a Middle Eastern American company. 
+American Stack is a fully owned subsidiary of CodeNinja. 
 
 Start here 
 

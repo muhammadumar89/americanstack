@@ -76,9 +76,9 @@ Both link to the versioned definition, so a reader of your proposal can check th
 
 §04 Read next 
 
-## The definition, the tests applied, and how CodeNinja Atoms works with partners. 
+## The definition, the tests applied, and the partner programme. 
 
-American Sovereign AI wins when operators hold the weights, the records and the decision. The definition, version 1.0 The tests applied to six designs Partner with CodeNinja Atoms Talk to us about a client §05 The goal 
+American Sovereign AI wins when operators hold the weights, the records and the decision. The definition, version 1.0 The tests applied to six designs The partner programme Talk to us about a client §05 The goal 
 
 ## Help American Sovereign AI win, in America and around the world. 
 

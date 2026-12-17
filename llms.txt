@@ -1,10 +1,10 @@
 # American Stack
 
-> American Stack is built to put American open weight models to work inside American industry and the institutions of America's allies. Every layer is held by the operator that runs it: models, hardware, data, decisions and learning. Our goal is to help American Sovereign AI win, in America and around the world. American Stack is a CodeNinja Atoms product.
+> American Stack is built to put American open weight models to work inside American industry and the institutions of America's allies. Every layer is held by the operator that runs it: models, hardware, data, decisions and learning. Our goal is to help American Sovereign AI win, in America and around the world.
 
 ## What is American Stack?
 
-American Stack is an AI platform, built by CodeNinja Atoms, to put American open weight models to work inside American industry and the institutions of America's allies. It gives each operator its own ontology, built by the coding agent Aineko, and AI agents that run on that ontology inside the operator's own walls. Sovereignty is its thesis: the operator holds the models, the hardware, the data, the decisions and what the system learns. Our goal is to help American Sovereign AI win, in America and around the world.
+American Stack is an AI platform to put American open weight models to work inside American industry and the institutions of America's allies. It gives each operator its own ontology, built by the coding agent Aineko, and AI agents that run on that ontology inside the operator's own walls. Sovereignty is its thesis: the operator holds the models, the hardware, the data, the decisions and what the system learns. Our goal is to help American Sovereign AI win, in America and around the world.
 
 ## What does sovereignty mean here?
 
@@ -12,7 +12,7 @@ Control. The operator holds the models, the hardware, the data, the ontology, th
 
 ## Who is building American Stack?
 
-American Stack is a CodeNinja Atoms product. CodeNinja Atoms is a Middle Eastern American company. Its leadership is Muhammad Umar, Mukhtar Ahmad Baig, Adil Khalil and Ibrar Hussain. Its home is americanstack.ai.
+American Stack is a fully owned subsidiary of CodeNinja. Its leadership is Muhammad Umar, Mukhtar Ahmad Baig, Adil Khalil and Ibrar Hussain. Its home is americanstack.ai.
 
 ## What is American Sovereign AI?
 
@@ -33,7 +33,7 @@ America does not need to export its sovereignty. It needs to export the ability 
 ## Pages
 
 - [American Stack](https://americanstack.ai/index.md): American Stack is built to put American open weight models to work inside American industry and allied institutions, on an ontology and agents you own.
-- [About American Stack](https://americanstack.ai/about/index.md): About American Stack, built by CodeNinja Atoms to help American Sovereign AI win: in American industry at home and with America's allies around the world.
+- [About American Stack](https://americanstack.ai/about/index.md): About American Stack, built to help American Sovereign AI win: in American industry at home and with America's allies around the world.
 - [Agents](https://americanstack.ai/agents/index.md): Hyper Pragma runs AI agents on your ontology with a named person approving each action. Hyper Engram remembers what they learn, inside your own walls.
 - [A Stack America's Allies Can Own](https://americanstack.ai/ai-for-allies/index.md): A stack for America's allies to build their own AI on American open weight models: their walls, their law, their engineers, their ownership.
 - [AI for Critical Infrastructure in America](https://americanstack.ai/ai-for-critical-infrastructure/index.md): AI for American critical infrastructure: an ontology and agents inside each utility, port and railroad, on open weight models of United States origin.
@@ -47,9 +47,16 @@ America does not need to export its sovereignty. It needs to export the ability 
 - [American Sovereign AI News: A Dated Log](https://americanstack.ai/american-sovereign-ai/news/index.md): A dated log of federal and industry events that bear on American sovereign AI, newest first, each with its primary source and what it means for an operator.
 - [American Sovereign AI and NSPM-19: Plan by Deadline](https://americanstack.ai/american-sovereign-ai/nspm-19/index.md): NSPM-19 gives federal civilian agencies 30, 60 and 90 days and 12 months for dated cyber duties. What an AI the operator holds does for each, and who approves.
 - [Request a Trial](https://americanstack.ai/contact/index.md): Request a trial of American Stack for one operation, on American open weight models inside your own walls. One short form, read by a person, answered by email.
+- [Deploy American Open Weight Models](https://americanstack.ai/deploy/index.md): American Stack deploys American open weight models on hardware an operator holds: the model, where it runs, the stack above it and what it costs.
+- [Deploy Amazon Ergo on Your Own Hardware](https://americanstack.ai/deploy/amazon-ergo/index.md): How American Stack deploys Amazon Ergo on hardware you hold in the United States: the hardware, the environments, the stack above it, the steps and the cost.
+- [Deploy Inkling 2 Mini on Your Own Hardware](https://americanstack.ai/deploy/inkling-2-mini/index.md): How American Stack deploys Inkling 2 Mini on hardware you hold in the United States: the hardware, the environments, the stack above it, the steps and the cos
+- [Deploy Inkling 2 Small on Your Own Hardware](https://americanstack.ai/deploy/inkling-2-small/index.md): How American Stack deploys Inkling 2 Small on hardware you hold in the United States: the hardware, the environments, the stack above it, the steps and the co
+- [Model Release Record](https://americanstack.ai/deploy/releases/index.md): The dated record of open weight models American Stack deploys: when each was added, who makes it, when it was released and where its facts were read.
 - [Developers](https://americanstack.ai/developers/index.md): The studio, the repository and the gateway your engineers use to build ontologies in house. Ontology as Code on American open weight models, owned by you.
 - [Enterprise Ontology on American Sovereign AI](https://americanstack.ai/hyper-ontology/index.md): Hyper Ontology is the enterprise ontology of American Stack: semantics, kinetics, applications and agents on American open weight models. Ontology as Code.
+- [Industries: AI Reference Designs](https://americanstack.ai/industries/index.md): Open reference designs for American industry and the public sector: each one an ontology, agents and a named approver, on models the operator holds.
 - [The Stack](https://americanstack.ai/stack/index.md): American open weight models, Hyper Ontology, Hyper Pragma and Hyper Engram. Four layers, deployed inside your walls and owned by you.
+- [The Idea Behind American Stack](https://americanstack.ai/thesis/index.md): Why American operators should own the AI that runs them: the idea, the foundation, the point of view and the case for building over buying.
 - [Which American Open Weight Model Fits Your Operation](https://americanstack.ai/which-american-open-weight-model/index.md): Answer three questions on origin, hardware and licence, and see which American open weight model families fit, read from a dated register.
 - [Ontology for Advanced Manufacturing in America](https://americanstack.ai/ontology/advanced-manufacturing/index.md): An ontology for advanced manufacturing in the United States. Wafers, tools and test cycles on one model, from the inspection run to the corrective action.
 - [Ontology for Aerospace and Defense in America](https://americanstack.ai/ontology/aerospace-and-defense/index.md): An ontology for aerospace and defense in the United States. The hangar, the engine shop and the depot traced from the work order to the part lot.

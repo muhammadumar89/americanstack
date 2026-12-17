@@ -42,7 +42,7 @@ The operator's own engineers build and change the system with coding agents, so 
 
 America's AI Action Plan of July 2025 says the country needs leading open models founded on American values, and that open weight models "could become global standards in some areas of business and in academic research worldwide". The plan also notes that many businesses and governments hold sensitive data they cannot send to a closed model vendor. 
 
-The policy documents linked here are public documents of the United States government. American Stack is a private product of CodeNinja Atoms. §10 How it wins 
+The policy documents linked here are public documents of the United States government. American Stack is a private company. §10 How it wins 
 
 ## The weights are the start. The work is the win. 
 

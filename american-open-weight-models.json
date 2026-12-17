@@ -4,7 +4,7 @@
  "as_of": "2026-12-09",
  "source": "each maker's own Hugging Face repository, read on 9 December 2026; repository_created is when the weights repository was created there",
  "license": "CC BY 4.0",
- "publisher": "American Stack, a CodeNinja Atoms product",
+ "publisher": "American Stack",
  "models": [
   {
    "maker": "OpenAI",

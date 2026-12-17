@@ -37,7 +37,7 @@ Muhammad Umar. American Sovereign AI: A Definition, version 1.0. American Stack,
 ### BibTeX @misc{americanstack_sovereign_ai_1_0,
  author = {Umar, Muhammad},
  title = {American Sovereign AI: A Definition, version 1.0},
- publisher = {American Stack, CodeNinja Atoms},
+ publisher = {American Stack},
  year = {2026},
  month = dec,
  url = {https://americanstack.ai/american-sovereign-ai/definition/}

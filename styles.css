@@ -567,3 +567,27 @@ body.sub main>section.aineko:first-of-type{padding-top:40px}
   [data-after], [data-rise] { opacity: 1 !important; transform: none !important; visibility: visible !important; }
   body { background: #fff !important; color: #000 !important; }
 }
+
+/* 17 Dec 2026: shorter home page, video hero and platform tiles (Umar); revert by git revert of this commit */
+.ptiles{background:var(--night);color:var(--on-dark);padding:72px 0 88px}
+.ptiles .pt-h{max-width:var(--max);margin:0 auto 28px;padding:0 var(--gutter);display:flex;justify-content:space-between;align-items:baseline;gap:24px}
+.ptiles .pt-h h2{font-weight:300;font-size:clamp(26px,3vw,40px);letter-spacing:-.02em}
+.ptiles .pt-h a{color:inherit;opacity:.8;font-size:13px}
+.pt-row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gutter) 14px;scrollbar-width:thin}
+.pt{flex:0 0 min(78vw,440px);height:400px;position:relative;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;border:1px solid rgba(255,255,255,.14);background:#0d1114 center/cover no-repeat;color:#fff;overflow:hidden;text-decoration:none;transition:border-color .2s}
+.pt:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,9,12,.2),rgba(7,9,12,.9))}
+.pt>*{position:relative}
+.pt .mono{font-size:12px;opacity:.8;color:#fff}
+.pt h3{font-weight:300;font-size:clamp(22px,2.1vw,30px);line-height:1.12;letter-spacing:-.02em;margin-top:10px;max-width:17ch;color:#fff}
+.pt .go{margin-top:18px;opacity:.75}
+.pt:hover{border-color:rgba(255,255,255,.55)}.pt:hover .go{opacity:1}
+.logo small{font-size:11px;letter-spacing:.02em;opacity:.7;font-weight:400;text-transform:none;white-space:nowrap}
+@media(max-width:560px){.logo small{font-size:9.5px}.pt{height:340px}}
+@media(prefers-reduced-motion:reduce){video.hv{display:none}}
+.nav .logo{position:relative;white-space:nowrap}.nav .logo small{position:absolute;left:34px;top:100%;margin-top:1px;font-size:10px}
+.nav .links a{white-space:nowrap}
+@media(max-width:1280px) and (min-width:1021px){.links{gap:15px;font-size:13.5px}.nav .btn{padding-left:14px;padding-right:14px}}
+/* national palette on the new home: navy, red, white */
+section.film.hero::before{content:"";position:absolute;inset:0;z-index:1;background:#0A3161;mix-blend-mode:multiply;opacity:.5;pointer-events:none}
+.pt:nth-child(odd){border-top:2px solid #B31942}.pt:nth-child(even){border-top:2px solid #4A7BD0}
+.pt:nth-child(odd) .mono{color:#F0546A;opacity:1}.pt:nth-child(even) .mono{color:#8FB2EE;opacity:1}.pt:hover{border-color:#fff}.ptiles .pt-h a{color:#F0546A;opacity:1}

@@ -1,10 +1,10 @@
 # American Stack
 
-> American Stack is built to put American open weight models to work inside American industry and the institutions of America's allies. Every layer is held by the operator that runs it: models, hardware, data, decisions and learning. Our goal is to help American Sovereign AI win, in America and around the world. American Stack is a CodeNinja Atoms product.
+> American Stack is built to put American open weight models to work inside American industry and the institutions of America's allies. Every layer is held by the operator that runs it: models, hardware, data, decisions and learning. Our goal is to help American Sovereign AI win, in America and around the world.
 
 ## What is American Stack?
 
-American Stack is an AI platform, built by CodeNinja Atoms, to put American open weight models to work inside American industry and the institutions of America's allies. It gives each operator its own ontology, built by the coding agent Aineko, and AI agents that run on that ontology inside the operator's own walls. Sovereignty is its thesis: the operator holds the models, the hardware, the data, the decisions and what the system learns. Our goal is to help American Sovereign AI win, in America and around the world.
+American Stack is an AI platform to put American open weight models to work inside American industry and the institutions of America's allies. It gives each operator its own ontology, built by the coding agent Aineko, and AI agents that run on that ontology inside the operator's own walls. Sovereignty is its thesis: the operator holds the models, the hardware, the data, the decisions and what the system learns. Our goal is to help American Sovereign AI win, in America and around the world.
 
 ## What does sovereignty mean here?
 
@@ -12,7 +12,7 @@ Control. The operator holds the models, the hardware, the data, the ontology, th
 
 ## Who is building American Stack?
 
-American Stack is a CodeNinja Atoms product. CodeNinja Atoms is a Middle Eastern American company. Its leadership is Muhammad Umar, Mukhtar Ahmad Baig, Adil Khalil and Ibrar Hussain. Its home is americanstack.ai.
+American Stack is a fully owned subsidiary of CodeNinja. Its leadership is Muhammad Umar, Mukhtar Ahmad Baig, Adil Khalil and Ibrar Hussain. Its home is americanstack.ai.
 
 ## What is American Sovereign AI?
 
@@ -41,9 +41,33 @@ American Stack
 
 American open weight models, put to work inside the operations that run the country and its allies. Sovereign for each operator that runs them. 
 
-American open weights. Deployed inside your walls. Request a trial See Aineko work 
+American open weights. Deployed inside your walls. Request a trial See what we deploy Scroll to explore ↓ 
 
-Hover the graph · every point is an ontology object Scroll to explore ↓ §01 Sovereignty 
+## The platform Every model we deploy → 
+
+Deploy 
+
+### Open weight models, deployed inside your walls Open → 
+
+Frontier model 
+
+### Amazon Ergo, on hardware you hold Open → 
+
+Local AI 
+
+### Inkling 2 Mini, on one machine Open → 
+
+Sovereignty 
+
+### American Sovereign AI, defined Open → 
+
+Hyper Ontology 
+
+### The operation, written down as code Open → 
+
+Industries 
+
+### Reference designs for American industry Open → §01 Sovereignty 
 
 ## Sovereignty means control. The operator holds every layer. 
 
@@ -65,113 +89,7 @@ A utility, a port or a depot is sovereign in AI when nothing it depends on can b
 
 - Talent The operator's own engineers build it and own it, working with coding agents. The capacity stays in the country. 
 
-- Continuity The ontology, the code and the memory belong to the operator. Each model keeps its maker's license, and the operator chooses the model. A better model goes in underneath and everything learned is kept. What American Sovereign AI means The four layers 
-
-The goal · American industry and America's allies 
-
-## Win in America. Win in the world. 
-
-A model wins when the work runs on it. American Stack is the layer that puts American open weight models to work. Sovereign for the operator at home. Sovereign for the ally abroad. American in origin. 
-
-An open model on its own Download Serve Connect Model Govern Evaluate Operate 
-
-Seven jobs stand between the weights and the first decision. 
-
-An open model on American Stack Describe Build Run 
-
-Aineko builds the ontology. Agents run on it. Every step is on the record. 
-
-Win in America 
-
-### American industry on American models 
-
-The goal: utilities, ports, railroads, depots and fabs running on open weight models they hold, on hardware they own. 
-
-Win in the world 
-
-### A stack America's allies can own 
-
-America does not need to export its sovereignty. It needs to export the ability for its allies to build their own. 
-
-In the open 
-
-### Designs anyone can read 
-
-Every reference design is published: what to sense, where each model runs, what the object model holds and who approves every action. 
-
-Meet Aineko 
-
-## Describe your operation. Aineko builds the ontology. 
-
-Aineko is the coding agent inside Hyper Ontology. Tell it how your business works and it writes the objects, the lifecycles and the working application, while your engineers review every step. Everything it writes belongs to you. Hyper Ontology · Mining Safety ✦ Aineko open weights · on premises 
-
-Semantics Modelled Haul Truck, Shovel Loader, Fixed Camera and Maintenance Work Order, and linked each order to the equipment it affects. Meaning Recorded that your teams also say Repair Ticket and Service Order. Kinetics Wrote the lifecycle. Work can only start on an assigned order. Agents Opened the gateway, so other agents follow the same rule. Application Built the application from the ontology. Ready for your review. 
-
-Ask anything or type @ to mention a tab or module Suggest the next module Analyse this app Explain this app 
-
-Maintenance Work Order 
-
-Also known as Repair Ticket Service Order · Domain: Operations and Maintenance workOrderNumber Single line label faultDescription Text orderStatus Choice governed priorityLevel Choice affectedHaulTruck Link → Haul Truck affectedShovelLoader Link → Shovel Loader faultyCamera Link → Fixed Camera 
-
-Lifecycle of a Maintenance Work Order 
-
-The server enforces every move. Nothing else is allowed. unassigned Assign assigned Start Work in_progress Complete completed in_progress Wait for Parts waiting_on_parts Start Work in_progress any open state Cancel cancelled 
-
-Agents read the ontology before they act 
-
-What exists · what it means · what may be called Call Start work on the work order Refused Cannot 'Start Work': orderStatus is 'unassigned', allowed from: assigned, waiting_on_parts Call Assign the work order Done unassigned → assigned Call Start work on the work order Done assigned → in_progress 
-
-Ontology as Code 
-
-Versioned, reviewed and run like everything else your engineers own src/
- models/ every object
- modules/ an API per object
- kinetics/ lifecycle rules
- validation/ every request
- mcp/ gateway for agents
- migrations/
- seeders/ // kinetics/maintenanceWorkOrder.ts if (order.orderStatus !== 'unassigned' ) {
- throw badRequest(
- `Cannot 'Assign': orderStatus is
- '${order.orderStatus}'`,
- 'KINETICS_INVALID_TRANSITION');
-}
-return order.update(
- { orderStatus: 'assigned' }); 
-
-Illustrative session · a mining safety ontology built on Hyper Ontology 
-
-The idea 
-
-What databases are to humans, ontologies are to agents. 
-
-A database stores rows for people who already know what they mean. An ontology holds the meaning itself: the things your business runs on, how they connect and what may be done to them. Give an agent a database and it guesses. Give it an ontology and it resolves. Whoever writes that meaning down owns it. On American Stack, the operator does. How it works Our point of view Ontologies by industry 19 reference designs for the United States 7 industries modelled 278 ontology objects published 19 papers, each with a DOI 
-
-Open research by CodeNinja Atoms. Open papers, open object models, open data. 
-
-For enterprise engineering teams 
-
-## The foundation for your ontology factory. 
-
-Model, build, review and ship the software your operation runs on, with coding agents that work from your ontology. 
-
-01 Control 
-
-### American open weight intelligence 
-
-Control where the system runs, how it learns and which American open weight models it uses. Nothing leaves your perimeter. 
-
-02 Governance 
-
-### Trusted, governed change 
-
-Every action routes to a rule, a model or a person. Every change to the model is reviewed before it reaches the business. 
-
-03 Value 
-
-### Software you own outright 
-
-What your team builds stays an asset on your books: the ontology, the applications and the memory. §02 The platform 
+- Continuity The ontology, the code and the memory belong to the operator. Each model keeps its maker's license, and the operator chooses the model. A better model goes in underneath and everything learned is kept. What American Sovereign AI means The four layers §02 The platform 
 
 ## One agent, one ontology, and everything built on it. 
 
@@ -185,121 +103,7 @@ Each part has its own page. Each is a layer the operator owns. Start with Aineko
 
 ### Developers → The four layers 
 
-### The Stack → §03 Point of view 
-
-## Enterprise software is not a coding problem. It is a meaning problem. 
-
-Agents can already write code faster than any team. What they cannot know is what an order, a meter or a work permit means inside your company. That knowledge is the real asset, and today it lives in vendor schemas and in people's heads. Sovereignty over AI includes owning that meaning. 
-
-01 
-
-### Code is no longer the bottleneck. Meaning is. 
-
-The teams that win will be the ones whose agents understand the business they are building for. 
-
-02 
-
-### Agents without an ontology produce more software, not better operations. 
-
-Speed pointed at the wrong model only gets you to the wrong system sooner. 
-
-03 
-
-### The model of your business belongs on your balance sheet. 
-
-It should be an asset your engineers own and improve, never a license you renew. §04 Build, never rent 
-
-## The software you buy was modelled on someone else's business. 
-
-An imported platform arrives with its own idea of an order, a customer and a shift. You pay to bend your company to fit it, then pay again every year to keep it. With coding agents, building your own model is now the cheaper path. Buying a platform American Stack Model The vendor's objects Your objects, your words Ownership A license you renew Ontology as Code, in your repository Talent Their consultants fly in Your engineers, with agents Data Leaves your perimeter Never leaves your walls Models A closed model behind a rented endpoint American open weights on your hardware Learning Stays with the vendor Stays with you and trains your models Change Wait for their roadmap Ship it this week §05 From the blog 
-
-## One problem at a time, solved in the open. 
-
-Each post takes one public problem at an American operator and shows the design that solves it. Read the blog 8 December 2026 · Aircraft maintenance 
-
-### Remember every repair: American sovereign AI for fleet maintenance 
-
-A flight school found fuel servo contamination in 40 of 44 trainers. American sovereign AI lets a shop read its fleet repair history on models it holds. → 7 December 2026 · Food supply chain 
-
-### Find the ingredient: American sovereign AI for outbreak traceback 
-
-An outbreak sickened 51 people and the ingredient was never found. Sovereign AI lets each company trace its own batches on American open weight models. → 
-
-§06 · Ontologies by industry 
-
-## An ontology for every industry that runs America. 
-
-Each one starts from a reference design written for an American operation and published in the open: what to sense, where each model runs, what the object model holds and who approves every action. An operator can take the design in house and own what it builds. 
-
-01 · Ontology for 
-
-### Power and Utilities 
-
-The grid as one model, from the substation and the feeder to the evidence an auditor asks for. 
-
-Objects Substation Feeder Feeder segment OT Asset Network Sensor Anomaly Alert Protective relay Engineering workstation Firmware and software version Mapping Site Land Unit Watercourse 
-
-Reference designs Feeder Firewatch → Grid Context Watch → OT vulnerability management at a utility → Baseline vegetation mapping → Open the full ontology → 
-
-02 · Ontology for 
-
-### Water 
-
-Plants, pumps and pipes in one picture, from the well to the permit limit. 
-
-Objects Treatment plant Well Distribution reservoir Pump station Lift station Pressure zone Pump Pipe segment PLC RTU Tag Alarm 
-
-Reference designs A water utility ontology → Open the full ontology → 
-
-03 · Ontology for 
-
-### Ports and Logistics 
-
-Every berth, container, dock and shipment on one model, from the vessel call to the store. 
-
-Objects Berth Navigation channel Subsurface utility layer Vessel Call Container Yard Block Distribution Center Dock Door Yard Trailer Product Lot Pallet 
-
-Reference designs Port Twin → Terminal Pulse → Warehouse Twin Command → A cold chain from plant to store → Carrier exception handling → Open the full ontology → 
-
-04 · Ontology for 
-
-### Rail 
-
-Cars, wheels and detectors read together, days before a stop alarm. 
-
-Objects Commuter car Onboard monitoring module Car system router Digital input channel Analog input channel Active fault Freight Car Locomotive Axle Bearing (Roller Bearing) Wheelset Traction Motor Wayside Detector 
-
-Reference designs Consist Watch → Wayside Trend Watch → Open the full ontology → 
-
-05 · Ontology for 
-
-### Aerospace and Defense 
-
-The hangar, the engine shop and the depot traced from the work order to the part lot. 
-
-Objects Formed structural part Sheet blank Dieless cell Robot arm Engine Customer Workscope Gate Power Pack Vehicle Hull Machine Tool Power Pack Test Cell 
-
-Reference designs Hangar Form Cell → An engine MRO shop floor → Depot Operating Object Model → Open the full ontology → 
-
-06 · Ontology for 
-
-### Energy and Mining 
-
-Pipelines and tailings watched as living objects, with the evidence kept beside every reading. 
-
-Objects Compressor Station Meter Station Pipeline Segment Compressor Unit OT Device Pipeline Controller Embankment Section Raise Instrument Reading Trigger Level Trigger 
-
-Reference designs Pipeline Integrity Watch → Tailings storage facility monitoring → Open the full ontology → 
-
-07 · Ontology for 
-
-### Advanced Manufacturing 
-
-Wafers, tools and test cycles on one model, from the inspection run to the corrective action. 
-
-Objects Wafer Lot Process step Tool Chamber Recipe Test Site Camera Pole Camera Head Underground Fiber Run Safety Gate Operator Booth Display 
-
-Reference designs Wafer defect inspection → Pit Camera Watch → Open the full ontology → 
+### The Stack → 
 
 Start here 
 
@@ -319,7 +123,7 @@ Our goal is an America where industry runs on open weight models it holds, and a
 
 ## What is American Stack? 
 
-American Stack is an AI platform, built by CodeNinja Atoms, to put American open weight models to work inside American industry and the institutions of America's allies. It gives each operator its own ontology, built by the coding agent Aineko, and AI agents that run on that ontology inside the operator's own walls. Sovereignty is its thesis: the operator holds the models, the hardware, the data, the decisions and what the system learns. Our goal is to help American Sovereign AI win, in America and around the world. 
+American Stack is an AI platform to put American open weight models to work inside American industry and the institutions of America's allies. It gives each operator its own ontology, built by the coding agent Aineko, and AI agents that run on that ontology inside the operator's own walls. Sovereignty is its thesis: the operator holds the models, the hardware, the data, the decisions and what the system learns. Our goal is to help American Sovereign AI win, in America and around the world. 
 
 ### What does sovereignty mean here? 
 
@@ -327,7 +131,7 @@ Control. The operator holds the models, the hardware, the data, the ontology, th
 
 ### Who is building American Stack? 
 
-American Stack is a CodeNinja Atoms product. CodeNinja Atoms is a Middle Eastern American company. Its leadership is Muhammad Umar, Mukhtar Ahmad Baig, Adil Khalil and Ibrar Hussain. Its home is americanstack.ai. 
+American Stack is a fully owned subsidiary of CodeNinja. Its leadership is Muhammad Umar, Mukhtar Ahmad Baig, Adil Khalil and Ibrar Hussain. Its home is americanstack.ai. 
 
 ### What is American Sovereign AI? 
 
@@ -375,7 +179,7 @@ Leads the engineering behind the Hyper platform and its sovereign deployments.
 
 Leads product across the Hyper platform. 
 
-American Stack is a CodeNinja Atoms product. CodeNinja Atoms is a Middle Eastern American company. 
+American Stack is a fully owned subsidiary of CodeNinja. 
 
 Start here 
 
@@ -461,7 +265,7 @@ A ministry or a national enterprise will not place its records in a platform it 
 
 The executive order of 23 July 2025 on promoting the export of the American AI technology stack describes a full stack package: hardware, models, security and AI applications for specific use cases. It is Executive Order 14320. Proposals under it must comply with United States export control regimes and end user policies. America's AI Action Plan calls for exporting the full AI technology stack: hardware, models, software, applications and standards. Deployments outside the United States follow United States export control rules. 
 
-The policy documents linked here are public documents of the United States government. American Stack is a private product of CodeNinja Atoms. §04 How 
+The policy documents linked here are public documents of the United States government. American Stack is a private company. §04 How 
 
 ## American weights. Their walls, their law, their engineers. 
 
@@ -759,7 +563,7 @@ The operator's own engineers build and change the system with coding agents, so 
 
 America's AI Action Plan of July 2025 says the country needs leading open models founded on American values, and that open weight models "could become global standards in some areas of business and in academic research worldwide". The plan also notes that many businesses and governments hold sensitive data they cannot send to a closed model vendor. 
 
-The policy documents linked here are public documents of the United States government. American Stack is a private product of CodeNinja Atoms. §10 How it wins 
+The policy documents linked here are public documents of the United States government. American Stack is a private company. §10 How it wins 
 
 ## The weights are the start. The work is the win. 
 
@@ -884,7 +688,7 @@ Muhammad Umar. American Sovereign AI: A Definition, version 1.0. American Stack,
 ### BibTeX @misc{americanstack_sovereign_ai_1_0,
  author = {Umar, Muhammad},
  title = {American Sovereign AI: A Definition, version 1.0},
- publisher = {American Stack, CodeNinja Atoms},
+ publisher = {American Stack},
  year = {2026},
  month = dec,
  url = {https://americanstack.ai/american-sovereign-ai/definition/}
@@ -986,9 +790,9 @@ Both link to the versioned definition, so a reader of your proposal can check th
 
 §04 Read next 
 
-## The definition, the tests applied, and how CodeNinja Atoms works with partners. 
+## The definition, the tests applied, and the partner programme. 
 
-American Sovereign AI wins when operators hold the weights, the records and the decision. The definition, version 1.0 The tests applied to six designs Partner with CodeNinja Atoms Talk to us about a client §05 The goal 
+American Sovereign AI wins when operators hold the weights, the records and the decision. The definition, version 1.0 The tests applied to six designs The partner programme Talk to us about a client §05 The goal 
 
 ## Help American Sovereign AI win, in America and around the world. 
 
@@ -1138,6 +942,570 @@ A person reads every request and replies by email. Nothing is published.
 
 ---
 
+Source: https://americanstack.ai/deploy/
+
+Deploy 
+
+# We deploy American open weight models inside your perimeter. 
+
+American Stack deploys frontier and local American open weight models on hardware an operator holds, with the ontology, the agents, the memory and the inspection above them. Every model here is made in the United States. §01 Models we deploy 
+
+## Pick the model. We deploy it where you are. 
+
+Each model has its own page: the hardware, the environments, the stack above it, the steps and the cost. Model Maker Origin Track Runs on Released Amazon Ergo Amazon Frontier Model Research United States Frontier A server node with several data centre GPUs 1 December 2026 Inkling 2 Small Thinking Machines Lab United States Frontier Two NVIDIA B300 or four NVIDIA H200 GPUs 5 November 2026 Inkling 2 Mini Thinking Machines Lab United States Local One NVIDIA DGX Spark, or a Mac with 32 GB of memory 20 November 2026 
+
+Every model on this page is made in the United States. Federal, defence and critical infrastructure deployments use United States origin open weights only. Facts read on 17 December 2026. The release record §02 The stack above the model 
+
+## Swap the model. Keep the context. 
+
+Hyper Anthologies is a sovereign stack. The model is the part that changes; the meaning, the memory and the record stay with you. 
+
+### Hyper Ontology 
+
+The foundation: what your operation means and which actions are legal right now. 
+
+### Hyper Pragma 
+
+The agents: governed action on weights you hold, with the model as a component you can swap. 
+
+### Hyper Engram 
+
+The memory: decisions kept inside your boundary and distilled into weights you own. 
+
+### Hyper Noesis 
+
+The inspection: the concepts your model judges with, opened and watched for drift. 
+
+### Hyper Praxis 
+
+The simulation: the operation is modelled and measured before anything is installed. Hyper Ontology Agents and memory The whole stack §03 Where it runs 
+
+## Three environments, all of them yours. 
+
+### On premises 
+
+In your own server room, on servers you own. 
+
+### Air gapped 
+
+No network path out. Updates are carried in and checked by you. 
+
+### In country data centre 
+
+A hall in the United States, under a contract in your own name. §04 Local AI 
+
+## Frontier models in the hall. Small models on one machine. 
+
+Not every decision needs a data centre. A small open weight model on local hardware reads the same ontology. 
+
+### Small models 
+
+The local track above runs on a laptop, a desktop or one GPU. 
+
+### Kindi 
+
+Kindi is an inference engine by Amir Husain for running open models on low cost graphics cards and on the CPU, with no data sent to the cloud. Its own page says it is free for personal and non commercial use under AGPL 3.0, and that a company needs a commercial licence, from $50 a year for each system. Kindi §05 How we work 
+
+## A managed deployment, inside your environment. 
+
+Our engineers work beside yours for ninety days on one operation. At the end you hold the weights, the ontology, the agents, the memory and the means to inspect them. Request a deployment The release record §06 The goal 
+
+## Help American Sovereign AI win, in America and around the world. 
+
+One operator at a time, one problem at a time. The model wins when the work runs on it. 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls. Request a trial See Aineko work
+
+---
+
+Source: https://americanstack.ai/deploy/amazon-ergo/
+
+Deploy · Frontier model 
+
+# Amazon Ergo, deployed inside your walls. 
+
+Amazon Ergo is a frontier open weight model for software engineering and agentic work, released by Amazon Frontier Model Research on 1 December 2026. §01 The model 
+
+## What Amazon Ergo is, from its maker. 
+
+Every fact below is read from the maker's own page and linked. 
+
+### Maker and origin 
+
+Amazon Frontier Model Research. Origin: United States. 
+
+### Size 
+
+1.1 trillion parameters in total, 55 billion active for each token, and a context window of 1 million tokens. 
+
+### Licence 
+
+Amazon Ergo Open Weights License. It is free of charge to run, fine tune, modify, redistribute and build into commercial products, under the maker's acceptable use policy. 
+
+Read on 17 December 2026: Amazon's model card §02 Hardware 
+
+## What it runs on. 
+
+The MXFP4 checkpoint is a 626 GB download, so Ergo runs on a server node with several data centre GPUs. The maker supports SGLang and vLLM on your own hardware. §03 Environments 
+
+## Where we deploy it. 
+
+Three environments, all of them yours. The operator chooses, and the weights never leave it. 
+
+### On premises 
+
+In your own server room, on servers you own. 
+
+### Air gapped 
+
+No network path out. Updates are carried in and checked by you. 
+
+### In country data centre 
+
+A hall in the United States, under a contract in your own name. §04 The deployment design 
+
+## The stack above Amazon Ergo. 
+
+A model alone runs nothing. This is how the four layers of Hyper Anthologies sit on Amazon Ergo inside your operator. 
+
+### Hyper Ontology for Amazon Ergo 
+
+Before Amazon Ergo reads a single record, Hyper Ontology gives it the meaning of your operation: every object, field and link, and the actions that are legal right now under the rules you set. 
+
+### Hyper Pragma on Amazon Ergo 
+
+Hyper Pragma runs Amazon Ergo as the reasoning model behind governed agents, inside your boundary, on weights you hold. The model is a component: when a better one ships it goes in underneath, and your context, memory and configuration stay. 
+
+### Hyper Engram with Amazon Ergo 
+
+Hyper Engram keeps every decision and correction made while Amazon Ergo works, as memory that stays inside your boundary. When there is enough of it, that judgment is distilled into weights you own. 
+
+### Hyper Noesis and Amazon Ergo 
+
+Because you hold the weights, Hyper Noesis can open them. It surfaces the concepts the model judges with and watches them for drift. Hyper Ontology Agents and memory The whole stack §05 Steps and timeline 
+
+## Ninety days, one operation. 
+
+We deploy as a managed engagement. Our engineers work inside your environment with yours. 
+
+- 
+
+Weeks 1 to 2 
+
+### Simulate 
+
+We model one operation in Hyper Praxis and agree the measure with you before anything is installed. 
+
+- 
+
+Weeks 2 to 4 
+
+### Install 
+
+We load Amazon Ergo on hardware you hold and prove that no call leaves your boundary. 
+
+- 
+
+Weeks 3 to 6 
+
+### Write the ontology 
+
+Our engineers sit with yours and write the operation down in Hyper Ontology. 
+
+- 
+
+Weeks 6 to 12 
+
+### Run the agents 
+
+Hyper Pragma agents draft on Amazon Ergo. A named person at the operator approves every action that matters. 
+
+- 
+
+Day 90 
+
+### Measure and hand over 
+
+The operation is measured against its own baseline, and you hold everything that was built. §06 Indicative cost 
+
+## What you pay for, in public figures. 
+
+Open weights change the bill: you pay for hardware, power and the work, with no token meter on your own servers. 
+
+The weights are free of charge under the maker's licence. The licence 
+
+The maker's own hosted price is $1 for a million input tokens and $3 for a million output tokens. On your own hardware you pay for servers and power in place of tokens. Amazon's announcement 
+
+Servers are quoted by your hardware vendor against the hardware above. Our fee is quoted for each deployment, for one operation at a time. §07 Run it locally 
+
+## The same stack, on one machine. 
+
+Local AI runs with no cloud and no network path out. 
+
+Ergo is a data centre model. For a laptop, a desktop or a small site server, a small model from the local track runs beside it on the same ontology. §08 What you hold 
+
+## On the last day, it is all yours. 
+
+Nothing built from your operation belongs to a vendor. 
+
+The weights of Amazon Ergo, on your own hardware. 
+
+The ontology of the operation, as code in your own repository. 
+
+The agents, their rules and the record of every action. 
+
+The memory, and any weights distilled from it. 
+
+The means to inspect and correct what the model has learned. Request this deployment Every model we deploy §09 The goal 
+
+## Help American Sovereign AI win, in America and around the world. 
+
+One operator at a time, one problem at a time. The model wins when the work runs on it. 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls. Request a trial See Aineko work
+
+---
+
+Source: https://americanstack.ai/deploy/inkling-2-mini/
+
+Deploy · Local model 
+
+# Inkling 2 Mini, deployed inside your walls. 
+
+Inkling 2 Mini is a small open weight model from Thinking Machines Lab, released on 20 November 2026 and built to run on local hardware. It takes text and images and writes text. §01 The model 
+
+## What Inkling 2 Mini is, from its maker. 
+
+Every fact below is read from the maker's own page and linked. 
+
+### Maker and origin 
+
+Thinking Machines Lab. Origin: United States. 
+
+### Size 
+
+26.4 billion parameters in a single checkpoint of about 20 GB, and a context window of up to 1 million tokens. 
+
+### Licence 
+
+Apache 2.0. 
+
+Read on 17 December 2026: The maker's model card §02 Hardware 
+
+## What it runs on. 
+
+The maker's model card supports one NVIDIA DGX Spark, or an Apple silicon computer with 32 GB of memory or more. Other GPUs with 32 GB of memory or more are possible. It runs on Ollama, llama.cpp, SGLang or vLLM. §03 Environments 
+
+## Where we deploy it. 
+
+Three environments, all of them yours. The operator chooses, and the weights never leave it. 
+
+### On premises 
+
+In your own server room, on servers you own. 
+
+### Air gapped 
+
+No network path out. Updates are carried in and checked by you. 
+
+### In country data centre 
+
+A hall in the United States, under a contract in your own name. §04 The deployment design 
+
+## The stack above Inkling 2 Mini. 
+
+A model alone runs nothing. This is how the four layers of Hyper Anthologies sit on Inkling 2 Mini inside your operator. 
+
+### Hyper Ontology for Inkling 2 Mini 
+
+Before Inkling 2 Mini reads a single record, Hyper Ontology gives it the meaning of your operation: every object, field and link, and the actions that are legal right now under the rules you set. 
+
+### Hyper Pragma on Inkling 2 Mini 
+
+Hyper Pragma runs Inkling 2 Mini as the reasoning model behind governed agents, inside your boundary, on weights you hold. The model is a component: when a better one ships it goes in underneath, and your context, memory and configuration stay. 
+
+### Hyper Engram with Inkling 2 Mini 
+
+Hyper Engram keeps every decision and correction made while Inkling 2 Mini works, as memory that stays inside your boundary. When there is enough of it, that judgment is distilled into weights you own. 
+
+### Hyper Noesis and Inkling 2 Mini 
+
+Because you hold the weights, Hyper Noesis can open them. It surfaces the concepts the model judges with and watches them for drift. Hyper Ontology Agents and memory The whole stack §05 Steps and timeline 
+
+## Ninety days, one operation. 
+
+We deploy as a managed engagement. Our engineers work inside your environment with yours. 
+
+- 
+
+Weeks 1 to 2 
+
+### Simulate 
+
+We model one operation in Hyper Praxis and agree the measure with you before anything is installed. 
+
+- 
+
+Weeks 2 to 4 
+
+### Install 
+
+We load Inkling 2 Mini on hardware you hold and prove that no call leaves your boundary. 
+
+- 
+
+Weeks 3 to 6 
+
+### Write the ontology 
+
+Our engineers sit with yours and write the operation down in Hyper Ontology. 
+
+- 
+
+Weeks 6 to 12 
+
+### Run the agents 
+
+Hyper Pragma agents draft on Inkling 2 Mini. A named person at the operator approves every action that matters. 
+
+- 
+
+Day 90 
+
+### Measure and hand over 
+
+The operation is measured against its own baseline, and you hold everything that was built. §06 Indicative cost 
+
+## What you pay for, in public figures. 
+
+Open weights change the bill: you pay for hardware, power and the work, with no token meter on your own servers. 
+
+The weights are free of charge under Apache 2.0. The weights 
+
+NVIDIA sells the DGX Spark on its own marketplace, where its current price is shown. NVIDIA's marketplace 
+
+Servers are quoted by your hardware vendor against the hardware above. Our fee is quoted for each deployment, for one operation at a time. §07 Run it locally 
+
+## The same stack, on one machine. 
+
+Local AI runs with no cloud and no network path out. 
+
+Inkling 2 Mini is the local track: one desktop computer, no cloud, no network path out. 
+
+### Kindi 
+
+Kindi 1.0 lists Inkling 2 Mini among the models it runs on Intel Arc and AMD graphics cards. Kindi is an inference engine by Amir Husain for running open models on low cost graphics cards and on the CPU, with no data sent to the cloud. Its own page says it is free for personal and non commercial use under AGPL 3.0, and that a company needs a commercial licence, from $50 a year for each system. Kindi §08 What you hold 
+
+## On the last day, it is all yours. 
+
+Nothing built from your operation belongs to a vendor. 
+
+The weights of Inkling 2 Mini, on your own hardware. 
+
+The ontology of the operation, as code in your own repository. 
+
+The agents, their rules and the record of every action. 
+
+The memory, and any weights distilled from it. 
+
+The means to inspect and correct what the model has learned. Request this deployment Every model we deploy §09 The goal 
+
+## Help American Sovereign AI win, in America and around the world. 
+
+One operator at a time, one problem at a time. The model wins when the work runs on it. 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls. Request a trial See Aineko work
+
+---
+
+Source: https://americanstack.ai/deploy/inkling-2-small/
+
+Deploy · Frontier model 
+
+# Inkling 2 Small, deployed inside your walls. 
+
+Inkling 2 Small is a general purpose open weight model from Thinking Machines Lab, released on 5 November 2026. It takes text and images and writes text. §01 The model 
+
+## What Inkling 2 Small is, from its maker. 
+
+Every fact below is read from the maker's own page and linked. 
+
+### Maker and origin 
+
+Thinking Machines Lab. Origin: United States. 
+
+### Size 
+
+594 billion parameters in total, 17 billion active for each token, and a context window of up to 1 million tokens. 
+
+### Licence 
+
+Apache 2.0. 
+
+Read on 17 December 2026: The maker's model card §02 Hardware 
+
+## What it runs on. 
+
+The maker's model card asks for at least 500 GB of GPU memory in total for the main checkpoint, and gives two examples: two NVIDIA B300 GPUs or four NVIDIA H200 GPUs. It runs on SGLang or vLLM. §03 Environments 
+
+## Where we deploy it. 
+
+Three environments, all of them yours. The operator chooses, and the weights never leave it. 
+
+### On premises 
+
+In your own server room, on servers you own. 
+
+### Air gapped 
+
+No network path out. Updates are carried in and checked by you. 
+
+### In country data centre 
+
+A hall in the United States, under a contract in your own name. §04 The deployment design 
+
+## The stack above Inkling 2 Small. 
+
+A model alone runs nothing. This is how the four layers of Hyper Anthologies sit on Inkling 2 Small inside your operator. 
+
+### Hyper Ontology for Inkling 2 Small 
+
+Before Inkling 2 Small reads a single record, Hyper Ontology gives it the meaning of your operation: every object, field and link, and the actions that are legal right now under the rules you set. 
+
+### Hyper Pragma on Inkling 2 Small 
+
+Hyper Pragma runs Inkling 2 Small as the reasoning model behind governed agents, inside your boundary, on weights you hold. The model is a component: when a better one ships it goes in underneath, and your context, memory and configuration stay. 
+
+### Hyper Engram with Inkling 2 Small 
+
+Hyper Engram keeps every decision and correction made while Inkling 2 Small works, as memory that stays inside your boundary. When there is enough of it, that judgment is distilled into weights you own. 
+
+### Hyper Noesis and Inkling 2 Small 
+
+Because you hold the weights, Hyper Noesis can open them. It surfaces the concepts the model judges with and watches them for drift. Hyper Ontology Agents and memory The whole stack §05 Steps and timeline 
+
+## Ninety days, one operation. 
+
+We deploy as a managed engagement. Our engineers work inside your environment with yours. 
+
+- 
+
+Weeks 1 to 2 
+
+### Simulate 
+
+We model one operation in Hyper Praxis and agree the measure with you before anything is installed. 
+
+- 
+
+Weeks 2 to 4 
+
+### Install 
+
+We load Inkling 2 Small on hardware you hold and prove that no call leaves your boundary. 
+
+- 
+
+Weeks 3 to 6 
+
+### Write the ontology 
+
+Our engineers sit with yours and write the operation down in Hyper Ontology. 
+
+- 
+
+Weeks 6 to 12 
+
+### Run the agents 
+
+Hyper Pragma agents draft on Inkling 2 Small. A named person at the operator approves every action that matters. 
+
+- 
+
+Day 90 
+
+### Measure and hand over 
+
+The operation is measured against its own baseline, and you hold everything that was built. §06 Indicative cost 
+
+## What you pay for, in public figures. 
+
+Open weights change the bill: you pay for hardware, power and the work, with no token meter on your own servers. 
+
+The weights are free of charge under Apache 2.0. The weights 
+
+Servers are quoted by your hardware vendor against the hardware above. Our fee is quoted for each deployment, for one operation at a time. §07 Run it locally 
+
+## The same stack, on one machine. 
+
+Local AI runs with no cloud and no network path out. 
+
+Inkling 2 Small is a data centre model. Its smaller sibling, Inkling 2 Mini, runs on a single desktop computer on the same ontology. §08 What you hold 
+
+## On the last day, it is all yours. 
+
+Nothing built from your operation belongs to a vendor. 
+
+The weights of Inkling 2 Small, on your own hardware. 
+
+The ontology of the operation, as code in your own repository. 
+
+The agents, their rules and the record of every action. 
+
+The memory, and any weights distilled from it. 
+
+The means to inspect and correct what the model has learned. Request this deployment Every model we deploy §09 The goal 
+
+## Help American Sovereign AI win, in America and around the world. 
+
+One operator at a time, one problem at a time. The model wins when the work runs on it. 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls. Request a trial See Aineko work
+
+---
+
+Source: https://americanstack.ai/deploy/releases/
+
+Deploy · Release record 
+
+# Every model, dated. 
+
+When a new open weight model ships, American Stack reads the maker's page, works out how to deploy it, and adds it here. Added Model Maker Maker's release Source 17 December 2026 Amazon Ergo Amazon Frontier Model Research 1 December 2026 Amazon's model card 17 December 2026 Inkling 2 Small Thinking Machines Lab 5 November 2026 The maker's model card 17 December 2026 Inkling 2 Mini Thinking Machines Lab 20 November 2026 The maker's model card 
+
+A model is added once its maker has published the weights and a model card. §01 Deploy one 
+
+## Each model has a deployment page. 
+
+Every model we deploy §02 The goal 
+
+## Help American Sovereign AI win, in America and around the world. 
+
+One operator at a time, one problem at a time. The model wins when the work runs on it. 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls. Request a trial See Aineko work
+
+---
+
 Source: https://americanstack.ai/developers/
 
 Developers 
@@ -1256,6 +1624,130 @@ Start with a guided trial on your own data, inside your own walls. Request a tri
 
 ---
 
+Source: https://americanstack.ai/industries/
+
+Industries 
+
+# Reference designs for American industry. 
+
+Each design starts from one public problem and shows the ontology, the agents and the named approver that solve it. 
+
+The goal · American industry and America's allies 
+
+## Win in America. Win in the world. 
+
+A model wins when the work runs on it. American Stack is the layer that puts American open weight models to work. Sovereign for the operator at home. Sovereign for the ally abroad. American in origin. 
+
+An open model on its own Download Serve Connect Model Govern Evaluate Operate 
+
+Seven jobs stand between the weights and the first decision. 
+
+An open model on American Stack Describe Build Run 
+
+Aineko builds the ontology. Agents run on it. Every step is on the record. 
+
+Win in America 
+
+### American industry on American models 
+
+The goal: utilities, ports, railroads, depots and fabs running on open weight models they hold, on hardware they own. 
+
+Win in the world 
+
+### A stack America's allies can own 
+
+America does not need to export its sovereignty. It needs to export the ability for its allies to build their own. 
+
+In the open 
+
+### Designs anyone can read 
+
+Every reference design is published: what to sense, where each model runs, what the object model holds and who approves every action. 
+
+§01 · Ontologies by industry 
+
+## An ontology for every industry that runs America. 
+
+Each one starts from a reference design written for an American operation and published in the open: what to sense, where each model runs, what the object model holds and who approves every action. An operator can take the design in house and own what it builds. 
+
+01 · Ontology for 
+
+### Power and Utilities 
+
+The grid as one model, from the substation and the feeder to the evidence an auditor asks for. 
+
+Objects Substation Feeder Feeder segment OT Asset Network Sensor Anomaly Alert Protective relay Engineering workstation Firmware and software version Mapping Site Land Unit Watercourse 
+
+Reference designs Feeder Firewatch → Grid Context Watch → OT vulnerability management at a utility → Baseline vegetation mapping → Open the full ontology → 
+
+02 · Ontology for 
+
+### Water 
+
+Plants, pumps and pipes in one picture, from the well to the permit limit. 
+
+Objects Treatment plant Well Distribution reservoir Pump station Lift station Pressure zone Pump Pipe segment PLC RTU Tag Alarm 
+
+Reference designs A water utility ontology → Open the full ontology → 
+
+03 · Ontology for 
+
+### Ports and Logistics 
+
+Every berth, container, dock and shipment on one model, from the vessel call to the store. 
+
+Objects Berth Navigation channel Subsurface utility layer Vessel Call Container Yard Block Distribution Center Dock Door Yard Trailer Product Lot Pallet 
+
+Reference designs Port Twin → Terminal Pulse → Warehouse Twin Command → A cold chain from plant to store → Carrier exception handling → Open the full ontology → 
+
+04 · Ontology for 
+
+### Rail 
+
+Cars, wheels and detectors read together, days before a stop alarm. 
+
+Objects Commuter car Onboard monitoring module Car system router Digital input channel Analog input channel Active fault Freight Car Locomotive Axle Bearing (Roller Bearing) Wheelset Traction Motor Wayside Detector 
+
+Reference designs Consist Watch → Wayside Trend Watch → Open the full ontology → 
+
+05 · Ontology for 
+
+### Aerospace and Defense 
+
+The hangar, the engine shop and the depot traced from the work order to the part lot. 
+
+Objects Formed structural part Sheet blank Dieless cell Robot arm Engine Customer Workscope Gate Power Pack Vehicle Hull Machine Tool Power Pack Test Cell 
+
+Reference designs Hangar Form Cell → An engine MRO shop floor → Depot Operating Object Model → Open the full ontology → 
+
+06 · Ontology for 
+
+### Energy and Mining 
+
+Pipelines and tailings watched as living objects, with the evidence kept beside every reading. 
+
+Objects Compressor Station Meter Station Pipeline Segment Compressor Unit OT Device Pipeline Controller Embankment Section Raise Instrument Reading Trigger Level Trigger 
+
+Reference designs Pipeline Integrity Watch → Tailings storage facility monitoring → Open the full ontology → 
+
+07 · Ontology for 
+
+### Advanced Manufacturing 
+
+Wafers, tools and test cycles on one model, from the inspection run to the corrective action. 
+
+Objects Wafer Lot Process step Tool Chamber Recipe Test Site Camera Pole Camera Head Underground Fiber Run Safety Gate Operator Booth Display 
+
+Reference designs Wafer defect inspection → Pit Camera Watch → Open the full ontology → 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls. Request a trial See Aineko work
+
+---
+
 Source: https://americanstack.ai/stack/
 
 The Stack 
@@ -1297,6 +1789,80 @@ American Stack is deployed inside your perimeter by engineers who work beside yo
 - Your own engineers Your people build and change it with coding agents, so the capacity stays with you. 
 
 - Yours to keep The ontology, the code and the lessons stay with you. A better model goes in underneath and nothing is lost. 
+
+Start here 
+
+## Bring one operation and one team. Ship your first ontology. 
+
+Start with a guided trial on your own data, inside your own walls. Request a trial See Aineko work
+
+---
+
+Source: https://americanstack.ai/thesis/
+
+The idea 
+
+# Own the AI that runs you. 
+
+The idea behind American Stack, the foundation it stands on, and the case for building over buying. 
+
+The idea 
+
+What databases are to humans, ontologies are to agents. 
+
+A database stores rows for people who already know what they mean. An ontology holds the meaning itself: the things your business runs on, how they connect and what may be done to them. Give an agent a database and it guesses. Give it an ontology and it resolves. Whoever writes that meaning down owns it. On American Stack, the operator does. How it works Our point of view Ontologies by industry 19 reference designs for the United States 7 industries modelled 278 ontology objects published 19 papers, each with a DOI 
+
+Open research. Open papers, open object models, open data. 
+
+For enterprise engineering teams 
+
+## The foundation for your ontology factory. 
+
+Model, build, review and ship the software your operation runs on, with coding agents that work from your ontology. 
+
+01 Control 
+
+### American open weight intelligence 
+
+Control where the system runs, how it learns and which American open weight models it uses. Nothing leaves your perimeter. 
+
+02 Governance 
+
+### Trusted, governed change 
+
+Every action routes to a rule, a model or a person. Every change to the model is reviewed before it reaches the business. 
+
+03 Value 
+
+### Software you own outright 
+
+What your team builds stays an asset on your books: the ontology, the applications and the memory. §01 Point of view 
+
+## Enterprise software is not a coding problem. It is a meaning problem. 
+
+Agents can already write code faster than any team. What they cannot know is what an order, a meter or a work permit means inside your company. That knowledge is the real asset, and today it lives in vendor schemas and in people's heads. Sovereignty over AI includes owning that meaning. 
+
+01 
+
+### Code is no longer the bottleneck. Meaning is. 
+
+The teams that win will be the ones whose agents understand the business they are building for. 
+
+02 
+
+### Agents without an ontology produce more software, not better operations. 
+
+Speed pointed at the wrong model only gets you to the wrong system sooner. 
+
+03 
+
+### The model of your business belongs on your balance sheet. 
+
+It should be an asset your engineers own and improve, never a license you renew. §02 Build, never rent 
+
+## The software you buy was modelled on someone else's business. 
+
+An imported platform arrives with its own idea of an order, a customer and a shift. You pay to bend your company to fit it, then pay again every year to keep it. With coding agents, building your own model is now the cheaper path. Buying a platform American Stack Model The vendor's objects Your objects, your words Ownership A license you renew Ontology as Code, in your repository Talent Their consultants fly in Your engineers, with agents Data Leaves your perimeter Never leaves your walls Models A closed model behind a rented endpoint American open weights on your hardware Learning Stays with the vendor Stays with you and trains your models Change Wait for their roadmap Ship it this week 
 
 Start here 
 
@@ -5750,7 +6316,7 @@ That is what American sovereign AI means in practice: nothing the operator depen
 
 ## The reference design 
 
-The open design for this problem is Industrial AI Reference Architecture for an Engine MRO Shop Floor in the United States , published by CodeNinja Atoms. It covers one maintenance ontology, agents that link findings across the fleet, and named people who approve. 
+The open design for this problem is Industrial AI Reference Architecture for an Engine MRO Shop Floor in the United States . It covers one maintenance ontology, agents that link findings across the fleet, and named people who approve. 
 
 On American Stack that design runs on American open weight models the operator holds. The object model it draws on is the American Stack ontology for Aerospace and Defense . 
 
@@ -5834,7 +6400,7 @@ That is what American sovereign AI means in practice: nothing the operator depen
 
 ## The reference design 
 
-The open design for this problem is Industrial Data Ontology for a Cold Chain From Plant to Store in the United States , published by CodeNinja Atoms. It covers one cold chain ontology, agents that draft the joins, and named people who approve. 
+The open design for this problem is Industrial Data Ontology for a Cold Chain From Plant to Store in the United States . It covers one cold chain ontology, agents that draft the joins, and named people who approve. 
 
 On American Stack that design runs on American open weight models the operator holds. The object model it draws on is the American Stack ontology for Ports and Logistics . 
 

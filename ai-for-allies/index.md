@@ -18,7 +18,7 @@ A ministry or a national enterprise will not place its records in a platform it 
 
 The executive order of 23 July 2025 on promoting the export of the American AI technology stack describes a full stack package: hardware, models, security and AI applications for specific use cases. It is Executive Order 14320. Proposals under it must comply with United States export control regimes and end user policies. America's AI Action Plan calls for exporting the full AI technology stack: hardware, models, software, applications and standards. Deployments outside the United States follow United States export control rules. 
 
-The policy documents linked here are public documents of the United States government. American Stack is a private product of CodeNinja Atoms. §04 How 
+The policy documents linked here are public documents of the United States government. American Stack is a private company. §04 How 
 
 ## American weights. Their walls, their law, their engineers. 
 

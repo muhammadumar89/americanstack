@@ -75,7 +75,7 @@ It is also why the same design works for [an ally](/ai-for-allies/), on the same
 
 ## The reference design
 
-The open design for this problem is [Industrial Data Ontology for a Cold Chain From Plant to Store in the United States](https://codeatoms.ai/cold-chain-ontology-us/), published by CodeNinja Atoms.
+The open design for this problem is [Industrial Data Ontology for a Cold Chain From Plant to Store in the United States](https://codeatoms.ai/cold-chain-ontology-us/).
 It covers one cold chain ontology, agents that draft the joins, and named people who approve.
 
 On American Stack that design runs on American open weight models the operator holds.

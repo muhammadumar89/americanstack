@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://americanstack.ai/industries/</loc><lastmod>2026-12-17</lastmod></url>
+<url><loc>https://americanstack.ai/thesis/</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://americanstack.ai/</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://americanstack.ai/aineko/</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://americanstack.ai/hyper-ontology/</loc><lastmod>2026-12-17</lastmod></url>
@@ -19,8 +21,13 @@
 <url><loc>https://americanstack.ai/american-sovereign-ai/nspm-19/</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://americanstack.ai/american-sovereign-ai/critical-infrastructure-tests/</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://americanstack.ai/american-sovereign-ai/for-consulting-partners/</loc><lastmod>2026-12-17</lastmod></url>
-<url><loc>https://americanstack.ai/blog/fleet-maintenance-memory-us/</loc><lastmod>2026-12-08</lastmod></url>
-<url><loc>https://americanstack.ai/blog/outbreak-traceback-us/</loc><lastmod>2026-12-07</lastmod></url>
+<url><loc>https://americanstack.ai/deploy/amazon-ergo/</loc><lastmod>2026-12-17</lastmod></url>
+<url><loc>https://americanstack.ai/deploy/inkling-2-small/</loc><lastmod>2026-12-17</lastmod></url>
+<url><loc>https://americanstack.ai/deploy/inkling-2-mini/</loc><lastmod>2026-12-17</lastmod></url>
+<url><loc>https://americanstack.ai/deploy/</loc><lastmod>2026-12-17</lastmod></url>
+<url><loc>https://americanstack.ai/deploy/releases/</loc><lastmod>2026-12-17</lastmod></url>
+<url><loc>https://americanstack.ai/blog/fleet-maintenance-memory-us/</loc><lastmod>2026-12-17</lastmod></url>
+<url><loc>https://americanstack.ai/blog/outbreak-traceback-us/</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://americanstack.ai/blog/</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://americanstack.ai/ontology/power-and-utilities/</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://americanstack.ai/ontology/water/</loc><lastmod>2026-12-17</lastmod></url>
