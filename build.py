@@ -732,7 +732,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
               sov_qa(),
               sec("The register", "Which American model <em>can an operator run itself?</em>",
                   "Five American open weight families, with the sizes and the licence each publishes, dated and sourced.",
-                  extra='<div class="cta" data-after><a class="btn dark" href="/american-open-weight-models/">Open the American open weight model register</a><a class="btn out" href="/which-american-open-weight-model/">Which model fits your operation</a><a class="btn out" href="/american-open-weight-policy-timeline/">Federal open weight policy, dated</a><a class="btn out" href="/american-sovereign-ai/definition/">The definition, version 1.0</a><a class="btn out" href="/american-sovereign-ai/news/">News, dated</a><a class="btn out" href="/american-sovereign-ai/nspm-19/">NSPM-19, an operator plan</a></div>', cls="tint"),
+                  extra='<div class="cta" data-after><a class="btn dark" href="/american-open-weight-models/">Open the American open weight model register</a><a class="btn out" href="/which-american-open-weight-model/">Which model fits your operation</a><a class="btn out" href="/american-open-weight-policy-timeline/">Federal open weight policy, dated</a><a class="btn out" href="/american-sovereign-ai/definition/">The definition, version 1.0</a><a class="btn out" href="/american-sovereign-ai/glossary/">The glossary</a><a class="btn out" href="/american-sovereign-ai/news/">News, dated</a><a class="btn out" href="/american-sovereign-ai/nspm-19/">NSPM-19, an operator plan</a><a class="btn out" href="/american-sovereign-ai/glossary/">The glossary</a></div>', cls="tint"),
               cards([("/ai-for-critical-infrastructure/", "Win in America", "Critical infrastructure"),
                      ("/ai-for-allies/", "Win in the world", "A stack allies can own"),
                      ("/stack/", "Deployed as", "Four layers"), ("/aineko/", "Built by", "Aineko"),
@@ -873,6 +873,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
     nspm(cta, goal)
     ci_tests(cta, goal)
     partners_kit(cta, goal)
+    glossary(cta, goal)
     deploy_pages(cta, goal)
     platform_pages(cta, goal)
     print("built home and 9 pages")
@@ -977,6 +978,45 @@ def definition(cta, goal):
               goal, cta])), head=art)
 
 
+GLOSSARY = [  # move 29 (18 Dec 2026): twelve terms, worded only from copy already on americanstack.ai. (term, meaning, page that uses it)
+    ("Open weight model", "A model whose weights are published, so an operator can hold a copy and run it on its own hardware. American Stack deploys American open weight models.", "/american-open-weight-models/"),
+    ("US origin weights", "Open weights from a maker in the United States on an American base model. Federal, defence and critical infrastructure work runs on these only.", "/american-open-weight-models/"),
+    ("Air gapped", "Running with no connection to outside networks. The weights run on hardware the operator holds, air gapped where the work requires it.", "/deploy/"),
+    ("Perimeter", "The boundary of what the operator controls. The data, the ontology, the rules and the record of every action stay inside it.", "/american-sovereign-ai/definition/"),
+    ("Ontology", "One governed model of the operation: its assets, people, rules and decisions, built on the records the operator already holds.", "/hyper-ontology/"),
+    ("Ontology as Code", "The ontology delivered as code in a repository the operator owns, so its own engineers can read and change it. Short form OaC.", "/hyper-ontology/"),
+    ("Agent", "Software that acts on rules the operator wrote: it drafts, matches and ranks, and routes every decision that matters to a person.", "/agents/"),
+    ("Named approver", "The person at the operator who approves every decision that matters. Agents draft; the named approver decides, on the record.", "/american-sovereign-ai/definition/"),
+    ("Memory", "What the system learns in operation, its feedback and its record of decisions, kept by the operator so each year of work improves its own system.", "/hyper-engram/"),
+    ("Model register", "A dated list of the American open weight model families an operator can hold today, with maker, licence and size.", "/american-open-weight-models/"),
+    ("OT inventory", "The list of operational technology a plant runs: the controllers, sensors and systems that cannot go offline. NSPM-19 sets a deadline to know it.", "/american-sovereign-ai/nspm-19/"),
+    ("Critical infrastructure", "The power, water, transport and other systems the country depends on. Its AI runs on US origin open weights, inside the operator's perimeter.", "/ai-for-critical-infrastructure/"),
+]
+
+
+def glossary(cta, goal):
+    """Move 29 (18 Dec 2026): the American sovereign AI glossary, one DefinedTermSet around the definition."""
+    url = ORIGIN + "/american-sovereign-ai/glossary/"
+    slug = lambda t: t.lower().replace(" ", "-")
+    rows = "".join(f'<h3 id="{slug(t)}">{e(t)}</h3><p>{e(d)} <a href="{p}">Where it is used</a></p>' for t, d, p in GLOSSARY)
+    art = ld({"@context": "https://schema.org", "@type": "DefinedTermSet", "name": "American Sovereign AI Glossary", "url": url,
+              "hasDefinedTerm": [{"@type": "DefinedTerm", "name": "American sovereign AI", "url": ORIGIN + "/american-sovereign-ai/definition/", "description": SOV_QA[0][1]}]
+              + [{"@type": "DefinedTerm", "name": t, "description": d, "url": url + "#" + slug(t), "termCode": slug(t)} for t, d, p in GLOSSARY],
+              "publisher": {"@type": "Organization", "name": "American Stack", "url": ORIGIN}})
+    write("/american-sovereign-ai/glossary/", "American Sovereign AI Glossary: Twelve Terms | American Stack",
+          "Twelve terms an operator meets in American sovereign AI, from open weight model to named approver, each defined in two lines against the definition.",
+          ("", "\n\n".join([
+              hero("The glossary", "American sovereign AI, in twelve terms.",
+                   "The words an operator meets when it holds its own AI: open weights, the perimeter, the ontology, the named approver. Each is defined in two lines and anchored to the definition and its four tests.", cta=False),
+              sec("The anchor", "One definition. <em>Four tests.</em>", e(SOV_QA[0][1]),
+                  extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/definition/">The definition, version ' + DEF_VERSION + '</a></div>'),
+              sec("The terms", "Twelve words, <em>defined.</em>", "Each term links to the page on American Stack that uses it.",
+                  extra=f'<div class="faq" data-after>{rows}</div>', cls="tint"),
+              sec("Read next", "Apply the terms. <em>Run the tests.</em>", "The tests applied to six US infrastructure designs, and the kit for partners who run them with clients.",
+                  extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-sovereign-ai/critical-infrastructure-tests/">The tests on six designs</a><a class="btn out" href="/american-sovereign-ai/for-consulting-partners/">For consulting partners</a></div>'),
+              goal, cta])), head=art)
+
+
 def partners_kit(cta, goal):
     """Move 26 (17 Dec 2026): the partner kit for US consulting firms that deliver AI to operators; test sheet, citation and a text badge."""
     url = ORIGIN + "/american-sovereign-ai/definition/"
@@ -1012,7 +1052,7 @@ def partners_kit(cta, goal):
                   "Both link to the versioned definition, so a reader of your proposal can check the same four tests.", extra=kit + js),
               sec("Read next", "The definition, the tests applied, <em>and the partner programme.</em>",
                   "American Sovereign AI wins when operators hold the weights, the records and the decision.",
-                  extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/definition/">The definition, version 1.0</a><a class="btn out" href="/american-sovereign-ai/critical-infrastructure-tests/">The tests applied to six designs</a><a class="btn out" href="https://codeatoms.ai/partners/">The partner programme</a><a class="btn out" href="/contact/?start=' + urllib.parse.quote("Consulting partner: a client deployment") + '">Talk to us about a client</a></div>', cls="tint"),
+                  extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/definition/">The definition, version 1.0</a><a class="btn out" href="/american-sovereign-ai/critical-infrastructure-tests/">The tests applied to six designs</a><a class="btn out" href="/american-sovereign-ai/glossary/">The glossary</a><a class="btn out" href="https://codeatoms.ai/partners/">The partner programme</a><a class="btn out" href="/contact/?start=' + urllib.parse.quote("Consulting partner: a client deployment") + '">Talk to us about a client</a></div>', cls="tint"),
               goal, cta])))
 
 
