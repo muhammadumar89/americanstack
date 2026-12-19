@@ -735,6 +735,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
                   extra='<div class="cta" data-after><a class="btn dark" href="/american-open-weight-models/">Open the American open weight model register</a><a class="btn out" href="/which-american-open-weight-model/">Which model fits your operation</a><a class="btn out" href="/american-open-weight-policy-timeline/">Federal open weight policy, dated</a><a class="btn out" href="/american-sovereign-ai/definition/">The definition, version 1.0</a><a class="btn out" href="/american-sovereign-ai/glossary/">The glossary</a><a class="btn out" href="/american-sovereign-ai/news/">News, dated</a><a class="btn out" href="/american-sovereign-ai/nspm-19/">NSPM-19, an operator plan</a><a class="btn out" href="/american-sovereign-ai/glossary/">The glossary</a></div>', cls="tint"),
               cards([("/ai-for-critical-infrastructure/", "Win in America", "Critical infrastructure"),
                      ("/ai-for-allies/", "Win in the world", "A stack allies can own"),
+                     ("/american-sovereign-ai/critical-minerals/", "Win at the mine", "Critical minerals"),
                      ("/stack/", "Deployed as", "Four layers"), ("/aineko/", "Built by", "Aineko"),
                      ("/#industries", "Start from", "A reference design")]),
               sovereign, goal, cta])), "american-sovereign-ai", head=sov_head())
@@ -872,6 +873,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
     news(cta, goal)
     nspm(cta, goal)
     ci_tests(cta, goal)
+    minerals(cta, goal)
     partners_kit(cta, goal)
     glossary(cta, goal)
     deploy_pages(cta, goal)
@@ -1479,6 +1481,39 @@ CI_TESTS = [  # move 23 (16 Dec 2026): the definition 1.0 applied to the six US 
 ]
 
 
+MIN_WNN = "https://world-nuclear-news.org/articles/lance-operations-suspended-after-cybersecurity-incident"
+MIN_WNN2 = "https://world-nuclear-news.org/articles/lance-restarts-operations-as-cybersecurity-incident-contained"
+MIN_ANS = "https://ans.org/news/article-8624/lance-isr-operations-to-resume-following-cyberattack/"
+MIN_TESTS = [  # move 32 (19 Dec 2026): the four tests applied to a mine
+    ("The models at the mine are American open weight models, and the operator holds a copy of the weights. No call leaves the site for a model service, so no outside price list or outage can stop the plant."),
+    ("The weights run on hardware at the site or in the operator's own facility in the United States, air gapped from the control network where the work requires it."),
+    ("The inventory of every controller, wellfield, pump and historian tag lives in the ontology inside the operator's perimeter, so a recovery starts from a model of the plant the operator already holds."),
+    ("Agents read the plant and draft: a restart checklist, a verification step, a work order. The shift supervisor approves every action that touches the plant, and every approval is on the record."),
+]
+
+
+def minerals(cta, goal):
+    """Move 32 (19 Dec 2026): American sovereign AI for US mine and critical minerals operators, from the dated public record of an OT incident at a Wyoming uranium operation."""
+    tests = '<ol class="steps" data-after>' + "".join(f'<li><p class="mono">Test {i}</p><h3>{e(t)}</h3><p>{e(a)}</p></li>' for i, ((t, _), a) in enumerate(zip(DEF_TESTS, MIN_TESTS), 1)) + "</ol>"
+    start = urllib.parse.quote("Critical minerals: ")
+    write("/american-sovereign-ai/critical-minerals/", "American Sovereign AI for Critical Minerals Operators | American Stack",
+          "American sovereign AI for US mines and critical minerals operators: the four tests applied to a mine, from the dated record of a 2026 control system incident.",
+          ("", "\n\n".join([
+              hero("Critical minerals", "American Sovereign AI at the mine.",
+                   "Written for the people who run American mines and processing plants. The four tests of American sovereign AI, applied to a wellfield, a plant and a control room.", cta=False),
+              sec("The current state", "A control system stopped <em>a uranium operation in Wyoming.</em>",
+                  f'On 20 November 2026 an operator of an in situ uranium project in Wyoming identified a cybersecurity incident affecting its plant and wellfield operating and control systems, and suspended operations, <a href="{MIN_WNN}">World Nuclear News reported</a> from its 25 November market announcement. '
+                  f'By 30 November the affected operating software had been restored from backups and a staged restart was planned, <a href="{MIN_ANS}">Nuclear News reported</a>, with a return to full operations over <a href="{MIN_WNN2}">four to six weeks</a>.'),
+              sec("Why it matters", "Critical minerals are <em>national capacity.</em>",
+                  "A mine or plant that stops is supply the country does not have. When it restarts, the question is how fast the operator can verify every system against what it knows the plant to be.", cls="tint"),
+              sec("How", "The four tests, <em>applied to a mine.</em>",
+                  "Each test is a fact about the operator: whose weights, whose hardware, whose records, whose decision.", extra=tests),
+              sec("The value", "The operator holds the model of its plant <em>and the decision.</em>",
+                  "American open weight models on hardware at the site, the plant written down as an ontology the operator owns, and a named supervisor approving every action. That is American Sovereign AI inside critical minerals.",
+                  extra='<div class="cta" data-after><a class="btn dark" href="/contact/?start=' + start + '">Request a deployment</a><a class="btn out" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-sovereign-ai/definition/">The definition, version 1.0</a><a class="btn out" href="/american-sovereign-ai/critical-infrastructure-tests/">The tests on six designs</a></div>', cls="tint"),
+              goal, cta])))
+
+
 def ci_tests(cta, goal):
     """Move 23 (16 Dec 2026): the definition applied to six published designs, one row each, with Dataset JSON-LD."""
     url = ORIGIN + "/american-sovereign-ai/critical-infrastructure-tests/"
@@ -1502,7 +1537,7 @@ def ci_tests(cta, goal):
               table,
               sec("Value", "Operators keep the weights, the records <em>and the decision.</em>",
                   "Every one of the six passes all four tests. That is the shape American Sovereign AI takes inside critical infrastructure: American open weight models, on hardware the operator holds, with a named person deciding.",
-                  extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/definition/">The definition, version 1.0</a><a class="btn out" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-sovereign-ai/nspm-19/">NSPM-19, an operator plan</a><a class="btn out" href="/american-sovereign-ai/for-consulting-partners/">For consulting partners</a><a class="btn out" href="/contact/?start=' + urllib.parse.quote("American sovereign AI tests for our operation") + '">Request a deployment</a></div>', cls="tint"),
+                  extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/definition/">The definition, version 1.0</a><a class="btn out" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-sovereign-ai/nspm-19/">NSPM-19, an operator plan</a><a class="btn out" href="/american-sovereign-ai/for-consulting-partners/">For consulting partners</a><a class="btn out" href="/american-sovereign-ai/critical-minerals/">The tests at a mine</a><a class="btn out" href="/contact/?start=' + urllib.parse.quote("American sovereign AI tests for our operation") + '">Request a deployment</a></div>', cls="tint"),
               goal, cta])), head=data)
 
 

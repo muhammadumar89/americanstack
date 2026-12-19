@@ -74,7 +74,9 @@ Five American open weight families, with the sizes and the licence each publishe
 
 ### Critical infrastructure → Win in the world 
 
-### A stack allies can own → Deployed as 
+### A stack allies can own → Win at the mine 
+
+### Critical minerals → Deployed as 
 
 ### Four layers → Built by 
 
