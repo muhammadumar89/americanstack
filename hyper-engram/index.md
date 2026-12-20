@@ -110,6 +110,16 @@ One NVIDIA DGX Spark, or a Mac with 32 GB of memory
 
 The judgment gathered from larger models is distilled into a small model such as Inkling 2 Mini, so a site keeps its expertise on one machine. 
 
+- 
+
+Local model 
+
+### Nemotron 3.5 Bolt E2B 
+
+A single data centre GPU, or a small device with the quantized version 
+
+Every call Bolt E2B makes and every correction a person makes is kept. Its size makes it the natural model to distill that record into, so the site keeps a model that already knows its work. 
+
 Every model we deploy 
 
 /0.1 

@@ -8,7 +8,7 @@ American Stack deploys frontier and local American open weight models on hardwar
 
 ## Pick the model. We deploy it where you are. 
 
-Each model has its own page: the hardware, the environments, the stack above it, the steps and the cost. Model Maker Origin Track Runs on Released Amazon Ergo Amazon Frontier Model Research United States Frontier A server node with several data centre GPUs 1 December 2026 Inkling 2 Small Thinking Machines Lab United States Frontier Two NVIDIA B300 or four NVIDIA H200 GPUs 5 November 2026 Inkling 2 Mini Thinking Machines Lab United States Local One NVIDIA DGX Spark, or a Mac with 32 GB of memory 20 November 2026 
+Each model has its own page: the hardware, the environments, the stack above it, the steps and the cost. Model Maker Origin Track Runs on Released Amazon Ergo Amazon Frontier Model Research United States Frontier A server node with several data centre GPUs 1 December 2026 Inkling 2 Small Thinking Machines Lab United States Frontier Two NVIDIA B300 or four NVIDIA H200 GPUs 5 November 2026 Inkling 2 Mini Thinking Machines Lab United States Local One NVIDIA DGX Spark, or a Mac with 32 GB of memory 20 November 2026 Nemotron 3.5 Bolt E2B NVIDIA United States, from a base model made in the United States Local A single data centre GPU, or a small device with the quantized version 4 December 2026 
 
 Every model on this page is made in the United States. Federal, defence and critical infrastructure deployments use United States origin open weights only. Facts read on 17 December 2026. The release record §02 The stack above the model 
 

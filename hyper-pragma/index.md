@@ -114,6 +114,16 @@ One NVIDIA DGX Spark, or a Mac with 32 GB of memory
 
 Inkling 2 Mini runs on one machine, so Hyper Pragma places an agent at the site itself: a depot, a plant or a control room with no link out. 
 
+- 
+
+Local model 
+
+### Nemotron 3.5 Bolt E2B 
+
+A single data centre GPU, or a small device with the quantized version 
+
+Bolt E2B is small and quick to answer, so Hyper Pragma puts it in front: it handles the short tool calls and routing at the site and passes the long work to a frontier model in the hall. 
+
 Every model we deploy 
 
 /0.1 

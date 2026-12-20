@@ -102,6 +102,16 @@ One NVIDIA DGX Spark, or a Mac with 32 GB of memory
 
 Inkling 2 Mini ships under Apache 2.0 and is small enough to study closely, which makes it a good first model to open and understand. 
 
+- 
+
+Local model 
+
+### Nemotron 3.5 Bolt E2B 
+
+A single data centre GPU, or a small device with the quantized version 
+
+At 5 billion parameters with open weights, Bolt E2B is small enough for Hyper Noesis to inspect layer by layer on the operator's own hardware. 
+
 Every model we deploy 
 
 /0.1 
