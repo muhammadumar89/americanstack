@@ -695,6 +695,8 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
           ("", "\n\n".join([
               hero("American Sovereign AI", "American Sovereign AI, put to work.",
                    "Open weight models built by American labs, running real operations on an ontology and agents the operator owns. American in origin. Sovereign for the operator."),
+              '<section class="sec answer" id="answer"><div class="lab mono"><b>§00</b> The answer <i></i></div><div class="body"><p class="lead"><b>' + e(SOV_QA[0][1].split(". ")[0]) + '.</b> '
+              + e(". ".join(SOV_QA[0][1].split(". ")[1:])) + ' <a href="/american-sovereign-ai/definition/">The definition, version ' + DEF_VERSION + '</a>.</p></div></section>',
               sec("What it is", "Open weight models built in America. <em>Yours to download, run and inspect.</em>",
                   f'<a href="{GPT_OSS}">gpt-oss</a> from OpenAI, <a href="{NEMOTRON}">Nemotron</a> from NVIDIA, <a href="{LLAMA}">Llama</a> from Meta and '
                   f'<a href="{GEMMA}">Gemma</a> from Google are open weight models. '
