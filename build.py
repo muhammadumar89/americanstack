@@ -736,6 +736,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
               cards([("/ai-for-critical-infrastructure/", "Win in America", "Critical infrastructure"),
                      ("/ai-for-allies/", "Win in the world", "A stack allies can own"),
                      ("/american-sovereign-ai/critical-minerals/", "Win at the mine", "Critical minerals"),
+                     ("/american-sovereign-ai/ports/", "Win at the terminal", "Port terminals"),
                      ("/stack/", "Deployed as", "Four layers"), ("/aineko/", "Built by", "Aineko"),
                      ("/#industries", "Start from", "A reference design")]),
               sovereign, goal, cta])), "american-sovereign-ai", head=sov_head())
@@ -874,6 +875,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
     nspm(cta, goal)
     ci_tests(cta, goal)
     minerals(cta, goal)
+    ports(cta, goal)
     partners_kit(cta, goal)
     glossary(cta, goal)
     deploy_pages(cta, goal)
@@ -1510,7 +1512,7 @@ def minerals(cta, goal):
                   "Each test is a fact about the operator: whose weights, whose hardware, whose records, whose decision.", extra=tests),
               sec("The value", "The operator holds the model of its plant <em>and the decision.</em>",
                   "American open weight models on hardware at the site, the plant written down as an ontology the operator owns, and a named supervisor approving every action. That is American Sovereign AI inside critical minerals.",
-                  extra='<div class="cta" data-after><a class="btn dark" href="/contact/?start=' + start + '">Request a deployment</a><a class="btn out" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-sovereign-ai/definition/">The definition, version 1.0</a><a class="btn out" href="/american-sovereign-ai/critical-infrastructure-tests/">The tests on six designs</a></div>', cls="tint"),
+                  extra='<div class="cta" data-after><a class="btn dark" href="/contact/?start=' + start + '">Request a deployment</a><a class="btn out" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-sovereign-ai/definition/">The definition, version 1.0</a><a class="btn out" href="/american-sovereign-ai/critical-infrastructure-tests/">The tests on six designs</a><a class="btn out" href="/american-sovereign-ai/ports/">The tests at a port terminal</a></div>', cls="tint"),
               goal, cta])))
 
 
@@ -1756,6 +1758,61 @@ def main():
         total += 1
     print(f"built {total} industry pages")
     site()
+
+
+
+PORT_PMSA = "https://www.pmsaship.com/maritime-insights-blog/san-pedro-bay-ports-container-dwell-times-for-november-2026"
+PORT_FWN = "https://www.forwardernews.com/news/2026-12-17-la-long-beach-rail-wait-hits-high"
+PORT_TESTS = [  # move 37 (20 Dec 2026): the four tests applied to a container terminal
+    "The planning models at the terminal are American open weight models, and the operator holds a copy of the weights. A shift is never stopped by a model service outside the gate.",
+    "The weights run on hardware in the terminal's own facility in the United States, beside the terminal operating system and away from the cranes' control network.",
+    "Every hold, release and handover lives in the ontology inside the operator's perimeter: which box, why it waited, who released it. Swap the model, keep the memory of every shift.",
+    "Agents draft the next rail cut, the next gate slot and the shift handover. The shift superintendent approves every move, and every approval is on the record.",
+]
+PORT_HOLDS = ["Waiting on a railcar", "Customs or agency hold", "Chassis not available", "Yard stack buried", "Documents incomplete", "Other"]
+
+
+def ports(cta, goal):
+    """Move 37 (20 Dec 2026): American sovereign AI for US container terminals; a shift handover record built in the browser, the memory Hyper Engram keeps."""
+    tests = '<ol class="steps" data-after>' + "".join(f'<li><p class="mono">Test {i}</p><h3>{e(t)}</h3><p>{e(a)}</p></li>' for i, ((t, _), a) in enumerate(zip(DEF_TESTS, PORT_TESTS), 1)) + "</ol>"
+    holds = "".join(f"<option>{e(h)}</option>" for h in PORT_HOLDS)
+    rec = ('<div class="builder" data-after>'
+           '<p><label for="sh-op"><b>Terminal operation</b></label><br><select id="sh-op"><option>Rail bound import yard</option><option>Truck gate</option><option>Vessel discharge</option><option>Empty return</option></select></p>'
+           '<p><label for="sh-box"><b>Container or cut held</b></label><br><input id="sh-box" type="text" maxlength="40" placeholder="Box number or rail cut"></p>'
+           '<p><label for="sh-why"><b>Why it was held</b></label><br><select id="sh-why">' + holds + '</select></p>'
+           '<p><label for="sh-days"><b>Days on the terminal</b></label><br><input id="sh-days" type="number" min="0" step="0.5" inputmode="decimal" value="10"></p>'
+           '<p><label for="sh-by"><b>Released by (role)</b></label><br><input id="sh-by" type="text" maxlength="40" placeholder="Shift superintendent"></p>'
+           '<div id="sh-out" class="sh-paper" aria-live="polite"></div>'
+           '<div class="cta"><button class="btn dark" id="sh-print" type="button">Print the handover record</button><a class="btn out" id="sh-req" href="/contact/">Request a deployment for this terminal</a></div></div>')
+    noscript = "<noscript><p>The record needs JavaScript. On paper it is five lines: the operation, the box or cut, why it was held, the days on the terminal and the role that released it.</p></noscript>"
+    js = ("<script>(function(){function g(i){return document.getElementById(i)}var op=g('sh-op'),bx=g('sh-box'),why=g('sh-why'),d=g('sh-days'),by=g('sh-by'),out=g('sh-out'),q=g('sh-req');"
+          "function esc(s){var x=document.createElement('div');x.textContent=s;return x.innerHTML}"
+          "function show(){var b=bx.value||'(not entered)',r=by.value||'(not entered)',n=Math.max(0,+d.value||0);"
+          "out.innerHTML='<p class=\"mono\">Shift handover record</p><h3>'+esc(op.value)+'</h3><ul><li><b>Held:</b> '+esc(b)+'</li><li><b>Why:</b> '+esc(why.value)+'</li><li><b>Days on the terminal:</b> '+n+'</li><li><b>Released by:</b> '+esc(r)+'</li></ul>'"
+          "+'<p>In a deployment this line is written by the agent, approved by the role above, and kept in Hyper Engram inside your perimeter, so the next shift and the next model start from it.</p><p class=\"mono\">Prepared with americanstack.ai/american-sovereign-ai/ports/</p>';"
+          "q.href='/contact/?start='+encodeURIComponent('Port: '+op.value+', held for '+why.value.toLowerCase()+', '+n+' days')}"
+          "[op,bx,why,d,by].forEach(function(x){x.addEventListener('input',show);x.addEventListener('change',show)});"
+          "g('sh-print').addEventListener('click',function(){try{if(window.gtag)gtag('event','handover_printed')}catch(x){}window.print()});"
+          "q.addEventListener('click',function(){try{if(window.gtag)gtag('event','port_request',{operation:op.value})}catch(x){}});show()})();</script>")
+    write("/american-sovereign-ai/ports/", "American Sovereign AI for Port Terminals | American Stack",
+          "American sovereign AI for US container terminals: the four tests applied to a terminal, and a shift handover record that keeps the memory of every shift.",
+          ("", "\n\n".join([
+              hero("Port terminals", "American Sovereign AI at the terminal.",
+                   "Written for the people who run American container terminals. Swap the model, keep the memory of every shift: the four tests of American sovereign AI, applied to the yard, the gate and the rail cut.", cta=False),
+              sec("The current state", "Rail bound boxes waited <em>more than ten days.</em>",
+                  f'Import containers leaving the San Pedro Bay ports of Los Angeles and Long Beach by rail averaged 10.26 days on the terminal in November 2026, the highest monthly figure in two years, the <a href="{PORT_PMSA}">Pacific Merchant Shipping Association reported</a> on 16 December. '
+                  f'Truck bound boxes averaged 3.51 days. <a href="{PORT_FWN}">Forwarder News reported</a> the same figures and the rise from 8.16 days in October.'),
+              sec("Why it matters", "The terminal is <em>national capacity.</em>",
+                  "The busiest gateway in the country moves record volume. What decides the next rail cut and the next gate slot, and who remembers why a box waited, is part of that capacity.", cls="tint"),
+              sec("How", "The four tests, <em>applied to a terminal.</em>",
+                  "Each test is a fact about the operator: whose weights, whose hardware, whose records, whose decision.", extra=tests),
+              sec("The memory", "One shift handover, <em>kept by the terminal.</em>",
+                  "Fill in one held box the way a shift would hand it over. Everything runs in your browser and nothing is sent. In a deployment the agent drafts this line, a named role approves it, and Hyper Engram keeps it inside your perimeter, whichever model runs next.",
+                  extra=rec + noscript + js, cls="tint"),
+              sec("The value", "The operator holds the model of its terminal <em>and the decision.</em>",
+                  "American open weight models on hardware the terminal holds, the yard written down as an ontology the operator owns, and a named superintendent approving every move. That is American Sovereign AI at the port.",
+                  extra='<div class="cta" data-after><a class="btn dark" href="/contact/?start=' + urllib.parse.quote("Port: ") + '">Request a deployment</a><a class="btn out" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-sovereign-ai/definition/">The definition, version 1.0</a><a class="btn out" href="/hyper-engram/">Hyper Engram</a><a class="btn out" href="/american-sovereign-ai/critical-minerals/">The tests at a mine</a></div>'),
+              goal, cta])))
 
 
 if __name__ == "__main__":

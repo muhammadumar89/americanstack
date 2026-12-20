@@ -52,7 +52,7 @@ Agents read the plant and draft: a restart checklist, a verification step, a wor
 
 ## The operator holds the model of its plant and the decision. 
 
-American open weight models on hardware at the site, the plant written down as an ontology the operator owns, and a named supervisor approving every action. That is American Sovereign AI inside critical minerals. Request a deployment What American Sovereign AI means The definition, version 1.0 The tests on six designs §05 The goal 
+American open weight models on hardware at the site, the plant written down as an ontology the operator owns, and a named supervisor approving every action. That is American Sovereign AI inside critical minerals. Request a deployment What American Sovereign AI means The definition, version 1.0 The tests on six designs The tests at a port terminal §05 The goal 
 
 ## Help American Sovereign AI win, in America and around the world. 
 

@@ -76,7 +76,9 @@ Five American open weight families, with the sizes and the licence each publishe
 
 ### A stack allies can own → Win at the mine 
 
-### Critical minerals → Deployed as 
+### Critical minerals → Win at the terminal 
+
+### Port terminals → Deployed as 
 
 ### Four layers → Built by 
 
