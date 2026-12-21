@@ -713,3 +713,4 @@ section.plat li a:hover h3{color:#B31942;transform:translateX(10px)}section.plat
 @media print{.hero,.pagehero,section:not(:has(.sh-paper)),.builder>p,.builder .cta{display:none!important}.sh-paper{border:0;padding:0}}
 .builder select,.builder input{font:inherit;font-size:16px;color:inherit;background:#fff;border:1px solid #cfd4dc;padding:12px 14px;border-radius:0;min-height:48px;width:100%;max-width:560px;margin-top:6px;box-sizing:border-box}
 .builder select:focus,.builder input:focus{outline:2px solid #0A2A66;outline-offset:1px}.builder>p{margin:0 0 16px}
+@media print{body:has(.vs-sheet) .hero,body:has(.vs-sheet) header,body:has(.vs-sheet) footer,body:has(.vs-sheet) .cta,body:has(.vs-sheet) section:not(:has(.vs-sheet)){display:none!important}}

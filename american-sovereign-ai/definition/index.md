@@ -47,7 +47,7 @@ A new version keeps this address and adds a row here. Earlier wording stays list
 
 ## The policy behind it. The models that pass the first test. 
 
-America's AI Action Plan encourages open weight AI. The register lists the American open weight families an operator can hold today. What American Sovereign AI means Federal policy, dated The model register News, dated The tests applied to six designs For consulting partners §04 The goal 
+America's AI Action Plan encourages open weight AI. The register lists the American open weight families an operator can hold today. What American Sovereign AI means Federal policy, dated The model register News, dated The tests applied to six designs For consulting partners Compared with a sovereign cloud region §04 The goal 
 
 ## Help American Sovereign AI win, in America and around the world. 
 

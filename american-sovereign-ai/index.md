@@ -80,7 +80,9 @@ Five American open weight families, with the sizes and the licence each publishe
 
 ### Critical minerals → Win at the terminal 
 
-### Port terminals → Deployed as 
+### Port terminals → Compared 
+
+### Sovereign AI and sovereign cloud → Deployed as 
 
 ### Four layers → Built by 
 

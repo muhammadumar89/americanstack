@@ -739,6 +739,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
                      ("/ai-for-allies/", "Win in the world", "A stack allies can own"),
                      ("/american-sovereign-ai/critical-minerals/", "Win at the mine", "Critical minerals"),
                      ("/american-sovereign-ai/ports/", "Win at the terminal", "Port terminals"),
+                     ("/american-sovereign-ai/vs-sovereign-cloud/", "Compared", "Sovereign AI and sovereign cloud"),
                      ("/stack/", "Deployed as", "Four layers"), ("/aineko/", "Built by", "Aineko"),
                      ("/#industries", "Start from", "A reference design")]),
               sovereign, goal, cta])), "american-sovereign-ai", head=sov_head())
@@ -878,6 +879,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
     ci_tests(cta, goal)
     minerals(cta, goal)
     ports(cta, goal)
+    vs_cloud(cta, goal)
     partners_kit(cta, goal)
     glossary(cta, goal)
     deploy_pages(cta, goal)
@@ -980,7 +982,7 @@ def definition(cta, goal):
               log,
               sec("Read next", "The policy behind it. <em>The models that pass the first test.</em>",
                   "America's AI Action Plan encourages open weight AI. The register lists the American open weight families an operator can hold today.",
-                  extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-open-weight-policy-timeline/">Federal policy, dated</a><a class="btn out" href="/american-open-weight-models/">The model register</a><a class="btn out" href="/american-sovereign-ai/news/">News, dated</a><a class="btn out" href="/american-sovereign-ai/critical-infrastructure-tests/">The tests applied to six designs</a><a class="btn out" href="/american-sovereign-ai/for-consulting-partners/">For consulting partners</a></div>'),
+                  extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-open-weight-policy-timeline/">Federal policy, dated</a><a class="btn out" href="/american-open-weight-models/">The model register</a><a class="btn out" href="/american-sovereign-ai/news/">News, dated</a><a class="btn out" href="/american-sovereign-ai/critical-infrastructure-tests/">The tests applied to six designs</a><a class="btn out" href="/american-sovereign-ai/for-consulting-partners/">For consulting partners</a><a class="btn out" href="/american-sovereign-ai/vs-sovereign-cloud/">Compared with a sovereign cloud region</a></div>'),
               goal, cta])), head=art)
 
 
@@ -1819,6 +1821,48 @@ def ports(cta, goal):
                   "American open weight models on hardware the terminal holds, the yard written down as an ontology the operator owns, and a named superintendent approving every move. That is American Sovereign AI at the port.",
                   extra='<div class="cta" data-after><a class="btn dark" href="/contact/?start=' + urllib.parse.quote("Port: ") + '">Request a deployment</a><a class="btn out" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-sovereign-ai/definition/">The definition, version 1.0</a><a class="btn out" href="/hyper-engram/">Hyper Engram</a><a class="btn out" href="/american-sovereign-ai/critical-minerals/">The tests at a mine</a></div>'),
               goal, cta])))
+
+
+VS_CLOUD = [  # move 42 (21 Dec 2026): seven layers, worded from the four tests of the definition; no vendor or product named. (layer, a sovereign cloud region, American sovereign AI, test number)
+    ("Models", "The models the region's provider chooses to offer, often closed models reached through an interface.", "American open weight models; for federal, defence and critical infrastructure work, US origin open weights only.", 1),
+    ("Weights", "Held by the model maker or the provider. The operator calls the model; it does not hold a copy.", "The operator holds a copy of the weights, and the copy keeps working if any contract ends.", 1),
+    ("Hardware", "In the provider's data centre, placed in a chosen country, run and patched by the provider.", "Hardware the operator owns or controls inside the United States, on premises or air gapped where the work requires it.", 2),
+    ("Records", "Stored in the region, under the provider's control plane and the provider's access policies.", "The data and the record of every action stay inside the operator's own perimeter.", 3),
+    ("Ontology", "Not part of the region. Each application keeps its own meaning of the operation's records.", "One governed model of the operation, delivered as code in a repository the operator owns.", 3),
+    ("Decisions", "Whatever each application decides, under that application's rules.", "Agents act on rules the operator wrote, and a named person at the operator approves every decision that matters.", 4),
+    ("Memory", "What the system learns stays with each service, if it is kept at all.", "Feedback and the record of decisions are kept by the operator, so each year of work improves its own system.", 3),
+]
+
+
+def vs_cloud(cta, goal):
+    """Move 42 (21 Dec 2026): American sovereign AI compared with a sovereign cloud region, layer by layer, from the four tests of the definition; no vendor named; printable checklist."""
+    rows = "".join(f'<tr><td><b>{e(l)}</b></td><td>{e(c)}</td><td>{e(a)}</td><td class="mono">Test {t}</td></tr>' for l, c, a, t in VS_CLOUD)
+    table = ('<section class="wide" data-after><div class="reg vs-sheet"><table><thead><tr><th>Layer</th><th>A sovereign cloud region</th><th>American sovereign AI</th><th>Definition</th></tr></thead><tbody>'
+             + rows + '</tbody></table></div></section>')
+    check = ('<div class="faq vs-sheet" data-after><h3>The checklist, seven questions for an operator</h3><ol>'
+             + "".join(f'<li><b>{e(l)}.</b> {e(a)} <span class="mono">Held: yes / no</span></li>' for l, c, a, t in VS_CLOUD)
+             + '</ol><p class="mono">Prepared with americanstack.ai, American sovereign AI compared with sovereign cloud</p></div>'
+             '<div class="cta"><button class="btn dark" type="button" onclick="try{if(window.gtag)gtag(\'event\',\'vs_cloud_printed\')}catch(x){}window.print()">Print the checklist</button>'
+             '<a class="btn out" href="/contact/?start=' + urllib.parse.quote("Deploy: move from a sovereign cloud region to American sovereign AI") + '">Request a deployment</a></div>')
+    faq = [("Is a sovereign cloud region American sovereign AI?",
+            "Not by itself. A region decides where the data centre stands. American sovereign AI also needs the operator to hold American open weight models on hardware it controls, keep every record inside its perimeter, and have a named person approve every decision that matters."),
+           ("Can an operator use both?",
+            "Yes. A region can host work that passes the four tests when the operator holds the weights and the hardware. The tests are facts about the operator, not about the building.")]
+    head = ld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
+    write("/american-sovereign-ai/vs-sovereign-cloud/", "American Sovereign AI vs Sovereign Cloud | American Stack",
+          "American sovereign AI compared with a sovereign cloud region, layer by layer: models, weights, hardware, records, ontology, decisions and memory.",
+          ("", "\n\n".join([
+              hero("A comparison", "American sovereign AI and a sovereign cloud region.",
+                   "A sovereign cloud region decides where the data centre stands. American sovereign AI decides who holds the weights, the hardware, the records and the decisions. Seven layers, compared from the four tests of the definition.", cta=False),
+              sec("Layer by layer", "Where the region stops, <em>the operator holds the rest.</em>",
+                  "Each row is written from one of the four tests of the definition. No vendor is named: the tests are facts about the operator."),
+              table,
+              sec("The checklist", "Seven questions. <em>All seven held.</em>",
+                  "Print it and answer it for one operation. Every no is the next layer to bring inside your perimeter.", extra=check, cls="tint"),
+              sec("Questions", "Two questions operators ask.", "", extra='<div class="faq" data-after>' + "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in faq) + '</div>'),
+              sec("Read next", "The definition. <em>The models that pass the first test.</em>", "",
+                  extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-sovereign-ai/definition/">The definition, version 1.0</a><a class="btn out" href="/american-open-weight-models/">The model register</a><a class="btn out" href="/deploy/">Deploy</a></div>', cls="tint"),
+              goal, cta])), head=head)
 
 
 if __name__ == "__main__":
