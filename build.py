@@ -1815,7 +1815,8 @@ def ports(cta, goal):
               sec("How", "The four tests, <em>applied to a terminal.</em>",
                   "Each test is a fact about the operator: whose weights, whose hardware, whose records, whose decision.", extra=tests),
               sec("The memory", "One shift handover, <em>kept by the terminal.</em>",
-                  "Fill in one held box the way a shift would hand it over. Everything runs in your browser and nothing is sent. In a deployment the agent drafts this line, a named role approves it, and Hyper Engram keeps it inside your perimeter, whichever model runs next.",
+                  "Fill in one held box the way a shift would hand it over. Everything runs in your browser and nothing is sent. In a deployment the agent drafts this line, a named role approves it, and Hyper Engram keeps it inside your perimeter, whichever model runs next. "
+                  'The same port on codeatoms.ai: <a href="https://codeatoms.ai/port-digital-twin/#memory">a port digital twin that keeps the memory of every shift</a> and <a href="https://codeatoms.ai/intermodal-dwell-time/">intermodal dwell time at the port</a>.',  # ep84 rd_moves 896bbdba: cross link with codeatoms.ai; revert: drop this line
                   extra=rec + noscript + js, cls="tint"),
               sec("The value", "The operator holds the model of its terminal <em>and the decision.</em>",
                   "American open weight models on hardware the terminal holds, the yard written down as an ontology the operator owns, and a named superintendent approving every move. That is American Sovereign AI at the port.",

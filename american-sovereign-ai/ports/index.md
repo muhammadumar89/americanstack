@@ -52,7 +52,7 @@ Agents draft the next rail cut, the next gate slot and the shift handover. The s
 
 ## One shift handover, kept by the terminal. 
 
-Fill in one held box the way a shift would hand it over. Everything runs in your browser and nothing is sent. In a deployment the agent drafts this line, a named role approves it, and Hyper Engram keeps it inside your perimeter, whichever model runs next. 
+Fill in one held box the way a shift would hand it over. Everything runs in your browser and nothing is sent. In a deployment the agent drafts this line, a named role approves it, and Hyper Engram keeps it inside your perimeter, whichever model runs next. The same port on codeatoms.ai: a port digital twin that keeps the memory of every shift and intermodal dwell time at the port . 
 
 Terminal operation Rail bound import yard Truck gate Vessel discharge Empty return 
 
