@@ -82,7 +82,9 @@ Five American open weight families, with the sizes and the licence each publishe
 
 ### Port terminals → Compared 
 
-### Sovereign AI and sovereign cloud → Deployed as 
+### Sovereign AI and sovereign cloud → Win at the scanner 
+
+### Imaging centers → Deployed as 
 
 ### Four layers → Built by 
 

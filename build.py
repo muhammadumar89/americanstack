@@ -740,6 +740,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
                      ("/american-sovereign-ai/critical-minerals/", "Win at the mine", "Critical minerals"),
                      ("/american-sovereign-ai/ports/", "Win at the terminal", "Port terminals"),
                      ("/american-sovereign-ai/vs-sovereign-cloud/", "Compared", "Sovereign AI and sovereign cloud"),
+                     ("/american-sovereign-ai/imaging-centers/", "Win at the scanner", "Imaging centers"),
                      ("/stack/", "Deployed as", "Four layers"), ("/aineko/", "Built by", "Aineko"),
                      ("/#industries", "Start from", "A reference design")]),
               sovereign, goal, cta])), "american-sovereign-ai", head=sov_head())
@@ -880,6 +881,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
     minerals(cta, goal)
     ports(cta, goal)
     vs_cloud(cta, goal)
+    imaging(cta, goal)
     partners_kit(cta, goal)
     glossary(cta, goal)
     deploy_pages(cta, goal)
@@ -1821,6 +1823,60 @@ def ports(cta, goal):
               sec("The value", "The operator holds the model of its terminal <em>and the decision.</em>",
                   "American open weight models on hardware the terminal holds, the yard written down as an ontology the operator owns, and a named superintendent approving every move. That is American Sovereign AI at the port.",
                   extra='<div class="cta" data-after><a class="btn dark" href="/contact/?start=' + urllib.parse.quote("Port: ") + '">Request a deployment</a><a class="btn out" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-sovereign-ai/definition/">The definition, version 1.0</a><a class="btn out" href="/hyper-engram/">Hyper Engram</a><a class="btn out" href="/american-sovereign-ai/critical-minerals/">The tests at a mine</a></div>'),
+              goal, cta])))
+
+
+IMG_NIST = "https://csrc.nist.gov/pubs/sp/1800/24/final"
+IMG_FDA = "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cybersecurity-medical-devices-quality-management-system-considerations-and-content-premarket"
+IMG_TESTS = [  # move 47 (22 Dec 2026): the four tests applied to an outpatient imaging center
+    "The models that triage the reading queue and draft the protocol check are US origin open weight models, and the operator holds a copy of the weights. A clinic day is never stopped by a model service outside the building.",
+    "The weights run on hardware in the operator's own facility in the United States, in a network zone of their own, apart from the scanners and the image archive, the way NIST's PACS guide separates zones.",
+    "Every study, priority change and handover lives in the ontology inside the operator's perimeter: which study, why it moved, who approved it. Swap the model, keep the memory of every shift.",
+    "Agents draft the order of the reading queue and the shift handover. The lead technologist or the reading radiologist approves every change, and every approval is on the record.",
+]
+IMG_REASONS = ["Urgent clinical question", "Prior study missing", "Protocol check needed", "Scanner downtime", "Report waiting on comparison", "Other"]
+
+
+def imaging(cta, goal):
+    """Move 47 (22 Dec 2026): American sovereign AI for outpatient imaging centers; NIST SP 1800-24 as voluntary guidance, FDA section 524B as the manufacturer's duty; a reading queue shift record built in the browser."""
+    tests = '<ol class="steps" data-after>' + "".join(f'<li><p class="mono">Test {i}</p><h3>{e(t)}</h3><p>{e(a)}</p></li>' for i, ((t, _), a) in enumerate(zip(DEF_TESTS, IMG_TESTS), 1)) + "</ol>"
+    rs = "".join(f"<option>{e(h)}</option>" for h in IMG_REASONS)
+    rec = ('<div class="builder" data-after>'
+           '<p><label for="im-mod"><b>Modality</b></label><br><select id="im-mod"><option>MRI</option><option>CT</option><option>Ultrasound</option><option>X ray</option><option>Mammography</option></select></p>'
+           '<p><label for="im-st"><b>Study (internal reference only, no patient details)</b></label><br><input id="im-st" type="text" maxlength="30" placeholder="Queue item number"></p>'
+           '<p><label for="im-why"><b>Why its place in the queue changed</b></label><br><select id="im-why">' + rs + '</select></p>'
+           '<p><label for="im-h"><b>Hours waiting to be read</b></label><br><input id="im-h" type="number" min="0" step="0.5" inputmode="decimal" value="6"></p>'
+           '<p><label for="im-by"><b>Approved by (role)</b></label><br><input id="im-by" type="text" maxlength="40" placeholder="Reading radiologist"></p>'
+           '<div id="im-out" class="sh-paper" aria-live="polite"></div>'
+           '<div class="cta"><button class="btn dark" id="im-print" type="button">Print the shift record</button><a class="btn out" id="im-req" href="/contact/">Request a deployment for this center</a></div></div>')
+    noscript = "<noscript><p>The record needs JavaScript. On paper it is five lines: the modality, the queue item, why it moved, the hours waiting and the role that approved the change.</p></noscript>"
+    js = ("<script>(function(){function g(i){return document.getElementById(i)}var md=g('im-mod'),st=g('im-st'),why=g('im-why'),h=g('im-h'),by=g('im-by'),out=g('im-out'),q=g('im-req');"
+          "function esc(s){var x=document.createElement('div');x.textContent=s;return x.innerHTML}"
+          "function show(){var b=st.value||'(not entered)',r=by.value||'(not entered)',n=Math.max(0,+h.value||0);"
+          "out.innerHTML='<p class=\"mono\">Reading queue shift record</p><h3>'+esc(md.value)+'</h3><ul><li><b>Queue item:</b> '+esc(b)+'</li><li><b>Why it moved:</b> '+esc(why.value)+'</li><li><b>Hours waiting:</b> '+n+'</li><li><b>Approved by:</b> '+esc(r)+'</li></ul>'"
+          "+'<p>In a deployment the agent drafts this line, the role above approves it, and Hyper Engram keeps it inside your perimeter, so the next shift and the next model start from it.</p><p class=\"mono\">Prepared with americanstack.ai/american-sovereign-ai/imaging-centers/</p>';"
+          "q.href='/contact/?start='+encodeURIComponent('Imaging: '+md.value+' reading queue, '+why.value.toLowerCase()+', '+n+' hours')}"
+          "[md,st,why,h,by].forEach(function(x){x.addEventListener('input',show);x.addEventListener('change',show)});"
+          "g('im-print').addEventListener('click',function(){try{if(window.gtag)gtag('event','imaging_record_printed')}catch(x){}window.print()});"
+          "q.addEventListener('click',function(){try{if(window.gtag)gtag('event','imaging_request',{modality:md.value})}catch(x){}});show()})();</script>")
+    write("/american-sovereign-ai/imaging-centers/", "American Sovereign AI for Imaging Centers | American Stack",
+          "American sovereign AI for outpatient imaging centers: the four tests applied to scanners, the image archive and the reading queue, with a shift record.",
+          ("", "\n\n".join([
+              hero("Imaging centers", "American Sovereign AI at the scanner.",
+                   "Written for the people who run American outpatient imaging centers. Swap the model, keep the memory of every shift: the four tests of American sovereign AI, applied to the scanners, the image archive and the reading queue.", cta=False),
+              sec("The current state", "Two federal texts <em>already draw the lines.</em>",
+                  f'NIST Special Publication 1800-24, <a href="{IMG_NIST}">Securing Picture Archiving and Communication System</a>, published in December 2020, is voluntary guidance: it shows how a healthcare delivery organization can protect the image archive and the systems around it, zone by zone. '
+                  f'Section 524B of the Federal Food, Drug, and Cosmetic Act is a duty on the manufacturer: since 29 March 2023 a maker submitting a cyber device must include a plan for vulnerabilities, cybersecurity processes and a software bill of materials, as <a href="{IMG_FDA}">FDA guidance issued 3 February 2026</a> sets out.'),
+              sec("Why it matters", "The device belongs to the maker's rules. <em>The queue belongs to the center.</em>",
+                  "The scanner's maker answers for the device. Which study is read first, why it moved and who approved it is the center's own work, and that record is where an operator's AI either stays inside or leaves the building.", cls="tint"),
+              sec("How", "The four tests, <em>applied to an imaging center.</em>",
+                  "Each test is a fact about the operator: whose weights, whose hardware, whose records, whose decision.", extra=tests),
+              sec("The memory", "One reading queue change, <em>kept by the center.</em>",
+                  "Fill in one change to the reading queue the way a shift would hand it over, with no patient details. Everything runs in your browser and nothing is sent. In a deployment the agent drafts this line, a named role approves it, and Hyper Engram keeps it inside your perimeter, whichever model runs next.",
+                  extra=rec + noscript + js, cls="tint"),
+              sec("The value", "The operator holds the model of its center <em>and the decision.</em>",
+                  "US origin open weight models on hardware the center holds, the work written down as an ontology the operator owns, and a named radiologist or technologist approving every change. That is American Sovereign AI at the scanner.",
+                  extra='<div class="cta" data-after><a class="btn dark" href="/contact/?start=' + urllib.parse.quote("Imaging: ") + '">Request a deployment</a><a class="btn out" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/american-sovereign-ai/definition/">The definition, version 1.0</a><a class="btn out" href="/hyper-engram/">Hyper Engram</a><a class="btn out" href="/american-sovereign-ai/ports/">The tests at a port terminal</a></div>'),
               goal, cta])))
 
 
