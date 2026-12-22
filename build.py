@@ -1893,8 +1893,8 @@ VS_CLOUD = [  # move 42 (21 Dec 2026): seven layers, worded from the four tests 
 
 def vs_cloud(cta, goal):
     """Move 42 (21 Dec 2026): American sovereign AI compared with a sovereign cloud region, layer by layer, from the four tests of the definition; no vendor named; printable checklist."""
-    rows = "".join(f'<tr><td><b>{e(l)}</b></td><td>{e(c)}</td><td>{e(a)}</td><td class="mono">Test {t}</td></tr>' for l, c, a, t in VS_CLOUD)
-    table = ('<section class="wide" data-after><div class="reg vs-sheet"><table><thead><tr><th>Layer</th><th>A sovereign cloud region</th><th>American sovereign AI</th><th>Definition</th></tr></thead><tbody>'
+    rows = "".join(f'<tr><td data-label="Layer"><b>{e(l)}</b></td><td data-label="A sovereign cloud region">{e(c)}</td><td data-label="American sovereign AI">{e(a)}</td><td class="mono" data-label="Definition">Test {t}</td></tr>' for l, c, a, t in VS_CLOUD)
+    table = ('<section class="wide" data-after><div class="reg stack vs-sheet"><table><thead><tr><th>Layer</th><th>A sovereign cloud region</th><th>American sovereign AI</th><th>Definition</th></tr></thead><tbody>'
              + rows + '</tbody></table></div></section>')
     check = ('<div class="faq vs-sheet" data-after><h3>The checklist, seven questions for an operator</h3><ol>'
              + "".join(f'<li><b>{e(l)}.</b> {e(a)} <span class="mono">Held: yes / no</span></li>' for l, c, a, t in VS_CLOUD)
