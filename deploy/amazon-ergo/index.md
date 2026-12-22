@@ -26,7 +26,7 @@ Read on 17 December 2026: Amazon's model card §02 Hardware
 
 ## What it runs on. 
 
-The MXFP4 checkpoint is a 626 GB download, so Ergo runs on a server node with several data centre GPUs. The maker supports SGLang and vLLM on your own hardware. §03 Environments 
+The MXFP4 checkpoint is a 626 GB download, so Ergo runs on a server node with several data centre GPUs. The maker supports SGLang and vLLM on your own hardware, and points to the BF16 checkpoint, a 2.22 TB download, for fine tuning with Hugging Face Transformers. §03 Environments 
 
 ## Where we deploy it. 
 
