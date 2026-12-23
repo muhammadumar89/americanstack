@@ -84,7 +84,9 @@ Five American open weight families, with the sizes and the licence each publishe
 
 ### Sovereign AI and sovereign cloud → Win at the scanner 
 
-### Imaging centers → Deployed as 
+### Imaging centers → For integrators 
+
+### A brief to forward to an operator → Deployed as 
 
 ### Four layers → Built by 
 

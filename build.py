@@ -741,6 +741,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
                      ("/american-sovereign-ai/ports/", "Win at the terminal", "Port terminals"),
                      ("/american-sovereign-ai/vs-sovereign-cloud/", "Compared", "Sovereign AI and sovereign cloud"),
                      ("/american-sovereign-ai/imaging-centers/", "Win at the scanner", "Imaging centers"),
+                     ("/integrators/", "For integrators", "A brief to forward to an operator"),
                      ("/stack/", "Deployed as", "Four layers"), ("/aineko/", "Built by", "Aineko"),
                      ("/#industries", "Start from", "A reference design")]),
               sovereign, goal, cta])), "american-sovereign-ai", head=sov_head())
@@ -882,6 +883,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
     ports(cta, goal)
     vs_cloud(cta, goal)
     imaging(cta, goal)
+    integrators(cta, goal)
     partners_kit(cta, goal)
     glossary(cta, goal)
     deploy_pages(cta, goal)
@@ -1835,6 +1837,42 @@ IMG_TESTS = [  # move 47 (22 Dec 2026): the four tests applied to an outpatient 
     "Agents draft the order of the reading queue and the shift handover. The lead technologist or the reading radiologist approves every change, and every approval is on the record.",
 ]
 IMG_REASONS = ["Urgent clinical question", "Prior study missing", "Protocol check needed", "Scanner downtime", "Report waiting on comparison", "Other"]
+
+
+def integrators(cta, goal):
+    """Move 57 (23 Dec 2026): a one page brief a US systems integrator forwards to a utility or port: the four tests, the models we deploy, how a deployment runs, how to request one.
+    Printed to /assets/american-stack-integrator-brief.pdf by the routine's trial_pdf step. Revert: git revert the commit."""
+    models = "".join(f'<li><b>{e(d["name"])}</b> by {e(d["maker"])}. <a href="/deploy/{d["slug"]}/">The deployment</a></li>' for d in DEPLOY)
+    tests = "".join(f"<li><b>{e(t)}.</b> {e(d)}</li>" for t, d in DEF_TESTS)
+    runs = [("Week one", "We sit with the operator and choose one decision that matters: a rail cut, a reading queue, a water main repair."),
+            ("Weeks two to six", "Our engineers work inside the operator's environment and write the operation down as an ontology the operator owns."),
+            ("Weeks seven to twelve", "Agents draft the decision on an American open weight model on the operator's hardware; a named person approves each one."),
+            ("Day ninety", "The operator holds the weights, the ontology, the rules and the record of every decision. Swap the model, keep the memory.")]
+    run = "".join(f"<li><b>{e(a)}.</b> {e(b)}</li>" for a, b in runs)
+    sheet = ('<div class="int-sheet" data-after>'
+             '<p class="mono">American Stack · Brief for an operator · americanstack.ai/integrators/</p>'
+             '<h3>American Sovereign AI, deployed inside your perimeter.</h3>'
+             '<p>American Stack deploys American open weight models on hardware the operator holds in the United States, with the ontology, the agents, the memory and the inspection above them. Fully managed: our engineers work inside your environment, and you own everything at the end.</p>'
+             f'<h4>The four tests, definition {DEF_VERSION}</h4><ol>' + tests + '</ol>'
+             '<h4>The models we deploy</h4><ul>' + models + '</ul>'
+             '<h4>How a deployment runs</h4><ul>' + run + '</ul>'
+             '<h4>To request a deployment</h4><p>Write to us at americanstack.ai/contact/ with the operator, the decision and the integrator who sent this brief. A person reads every request.</p>'
+             '</div>'
+             '<div class="cta" data-after><a class="btn dark" href="/assets/american-stack-integrator-brief.pdf" id="int-pdf">Download the brief (PDF)</a>'
+             '<button class="btn out" type="button" onclick="window.print()">Print the brief</button>'
+             '<a class="btn out" href="/contact/?start=' + urllib.parse.quote("Integrator: ") + '">Request a deployment for a client</a></div>'
+             "<script>(function(){var a=document.getElementById('int-pdf');a&&a.addEventListener('click',function(){try{if(window.gtag)gtag('event','integrator_brief_download')}catch(x){}})})();</script>")
+    write("/integrators/", "For Systems Integrators: Deploy American Sovereign AI | American Stack",
+          "For US systems integrators: a one page brief to forward to a utility or port, with the four tests, the American open weight models we deploy and the trial path.",
+          ("", "\n\n".join([
+              hero("For systems integrators", "One page your client can forward upstairs.",
+                   "For the US integrators who bring technology to utilities, ports, pipelines and plants. Send your client this brief: what American sovereign AI is, the models we deploy, how a deployment runs and how to start one.", cta=False),
+              sec("The brief", "Forward it, print it, <em>or leave it on the table.</em>",
+                  "One page, written for the operator's leadership. Nothing in it is a claim about your client; it describes what a deployment of American Stack is.", extra=sheet, cls="tint"),
+              sec("Why integrators", "You bring the operator. <em>We bring the stack and the engineers.</em>",
+                  "The integrator keeps the client relationship and the systems it already runs. American Stack deploys the models, the ontology and the agents inside the operator's perimeter, and the operator owns what is built.",
+                  extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/for-consulting-partners/">The partner test sheet</a><a class="btn out" href="/deploy/">Every model we deploy</a><a class="btn out" href="/american-sovereign-ai/">What American Sovereign AI means</a></div>'),
+              goal, cta])))
 
 
 def imaging(cta, goal):
