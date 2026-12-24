@@ -22,7 +22,7 @@ Amazon Frontier Model Research. Origin: United States.
 
 Amazon Ergo Open Weights License. It is free of charge to run, fine tune, modify, redistribute and build into commercial products, under the maker's acceptable use policy. 
 
-Read on 17 December 2026: Amazon's model card §02 Hardware 
+Read on 22 December 2026: Amazon's model card §02 Hardware 
 
 ## What it runs on. 
 

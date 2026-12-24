@@ -22,7 +22,7 @@ NVIDIA. Origin: United States, from a base model made in the United States.
 
 OpenMDW License Agreement, version 1.1, ready for commercial use, the maker's card says. The Gemma 4 base model it builds on is under Apache 2.0. 
 
-Read on 17 December 2026: NVIDIA's model card §02 Hardware 
+Read on 24 December 2026: NVIDIA's model card §02 Hardware 
 
 ## What it runs on. 
 
