@@ -44,7 +44,7 @@ Write to us at americanstack.ai/contact/ with the operator, the decision and the
 
 ## You bring the operator. We bring the stack and the engineers. 
 
-The integrator keeps the client relationship and the systems it already runs. American Stack deploys the models, the ontology and the agents inside the operator's perimeter, and the operator owns what is built. The partner test sheet Every model we deploy What American Sovereign AI means §03 The goal 
+The integrator keeps the client relationship and the systems it already runs. American Stack deploys the models, the ontology and the agents inside the operator's perimeter, and the operator owns what is built. The four tests checker The partner test sheet Every model we deploy What American Sovereign AI means §03 The goal 
 
 ## Help American Sovereign AI win, in America and around the world. 
 

@@ -734,7 +734,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
               sov_qa(),
               sec("The register", "Which American model <em>can an operator run itself?</em>",
                   "Five American open weight families, with the sizes and the licence each publishes, dated and sourced.",
-                  extra='<div class="cta" data-after><a class="btn dark" href="/american-open-weight-models/">Open the American open weight model register</a><a class="btn out" href="/which-american-open-weight-model/">Which model fits your operation</a><a class="btn out" href="/american-open-weight-policy-timeline/">Federal open weight policy, dated</a><a class="btn out" href="/american-sovereign-ai/definition/">The definition, version 1.0</a><a class="btn out" href="/american-sovereign-ai/glossary/">The glossary</a><a class="btn out" href="/american-sovereign-ai/news/">News, dated</a><a class="btn out" href="/american-sovereign-ai/nspm-19/">NSPM-19, an operator plan</a><a class="btn out" href="/american-sovereign-ai/glossary/">The glossary</a></div>', cls="tint"),
+                  extra='<div class="cta" data-after><a class="btn dark" href="/american-open-weight-models/">Open the American open weight model register</a><a class="btn out" href="/which-american-open-weight-model/">Which model fits your operation</a><a class="btn out" href="/american-open-weight-policy-timeline/">Federal open weight policy, dated</a><a class="btn out" href="/american-sovereign-ai/definition/">The definition, version 1.0</a><a class="btn out" href="/american-sovereign-ai/check/">Check your operation against the four tests</a><a class="btn out" href="/american-sovereign-ai/glossary/">The glossary</a><a class="btn out" href="/american-sovereign-ai/news/">News, dated</a><a class="btn out" href="/american-sovereign-ai/nspm-19/">NSPM-19, an operator plan</a><a class="btn out" href="/american-sovereign-ai/glossary/">The glossary</a></div>', cls="tint"),
               cards([("/ai-for-critical-infrastructure/", "Win in America", "Critical infrastructure"),
                      ("/ai-for-allies/", "Win in the world", "A stack allies can own"),
                      ("/american-sovereign-ai/critical-minerals/", "Win at the mine", "Critical minerals"),
@@ -884,6 +884,7 @@ s.textContent=j.error||'Something went wrong. Please try again.';b.disabled=fals
     vs_cloud(cta, goal)
     imaging(cta, goal)
     integrators(cta, goal)
+    checker(cta, goal)
     partners_kit(cta, goal)
     glossary(cta, goal)
     deploy_pages(cta, goal)
@@ -1839,6 +1840,57 @@ IMG_TESTS = [  # move 47 (22 Dec 2026): the four tests applied to an outpatient 
 IMG_REASONS = ["Urgent clinical question", "Prior study missing", "Protocol check needed", "Scanner downtime", "Report waiting on comparison", "Other"]
 
 
+CHECK_Q = [  # move 62 (24 Dec 2026): one yes or no question per test of DEF_TESTS, and the fix when it does not hold
+    ("Are the models your operation runs open weight models from American labs, with a copy of the weights held by your organization?",
+     "Choose an American open weight model and hold the weights yourself. The register lists the families you can hold today."),
+    ("Do those weights run on hardware your organization owns or controls inside the United States?",
+     "Move the weights onto hardware you hold in the United States, on premises or air gapped where the work requires it."),
+    ("Do the data, the rules and the record of every action stay inside your own perimeter?",
+     "Bring the data, the ontology, the rules and the record of every action inside your perimeter, so nothing leaves to run the work."),
+    ("Does a named person in your organization approve every decision that matters?",
+     "Write the rules the agents act on and name the person who approves each decision that matters, on the record."),
+]
+
+
+def checker(cta, goal):
+    """Move 62 (24 Dec 2026): /american-sovereign-ai/check/, four yes or no questions from the four tests, a printable gap sheet and a prefilled deployment request.
+    Revert: git revert the commit."""
+    qs = "".join(f'<fieldset class="chk-q"><legend><span class="mono">Test {i}. {e(t)}</span>{e(q)}</legend>'
+                 f'<label><input type="radio" name="t{i}" value="1"> Yes</label><label><input type="radio" name="t{i}" value="0"> No</label></fieldset>'
+                 for i, ((t, _), (q, _f)) in enumerate(zip(DEF_TESTS, CHECK_Q), 1))
+    data = json.dumps([{"t": t, "fix": f} for (t, _), (_q, f) in zip(DEF_TESTS, CHECK_Q)])
+    tool = ('<form class="chk" id="chk" onsubmit="return false">' + qs +
+            '<button class="btn dark" type="button" id="chk-go">See which tests hold</button></form>'
+            '<div class="chk-out" id="chk-out" hidden aria-live="polite"><p class="mono">American Stack · Four tests gap sheet · definition ' + DEF_VERSION + ' · americanstack.ai/american-sovereign-ai/check/</p>'
+            '<h3 id="chk-n"></h3><ol id="chk-list"></ol>'
+            '<div class="cta"><button class="btn out" type="button" onclick="window.print()">Print the gap sheet</button>'
+            '<a class="btn dark" id="chk-req" href="/contact/">Request a deployment</a></div></div>'
+            "<script>(function(){var D=" + data + ",g=document.getElementById('chk-go');g.addEventListener('click',function(){var n=0,a=0,L=document.getElementById('chk-list');L.innerHTML='';"
+            "D.forEach(function(d,i){var c=document.querySelector('input[name=t'+(i+1)+']:checked');var li=document.createElement('li');var b=document.createElement('b');"
+            "if(c){a++;if(c.value==='1'){n++;b.textContent=d.t+': holds.';li.appendChild(b)}else{b.textContent=d.t+': does not hold yet. ';li.appendChild(b);li.appendChild(document.createTextNode(d.fix))}}"
+            "else{b.textContent=d.t+': not answered.';li.appendChild(b)}L.appendChild(li)});"
+            "document.getElementById('chk-n').textContent=n+' of 4 tests hold'+(n===4?'. Your operation meets the definition.':'.');"
+            "document.getElementById('chk-req').href='/contact/?start='+encodeURIComponent('Four tests: '+n+' of 4 hold');"
+            "var o=document.getElementById('chk-out');o.hidden=false;o.scrollIntoView({behavior:'smooth',block:'start'});"
+            "try{if(window.gtag)gtag('event','four_tests_check',{held:n,answered:a})}catch(x){}})})();</script>"
+            '<style>.chk-q{border:0;border-top:1px solid rgba(0,0,0,.12);padding:18px 0;margin:0}.chk-q legend{font-size:17px;line-height:1.45;padding:0;margin-bottom:10px}'
+            '.chk-q legend .mono{display:block;font-size:12px;opacity:.7;margin-bottom:6px}.chk-q label{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-right:22px;cursor:pointer}'
+            '.chk-out{margin-top:28px;padding:24px;border:1px solid rgba(0,0,0,.15);border-radius:4px;background:#fff}.chk-out li{margin:8px 0;line-height:1.5}'
+            '@media print{body:has(.chk-out) header,body:has(.chk-out) footer,body:has(.chk-out) .chk,body:has(.chk-out) .cta,body:has(.chk-out) section:not(:has(.chk-out)){display:none!important}'
+            'body:has(.chk-out) .chk-out{border:0;padding:0}}</style>')
+    write("/american-sovereign-ai/check/", "Four Tests Checker: American Sovereign AI | American Stack",
+          "Four yes or no questions from the definition of American sovereign AI. See which tests your operation holds, print the gap sheet and request a deployment.",
+          ("", "\n\n".join([
+              hero("The four tests checker", "Does your operation pass the four tests?",
+                   "Answer four yes or no questions about the AI your operation runs today. You get a gap sheet naming which tests hold and the one step that closes each gap. Nothing you answer leaves this page.", cta=False),
+              sec("The check", "Four questions. <em>About two minutes.</em>",
+                  f"Each question is one test of the definition of American sovereign AI, version {DEF_VERSION}. All four must hold.", extra=tool, cls="tint"),
+              sec("Read next", "The definition. <em>The models that pass the first test.</em>",
+                  "The tests come from the citable definition. The register lists the American open weight families an operator can hold today.",
+                  extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/definition/">The definition</a><a class="btn out" href="/american-open-weight-models/">The model register</a><a class="btn out" href="/integrators/">For systems integrators</a><a class="btn out" href="/american-sovereign-ai/">What American Sovereign AI means</a></div>'),
+              goal, cta])))
+
+
 def integrators(cta, goal):
     """Move 57 (23 Dec 2026): a one page brief a US systems integrator forwards to a utility or port: the four tests, the models we deploy, how a deployment runs, how to request one.
     Printed to /assets/american-stack-integrator-brief.pdf by the routine's trial_pdf step. Revert: git revert the commit."""
@@ -1871,7 +1923,7 @@ def integrators(cta, goal):
                   "One page, written for the operator's leadership. Nothing in it is a claim about your client; it describes what a deployment of American Stack is.", extra=sheet, cls="tint"),
               sec("Why integrators", "You bring the operator. <em>We bring the stack and the engineers.</em>",
                   "The integrator keeps the client relationship and the systems it already runs. American Stack deploys the models, the ontology and the agents inside the operator's perimeter, and the operator owns what is built.",
-                  extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/for-consulting-partners/">The partner test sheet</a><a class="btn out" href="/deploy/">Every model we deploy</a><a class="btn out" href="/american-sovereign-ai/">What American Sovereign AI means</a></div>'),
+                  extra='<div class="cta" data-after><a class="btn dark" href="/american-sovereign-ai/check/">The four tests checker</a><a class="btn out" href="/american-sovereign-ai/for-consulting-partners/">The partner test sheet</a><a class="btn out" href="/deploy/">Every model we deploy</a><a class="btn out" href="/american-sovereign-ai/">What American Sovereign AI means</a></div>'),
               goal, cta])))
 
 
