@@ -69,7 +69,7 @@ function build(s0){RAW=s0;const now=nowT(),s=Object.assign({},s0,{posts:s0.posts
   objects()}
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
-const getstate=()=>getj(()=>STATIC?fetch('state.json?v=5bee43e337'):fetch(API+'/api/state',{credentials:'include'}));
+const getstate=ask=>getj(()=>STATIC?(ask?fetch('./state.json',{cache:'no-cache'}) /* Home asks the site itself, not the browser's ten minute copy, and not the copy named by this build (publish_stack.py names only the plain fetch) */:fetch('state.json?v=e8fd8433ab')):fetch(API+'/api/state',{credentials:'include'}));
 async function sync(quiet,got){try{const c=STATIC?(CLOCK||clock()):0;CLOCK=null;const s=await (got||getstate());await c;build(s);if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 const IMP={};   // post id -> its impact on the world, judged without knowing who posted it
@@ -112,24 +112,37 @@ const post=id=>posts().find(p=>p.id===id);
 const kids=id=>st.posts.filter(p=>p.re===id).sort((a,b)=>a.ts-b.ts);
 const nRe=id=>kids(id).length,nRp=id=>LIVE?(post(id)||{}).reposts||0:st.rp.filter(r=>r.id===id).length+st.posts.filter(p=>p.q===id).length,nLk=id=>LIVE?(post(id)||{}).likes||0:st.like.includes(id)?1:0;
 const visible=p=>!st.hide.includes(p.id)&&!st.mute.includes(p.by);
-/* Every refresh opens differently (Umar, 28 Dec 2026, 21:21 PKT: "every time I refresh, it shares me the same post"), and
-   impact still decides: a first visit opens with the best three, each next refresh with the best three of the top twelve that this
-   visitor has not been shown yet, then from the top again. A new idea is not shown yet, so a strong one leads at once.
-   The choice holds until the next refresh or press on Home, so a tap on a post never moves the feed. It is kept in this browser only. */
-const TOPN=12,KEYO3='tof.open';let TURN=null;
+/* How the wall opens (Umar, 28 Dec 2026). 21:21 PKT: "every time I refresh, it shares me the same post". 21:45 PKT: pressing Home
+   made "every ideas just circulating". So, like X: ideas that came out since the last look lead, then the ones this visitor has not
+   opened with yet, each by impact. Once all have led, a refresh draws from the rest, higher impact more often, never one of the last six,
+   so it is not a fixed round. Between refreshes nothing moves: Home brings new posts in on top, or says there are none.
+   What was shown is kept in this browser only. */
+const KEYO3='tof.open';let TURN=null;
+const ranked=()=>seeking().filter(p=>p.imp&&visible(p));
+const opened=(had,ids,n)=>{try{localStorage.setItem(KEYO3,JSON.stringify({n,at:nowT(),had:had.filter(i=>!ids.includes(i)).concat(ids)}))}catch(e){}};
 function turn(){if(TURN)return TURN;let m={};try{m=JSON.parse(localStorage.getItem(KEYO3))||{}}catch(e){}
-  const top=seeking().filter(p=>p.imp&&visible(p)).slice(0,TOPN).map(p=>p.id),n=Number.isInteger(m.n)&&m.n>=0?m.n:0,had=Array.isArray(m.had)?m.had:[];
-  const left=top.filter(i=>!had.includes(i)).slice(0,3),again=top.filter(i=>!left.includes(i)).slice(0,3-left.length);
-  try{localStorage.setItem(KEYO3,JSON.stringify({n:n+1,had:again.length?again:had.filter(i=>top.includes(i)).concat(left)}))}catch(e){}
-  return TURN={n,ids:left.concat(again)}}
+  const top=ranked(),n=Number.isInteger(m.n)&&m.n>=0?m.n:0,since=+m.at||0,had=(Array.isArray(m.had)?m.had:[]).filter(i=>top.some(p=>p.id===i));
+  const left=top.filter(p=>!had.includes(p.id)),lead=left.filter(p=>ts(p)>since).concat(left.filter(p=>ts(p)<=since)).slice(0,3);
+  const last=had.slice(had.length-Math.max(0,Math.min(6,top.length-3,had.length))),more=top.map((p,i)=>({p,k:Math.random()**(1/(top.length-i))}))
+    .filter(x=>!lead.includes(x.p)&&!last.includes(x.p.id)).sort((a,b)=>b.k-a.k).slice(0,3-lead.length).map(x=>x.p).sort((a,b)=>b.imp-a.imp);
+  const ids=lead.concat(more).map(p=>p.id);opened(had,ids,n+1);
+  /* heroes with a real picture first (Umar, 28 Dec 2026), and designs, take turns; one that came out since the last look goes before the rest */
+  const hs=posts().filter(p=>p.o&&p.o.hero),he=from0(hs.filter(p=>shownBy(p).img),n).concat(from0(hs.filter(p=>!shownBy(p).img),n)).sort((a,b)=>(ts(b)>since)-(ts(a)>since));
+  return TURN={n,ids,he:he.map(p=>p.id),de:from0(posts().filter(p=>p.d).sort((a,b)=>ts(b)-ts(a)),n).map(p=>p.id),on:new Set(posts().map(p=>p.id))}}
+/* The order this visit started with; one that came in since goes first, so the others keep their order. */
+const inturn=(l,ids)=>l.filter(p=>!ids.includes(p.id)).concat(ids.map(i=>l.find(p=>p.id===i)).filter(Boolean));
+/* Home or the pill pressed: the new ideas go on top, by impact, and what was on the page stays below them in its order. */
+function comein(){const t=turn(),isnew=p=>!t.on.has(p.id)||(NEWN>0&&ts(p)>SINCE) /* by id, not by time: a post let through after review is new too */,any=posts().some(p=>!p.re&&isnew(p)),ids=ranked().filter(isnew).slice(0,6).map(p=>p.id);
+  if(any){t.ids=ids.concat(t.ids.filter(i=>!ids.includes(i)));posts().forEach(p=>t.on.add(p.id));let m={};try{m=JSON.parse(localStorage.getItem(KEYO3))||{}}catch(e){}opened(Array.isArray(m.had)?m.had:[],ids,t.n+1)}
+  return any}
 const from0=(l,n)=>l.length?l.slice(n%l.length).concat(l.slice(0,n%l.length)):l;
 function forYou(){ /* the wall opens with the highest impact ideas from people and the community, the box's own order
   (Umar, 28 Dec 2026: it starts from maximum impact, not from his video). Then newest first, no author twice in a row. */
-  const now=turn(),best=seeking().filter(p=>p.imp&&visible(p)),kept=now.ids.map(post).filter(p=>best.includes(p)),
-    first=kept.concat(best.filter(p=>!kept.includes(p)).slice(0,3-kept.length)) /* one was hidden or muted: the next best takes its place */,fid=new Set(first.map(p=>p.id));
+  const now=turn(),best=ranked(),kept=now.ids.map(post).filter(p=>best.includes(p)),
+    first=kept.concat(best.filter(p=>!kept.includes(p)).slice(0,Math.max(0,3-kept.length))) /* one was hidden or muted: the next best takes its place */,fid=new Set(first.map(p=>p.id));
   const all=posts().filter(p=>!p.re&&visible(p)&&!fid.has(p.id)).sort((a,b)=>(b.ts?1:0)-(a.ts?1:0)||(b.clip?1:0)-(a.clip?1:0)||ts(b)-ts(a)),o=[];
   /* ideas built on open work are many and have no picture: one design with its scene, then two of them, and so on */
-  const hs=all.filter(p=>p.o&&p.o.hero),he=from0(hs.filter(p=>shownBy(p).img),now.n).concat(from0(hs.filter(p=>!shownBy(p).img),now.n)) /* heroes with a real picture first (Umar, 28 Dec 2026), taking turns */,op=all.filter(p=>p.o&&!p.o.hero),de=from0(all.filter(p=>p.d),now.n),l=all.filter(p=>!p.o&&!p.d&&!p.v),vi=all.filter(p=>p.v);
+  const hs=all.filter(p=>p.o&&p.o.hero),he=inturn(hs,now.he),op=all.filter(p=>p.o&&!p.o.hero),de=inturn(all.filter(p=>p.d),now.de),l=all.filter(p=>!p.o&&!p.d&&!p.v),vi=all.filter(p=>p.v);
   while(op.length||de.length){if(de.length)l.push(de.shift());l.push(...op.splice(0,2))}
   while(l.length){let i=l.findIndex(p=>!o.length||p.by!==o[o.length-1].by);if(i<0)i=0;o.push(l.splice(i,1)[0])}
   o.unshift(...first);
@@ -418,7 +431,7 @@ play(el){const v=post(el.dataset.id).v,f=document.createElement('iframe');f.clas
 zoom(el,ev,arc){const p=post(el.dataset.id);A.unzoom();const d=document.createElement('div');d.className='lb';d.dataset.a='unzoom';const two=p.d&&1;
   d.innerHTML=`<button data-a="unzoom" aria-label="Close">${ic('close')}</button>${arc||!p.clip?`<img src="${arc?fig(p):pic(p)}" alt="${arc?'Reference architecture':''}">`:`<video src="clip/${p.fig}.mp4" poster="${pic(p)}" controls autoplay muted loop playsinline></video>`}${two?`<button class="sw" data-a="${arc?'zoom':'zoomarch'}" data-id="${E(p.id)}">${arc?(p.clip?'Simulation':'Picture'):'Architecture'}</button>`:''}`;document.body.appendChild(d);$('button',d).focus()},
 zoomarch(el,ev){A.zoom(el,ev,1)},
-fresh(){NEWN=0;TURN=null;try{localStorage.setItem(KEYV,nowT())}catch(e){}build(RAW);for(const x in LEN)delete LEN[x];scrollTo(0,0);draw()},
+fresh(ok=true){build(RAW);const any=comein();NEWN=0;try{localStorage.setItem(KEYV,nowT())}catch(e){}for(const x in LEN)delete LEN[x];scrollTo(0,0);draw();if(!any)toast(ok===false?'Could not check for new ideas. Try again in a moment.':'You\u2019re up to date. New ideas come in through the day.')},
 unzoom(el,ev){if(ev&&ev.target.closest('video,img'))return;const l=$('.lb');if(l)l.remove()},
 open(){if(innerWidth>=500&&me()){draft={t:'',arch:null,img:null,re:null,q:null};compose()}},
 compose(el){if(!need())return;draft={t:'',arch:null,img:null,re:null,q:null};compose();if(el.dataset.v==='praxis')A.praxis();if(el.dataset.v==='img')$('#file').click()},
@@ -500,7 +513,7 @@ const tidy=r=>{if(CLEAN)(r.querySelectorAll?r.querySelectorAll('a[href^="#"]'):[
    he clicked Home and nothing happened). The logo and the phone menu's Home are the same link. */
 document.addEventListener('click',ev=>{const a=ev.target.closest('a[data-k="home"],a[href="#home"]');
   if(!a||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||route()[0]!=='home'||(typeof Q!=='undefined'&&Q))return;
-  ev.preventDefault();scrollTo(0,0);sync(1).then(()=>A.fresh())});
+  ev.preventDefault();scrollTo(0,0);sync(1,getstate(1)).then(A.fresh)});
 if(CLEAN){new MutationObserver(m=>m.forEach(x=>x.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches&&n.matches('a[href^="#"]'))tidy({querySelectorAll:()=>[n]});tidy(n)}}))).observe(document.documentElement,{childList:true,subtree:true});
   document.addEventListener('click',ev=>{const a=ev.target.closest('a[data-k]');if(!a||ev.defaultPrevented||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||a.target==='_blank')return;ev.preventDefault();goto(a.dataset.k)})}
 
@@ -510,9 +523,9 @@ function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowe
   /* Everything is asked for at the same time: one after another took seven trips to the server before the first idea. */
   if(STATIC)firstclock();
   const opt=f=>getj(f).catch(()=>[]),fill=(o,k)=>l=>l.forEach(x=>o[k(x)]=x),state=STATIC||API?getstate():null;if(state)state.catch(()=>0);
-  await Promise.all([getj(()=>fetch('ideas.json?v=5bee43e337')).then(l=>{D=l;fill(IDEAS,x=>x.id)(l)}),
-    opt(()=>fetch('open.json?v=5bee43e337')).then(fill(OPEN,x=>'open:'+x.id)),opt(()=>fetch('heroes.json?v=5bee43e337')).then(fill(HERO,x=>x.h)),
-    opt(()=>fetch('videos.json?v=5bee43e337')).then(fill(VID,x=>'video:'+x.id)),opt(()=>fetch('impact.json?v=5bee43e337')).then(fill(IMP,x=>x.id))]);   // impact/impact.py
+  await Promise.all([getj(()=>fetch('ideas.json?v=e8fd8433ab')).then(l=>{D=l;fill(IDEAS,x=>x.id)(l)}),
+    opt(()=>fetch('open.json?v=e8fd8433ab')).then(fill(OPEN,x=>'open:'+x.id)),opt(()=>fetch('heroes.json?v=e8fd8433ab')).then(fill(HERO,x=>x.h)),
+    opt(()=>fetch('videos.json?v=e8fd8433ab')).then(fill(VID,x=>'video:'+x.id)),opt(()=>fetch('impact.json?v=e8fd8433ab')).then(fill(IMP,x=>x.id))]);   // impact/impact.py
   LIVE=STATIC||!!API||location.protocol.startsWith('http')&&await fetch('/api/health').then(r=>r.ok&&r.headers.get('content-type').includes('json')).catch(()=>false);
   if(LIVE){if(!await sync(1,state))throw 0;
     const f=new URLSearchParams(location.search).get('signin');if(f){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast({declined:'You chose not to sign in.',expired:'That sign in took too long. Please try again.',suspended:'This account is suspended.'}[f]||'Sign in did not work. Please try again.'),300)}}
