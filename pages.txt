@@ -43,6 +43,16 @@ thomas-wolf.html
 uaestack.html
 umar.html
 warehousing.html
+i/open-superpowers-coding-agent-method.html
+i/open-odm-coop-field-maps.html
+i/open-hero-daniel-stenberg.html
+i/open-lerobot-workshop-arm-teaching.html
+i/open-docling-customs-papers-desk.html
+i/open-meshtastic-pit-crew-messages.html
+i/open-hero-jeremy-howard.html
+i/open-vllm-ministry-shared-model.html
+i/open-frigate-quay-cameras-local.html
+i/open-whisper-clinic-notes-offline.html
 i/open-hero-guido-van-rossum.html
 i/open-hero-limor-fried.html
 i/open-hero-thomas-wolf.html
@@ -76,8 +86,8 @@ i/open-rebot-arm-training-cell.html
 i/passing-vessel-safety-us.html
 i/hospital-imaging-defence-us.html
 i/wayside-bearing-watch-us.html
-i/engine-mro-shop-us.html
 i/mobile-robot-fulfilment-centre-saudi-arabia.html
+i/engine-mro-shop-us.html
 i/open-pit-mine-haul-fleet-saudi-arabia.html
 i/wafer-defect-inspection-us.html
 i/restricted-crop-monitoring-saudi-arabia.html
