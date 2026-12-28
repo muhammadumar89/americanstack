@@ -44,6 +44,10 @@ thomas-wolf.html
 uaestack.html
 umar.html
 warehousing.html
+i/open-libretranslate-court-papers-offline.html
+i/open-qfield-pipeline-patrol-maps.html
+i/open-openboxes-district-medicine-store.html
+i/open-otp-region-journey-planner.html
 i/open-openplc-workshop-line-control.html
 i/open-valhalla-coop-delivery-routes.html
 i/open-chirpstack-town-meter-network.html
@@ -95,10 +99,10 @@ i/open-rebot-arm-training-cell.html
 i/passing-vessel-safety-us.html
 i/hospital-imaging-defence-us.html
 i/wayside-bearing-watch-us.html
-i/engine-mro-shop-us.html
 i/mobile-robot-fulfilment-centre-saudi-arabia.html
-i/wafer-defect-inspection-us.html
+i/engine-mro-shop-us.html
 i/open-pit-mine-haul-fleet-saudi-arabia.html
+i/wafer-defect-inspection-us.html
 i/restricted-crop-monitoring-saudi-arabia.html
 i/steel-production-count-pakistan.html
 i/wildfire-risk-distribution-us.html
