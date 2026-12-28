@@ -41,7 +41,7 @@ function build(s0){RAW=s0;const now=nowT(),s=Object.assign({},s0,{posts:s0.posts
   objects()}
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
-async function sync(quiet){try{if(STATIC)await clock();const r=await (STATIC?fetch('state.json?v=68155c66a1'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
+async function sync(quiet){try{if(STATIC)await clock();const r=await (STATIC?fetch('state.json?v=048033779c'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 const IMP={};   // post id -> its impact on the world, judged without knowing who posted it
 const impact=(id,text)=>{const r=IMP[id];return r&&r.text===String(text).slice(0,280)?{imp:r.imp,why:r.why}:{}};   // a reworded post has no score until it is judged again
@@ -57,7 +57,7 @@ const STACK={americanstack:['American Stack','Helping American Sovereign AI win,
 function acc(h){
   if(HERO[h])return{h,n:HERO[h].n,bio:HERO[h].about,hero:1,links:HERO[h].links,img:HERO[h].img,credit:HERO[h].credit};
   if(STACK[h])return{h,n:STACK[h][0],bio:STACK[h][1]+(h==='americanstack'?'':' An American Stack platform.'),img:`img/ch/${h}-s.webp`,cover:`img/ch/${h}.webp`,link:STACK[h][2],sq:1,co:1};
-  if(TOPIC[h])return{h,n:TOPIC[h][0],bio:TOPIC[h][1]+' A channel run by Code Atoms.',img:`img/ch/${h}-s.webp`,cover:`img/ch/${h}.webp`,link:'codeatoms.ai',sq:1,aff:1,ch:1};
+  if(TOPIC[h])return{h,n:TOPIC[h][0],bio:TOPIC[h][1]+(BOT[h]?'':' A channel run by Code Atoms.'),img:`img/ch/${h}-s.webp`,cover:`img/ch/${h}.webp`,link:'codeatoms.ai',sq:1,aff:1,ch:1};
   if(h==='umar')return{h,n:'Muhammad Umar',bio:'Building Praxis, a deep domain expert and physical AI system architect that works with founders to build forward deployed engineering companies.',img:'img/p/muhammad-umar-bilal.webp',cover:'img/ch/hero.webp',link:'codeatoms.ai',aff:1};
   if(h==='codeatoms')return{h,n:'Code Atoms',bio:'Sovereign AI for the physical world. Home of Praxis, Hyper Ontology, Pragma and Engram.',img:COLOGO,cover:'img/ch/atoms.webp',link:'codeatoms.ai',sq:1,co:1};
   if(CH[h])return{h,n:CH[h][0],bio:CH[h][1]+' A sector channel run by Code Atoms.',img:`img/ch/${h}-s.webp`,cover:`img/ch/${h}.webp`,link:'codeatoms.ai',sq:1,aff:1,ch:1};
@@ -368,11 +368,11 @@ addEventListener('hashchange',()=>{closeAll();A.unzoom();const d=$('.drawer');if
 function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowerCase())).forEach(n=>c[n]=(c[n]||0)+1));
   OBJ=Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);if(!st.seen&&SEED.length)st.seen=Math.max(...SEED.map(ts))-7*864e5}
 (async()=>{try{
-  D=await (await fetch('ideas.json?v=68155c66a1')).json();D.forEach(x=>IDEAS[x.id]=x);
-  (await fetch('open.json?v=68155c66a1').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
-  (await fetch('heroes.json?v=68155c66a1').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>HERO[x.h]=x);
-  (await fetch('videos.json?v=68155c66a1').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>VID['video:'+x.id]=x);
-  (await fetch('impact.json?v=68155c66a1').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>IMP[x.id]=x);   // impact/impact.py
+  D=await (await fetch('ideas.json?v=048033779c')).json();D.forEach(x=>IDEAS[x.id]=x);
+  (await fetch('open.json?v=048033779c').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
+  (await fetch('heroes.json?v=048033779c').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>HERO[x.h]=x);
+  (await fetch('videos.json?v=048033779c').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>VID['video:'+x.id]=x);
+  (await fetch('impact.json?v=048033779c').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>IMP[x.id]=x);   // impact/impact.py
   LIVE=STATIC||!!API||location.protocol.startsWith('http')&&await fetch('/api/health').then(r=>r.ok&&r.headers.get('content-type').includes('json')).catch(()=>false);
   if(LIVE){if(!await sync(1))throw 0;
     const f=new URLSearchParams(location.search).get('signin');if(f){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast({declined:'You chose not to sign in.',expired:'That sign in took too long. Please try again.',suspended:'This account is suspended.'}[f]||'Sign in did not work. Please try again.'),300)}}
