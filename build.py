@@ -11,6 +11,8 @@ RESEARCH = os.environ.get("RESEARCH_DIR", os.path.expanduser("~/codeninja-resear
 SITE = "https://codeatoms.ai"
 CONTACT_API = "https://lcll5vyvjrrxp36bihshi3bqoy0sccmd.lambda-url.us-east-1.on.aws/"  # the CodeNinja Atoms contact backend; americanstack.ai must be in its allowed origins before the form works
 
+HOME = "/home/"   # this site's own homepage; the root is the Technologies of Freedom Wall
+
 INDUSTRIES = [
     ("power-and-utilities", "Power and Utilities",
      "The grid as one model, from the substation and the feeder to the evidence an auditor asks for.",
@@ -396,7 +398,7 @@ def meta_tags(path, title, desc, image=OG_IMAGE, kind="website"):
            f'<meta property="og:title" content="{e(name)}">\n<meta property="og:description" content="{e(desc)}">\n'
            f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="{image}">\n'
            f'<meta name="twitter:card" content="summary_large_image">\n')
-    if path == "/":
+    if path == HOME:
         out += ld({"@context": "https://schema.org", "@graph": [
             ORG, {"@type": "WebSite", "@id": "https://americanstack.ai/#site", "name": "American Stack",
                   "url": "https://americanstack.ai/", "publisher": {"@id": "https://americanstack.ai/#org"}}]})
@@ -590,7 +592,10 @@ def site():
           ("", "\n\n".join([hero("Industries", "Reference designs for American industry.", "Each design starts from one public problem and shows the ontology, the agents and the named approver that solve it.", cta=False), B["PUBLIC SECTOR"], B["INDUSTRIES"], cta])))
     write("/thesis/", "The Idea Behind American Stack | American Stack", "Why American operators should own the AI that runs them: the idea, the foundation, the point of view and the case for building over buying.",
           ("", "\n\n".join([hero("The idea", "Own the AI that runs you.", "The idea behind American Stack, the foundation it stands on, and the case for building over buying.", cta=False), B["STATEMENT"], B["FOUNDATION"], B["POINT OF VIEW"], B["BUILD NOT BUY"], cta])))
-    write("/", "American Stack | The American AI Stack, Helping Sovereign AI Win",
+    # 28 Dec 2026 (Umar): the Technologies of Freedom Wall is the front page of americanstack.ai. Its files at the root
+    # (index.html, app.js, the .json data, f/, clip/, img/) come from the technologies-of-freedom repository
+    # (publish_stack.py). This site's own homepage lives at /home/. Never write the root index.html from here.
+    write(HOME, "American Stack | The American AI Stack, Helping Sovereign AI Win",
           "American Stack is built to put American open weight models to work inside American industry and allied institutions, "
           "on an ontology and agents you own.", (announce, home), cls="", graph=True)
 
@@ -1670,7 +1675,7 @@ def lastmod(*files):
 def sitemap(ps):
     base = lastmod("build.py", os.path.join("src", "sections.tpl"))
     by_slug = {f'/blog/{m["slug"]}/': m["file"] for m in ps}
-    paths = PAGES + [f"/ontology/{slug}/" for slug, _, _, _ in INDUSTRIES]
+    paths = ["/"] + PAGES + [f"/ontology/{slug}/" for slug, _, _, _ in INDUSTRIES]   # "/" is the wall
     rows = "".join(f"<url><loc>{ORIGIN}{p}</loc><lastmod>{lastmod(by_slug[p]) if p in by_slug else base}</lastmod></url>\n"
                    for p in paths)
     with open(os.path.join(HERE, "sitemap.xml"), "w") as f:
@@ -1729,7 +1734,7 @@ def page_text(path):
 
 def llms():
     """llms.txt, llms-full.txt and a Markdown copy beside every page, for AI engines and agents."""
-    order = sorted(TITLES, key=lambda p: (p != "/", p.startswith("/blog/"), p.startswith("/ontology/"), p))
+    order = sorted(TITLES, key=lambda p: (p != HOME, p.startswith("/blog/"), p.startswith("/ontology/"), p))
     lines = ["# American Stack", "",
              "> American Stack is built to put American open weight models to work inside American industry and the institutions of America's allies. "
              "Every layer is held by the operator that runs it: models, hardware, data, decisions and learning. "

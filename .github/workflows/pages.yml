@@ -25,6 +25,8 @@ jobs:
           mkdir _site
           rsync -a --exclude .git --exclude .github --exclude .gitignore --exclude .claude --exclude __pycache__ --exclude _site --exclude src --exclude build.py ./ _site/
           test -f _site/index.html && test -f _site/CNAME && test -f _site/.nojekyll && test ! -e _site/src
+          # The front page is the Technologies of Freedom Wall (28 Dec 2026). A push that puts another page there is not published.
+          grep -q 'name="tof-api" content="static"' _site/index.html && test -f _site/home/index.html && test -f _site/app.js && test -f _site/state.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

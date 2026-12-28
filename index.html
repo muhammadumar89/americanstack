@@ -1,150 +1,280 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>American Stack | The American AI Stack, Helping Sovereign AI Win</title>
-<meta name="description" content="American Stack is built to put American open weight models to work inside American industry and allied institutions, on an ontology and agents you own.">
-<link rel="canonical" href="https://americanstack.ai/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="American Stack">
-<meta property="og:title" content="American Stack">
-<meta property="og:description" content="American Stack is built to put American open weight models to work inside American industry and allied institutions, on an ontology and agents you own.">
-<meta property="og:url" content="https://americanstack.ai/">
-<meta property="og:image" content="https://americanstack.ai/brand/og.png">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://americanstack.ai/#org", "name": "American Stack", "alternateName": ["American AI Stack", "The American AI Stack"], "url": "https://americanstack.ai/", "logo": "https://americanstack.ai/brand/logo.png", "description": "American Stack is an AI platform to put American open weight models to work inside American industry and the institutions of America's allies. Sovereignty is its thesis: the operator holds the models, the hardware, the data, the decisions and what the system learns.", "sameAs": ["https://codeatoms.ai"], "parentOrganization": {"@type": "Organization", "name": "CodeNinja"}}, {"@type": "WebSite", "@id": "https://americanstack.ai/#site", "name": "American Stack", "url": "https://americanstack.ai/", "publisher": {"@id": "https://americanstack.ai/#org"}}]}</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-1J2YRZ6MNV"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Technologies of Freedom</title>
+<meta name="tof-api" content="static">
+<script>(function(){var h=location.hash.slice(1);if(["f0", "f1", "f2", "f3", "f4", "industries", "links", "nav", "platform", "platforms", "pov", "sovereignty", "start", "top"].indexOf(h)>-1)location.replace('/home/#'+h)})()</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-1J2YRZ6MNV"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-1J2YRZ6MNV')</script>
-<script>document.documentElement.className='js'</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&family=Geist+Mono:wght@400&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/styles.css">
+<meta name="description" content="A community for open sovereign AI ideas for the physical world. Each post states a real problem and shares its end to end architecture for anyone to own and build on.">
+<link rel="canonical" href="https://americanstack.ai/">
+<meta property="og:title" content="Technologies of Freedom">
+<meta property="og:description" content="A community for open sovereign AI ideas for the physical world. Each post states a real problem and shares its end to end architecture for anyone to own and build on.">
+<meta property="og:url" content="https://americanstack.ai/">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg">
+<style>
+:root{--bg:#fff;--bga:rgba(255,255,255,.85);--tx:#0f1419;--mut:#536471;--line:#eff3f4;--line2:#cfd9de;--hov:rgba(15,20,25,.04);--hov2:rgba(15,20,25,.1);--btn:#0f1419;--btx:#fff;--blue:#1d9bf0;--pink:#f91880;--green:#00ba7c;--sbg:#fff;--mask:rgba(0,0,0,.4);--sh:0 0 15px rgba(101,119,134,.2),0 0 3px 1px rgba(101,119,134,.15)}
+body[data-d=dim]{--bg:#15202b;--bga:rgba(21,32,43,.85);--tx:#f7f9f9;--mut:#8b98a5;--line:#38444d;--line2:#536471;--hov:rgba(247,249,249,.04);--hov2:rgba(247,249,249,.1);--btn:#eff3f4;--btx:#0f1419;--sbg:#15202b;--mask:rgba(91,112,131,.4);--sh:0 0 15px rgba(255,255,255,.2),0 0 3px 1px rgba(255,255,255,.15)}
+body[data-d=dark]{--bg:#000;--bga:rgba(0,0,0,.75);--tx:#e7e9ea;--mut:#71767b;--line:#2f3336;--line2:#536471;--hov:rgba(231,233,234,.05);--hov2:rgba(231,233,234,.1);--btn:#eff3f4;--btx:#0f1419;--sbg:#000;--mask:rgba(91,112,131,.4);--sh:0 0 15px rgba(255,255,255,.2),0 0 3px 1px rgba(255,255,255,.15)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/20px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-y:scroll;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+input,textarea,select{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ic{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.fl{fill:currentColor}
+.ic .d{fill:currentColor;stroke:none}
+.wrap{display:flex;justify-content:center;min-height:100vh}
+/* left */
+.nav{width:275px;flex:none;display:flex;justify-content:flex-end}
+.nav>div{position:fixed;top:0;height:100%;width:275px;padding:0 8px;display:flex;flex-direction:column;overflow-y:auto}
+.logo{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;margin:2px 0}
+.logo:hover,.ni:hover>span,.rb:hover{background:var(--hov2)}
+.logo svg{width:32px;height:32px}
+.logo.brand{width:auto;border-radius:9999px;display:flex;align-items:center;gap:8px;padding:0 14px 0 10px;align-self:flex-start}
+.logo.brand b{font-size:15px;line-height:18px;font-weight:800;letter-spacing:-.1px}
+@media(max-width:1279px){.nav .logo.brand{padding:0;width:52px;justify-content:center;align-self:center}.nav .logo.brand b{display:none}}
+@media(max-width:499px){.mtop .logo.brand{width:auto;transform:translateX(-16px);gap:6px}.mtop .logo.brand b{font-size:14px}.mtop .logo.brand br{display:none}}
+.ni{display:flex;padding:4px 0;width:100%}
+.ni>span{display:flex;align-items:center;padding:12px;border-radius:9999px;font-size:20px;line-height:24px;position:relative}
+.ni .ic{width:26.25px;height:26.25px}
+.ni b{font-weight:400;margin:0 16px 0 20px}
+.ni.on b{font-weight:700}
+.ni.on .ic{stroke-width:2.4}
+.dot{position:absolute;left:26px;top:8px;min-width:17px;height:17px;border-radius:9px;background:var(--blue);color:#fff;font:400 11px/17px inherit;text-align:center;padding:0 4px;border:1px solid var(--bg);box-sizing:content-box}
+.post-b{margin:16px 0;width:233px;height:52px;border-radius:9999px;background:var(--btn);color:var(--btx);font-size:17px;font-weight:700;text-align:center;flex:none}
+.post-b:hover,.bk:hover{opacity:.88}
+.post-b .ic{display:none}
+.acct{margin:auto 0 12px;display:flex;align-items:center;padding:12px;border-radius:9999px;width:100%;gap:12px}
+.acct:hover{background:var(--hov2)}
+.acct .g{flex:1;min-width:0}
+.g b,.g span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g span,.mut{color:var(--mut)}.g .hd{display:flex}.g .hd b{color:var(--tx)}
+/* centre */
+main{width:600px;max-width:100%;flex:none;border:solid var(--line);border-width:0 1px;min-height:100vh;padding-bottom:120px}
+.top{position:sticky;top:0;z-index:5;background:var(--bga);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.bar{display:flex;align-items:center;height:53px;padding:0 16px;gap:20px}
+.bar h1{font-size:20px;line-height:24px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar small{display:block;font-size:13px;line-height:16px;color:var(--mut);font-weight:400}
+.rb{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;margin-left:-8px}
+.rb .ic{width:20px;height:20px}
+.newp{display:block;width:100%;padding:12px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--blue,#1d6fd6);font:inherit;text-align:center;cursor:pointer}.newp.seen{cursor:default;color:var(--mut,#667)}
+.tabs{display:flex;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;height:53px;padding:0 16px;display:grid;place-items:center;color:var(--mut);font-weight:500;white-space:nowrap}
+.tabs button:hover{background:var(--hov2)}
+.tabs span{display:grid;align-items:center;height:100%;position:relative}
+.tabs [aria-selected=true]{color:var(--tx);font-weight:700}
+.tabs [aria-selected=true] span::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;border-radius:9999px;background:var(--blue)}
+.av{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;background:var(--line2)}
+.av.sq{border-radius:6px}
+.av.s32{width:32px;height:32px}
+.av.s20{width:20px;height:20px}.av.s20.sq{border-radius:3px}
+.avl{display:grid;place-items:center;color:#fff;font-weight:700;font-size:17px}
+.avl.s32{font-size:14px}.avl.s20{font-size:10px}
+/* composer */
+.comp{display:flex;gap:8px;padding:4px 16px 8px;border-bottom:1px solid var(--line)}
+.comp .av{margin-top:8px}
+.comp .c{flex:1;min-width:0}
+.comp textarea{display:block;width:100%;border:0;outline:0;background:none;resize:none;font-size:20px;line-height:24px;padding:14px 0 12px;min-height:52px}
+.comp textarea::placeholder,.sr input::placeholder{color:var(--mut);opacity:1}
+.tools{display:flex;align-items:center;margin-left:-8px;min-height:48px}
+.tb{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--blue)}
+.tb:hover{background:rgba(29,155,240,.1)}
+.tb .ic{width:20px;height:20px}
+.tools .sp{flex:1}
+.ring{width:26px;height:26px;margin-right:12px;transform:rotate(-90deg)}
+.cnt{font-size:13px;color:var(--mut);margin-right:10px}
+.bk{background:var(--btn);color:var(--btx);font-weight:700;border-radius:9999px;height:36px;padding:0 16px;font-size:15px;white-space:nowrap;display:inline-grid;place-items:center}
+.bk.sm{height:32px;font-size:14px}
+.bk:disabled{opacity:.5;cursor:default}
+.bl{border:1px solid var(--line2);font-weight:700;border-radius:9999px;height:36px;padding:0 16px;white-space:nowrap;display:inline-grid;place-items:center}
+.bl:hover{background:var(--hov2)}
+.bl.sm{height:32px;font-size:14px}
+.bb{background:var(--blue);color:#fff}
+.att{position:relative;margin:4px 0 8px}
+.att .x{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;background:rgba(15,20,25,.75);color:#fff;display:grid;place-items:center}
+/* post */
+.cell{border-bottom:1px solid var(--line)}
+.p{display:block;padding:12px 16px 0;cursor:pointer;transition:background .15s}
+.p:hover{background:var(--hov)}
+.ctx{display:flex;gap:8px;color:var(--mut);font-size:13px;font-weight:700;line-height:16px;margin:-4px 0 4px}
+.ctx i{width:40px;display:flex;justify-content:flex-end}
+.ctx .ic{width:16px;height:16px}
+.via{display:inline-block;margin-top:6px;font-size:12px;line-height:16px;color:var(--mut)}.via a{color:inherit;text-decoration:underline}
+.row{display:flex;gap:8px}
+.col{flex:1;min-width:0;padding-bottom:12px}
+.hd{display:flex;align-items:center;gap:4px;white-space:nowrap;min-width:0}
+.hd .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
+.hd .nm:hover,.lk:hover{text-decoration:underline}
+.hd .h{color:var(--mut);overflow:hidden;text-overflow:ellipsis;flex:0 9999 auto;min-width:0}
+.hd .t{color:var(--mut);flex:none}
+.hd .mo{margin-left:auto;color:var(--mut);width:34px;height:34px;margin-top:-8px;margin-bottom:-8px;margin-right:-8px;border-radius:50%;display:grid;place-items:center;flex:none}
+.hd .mo:hover{background:rgba(29,155,240,.1);color:var(--blue)}
+.aff{width:16px;height:16px;flex:none}
+.tx{white-space:pre-wrap;overflow-wrap:anywhere}
+.tag{font-size:12px;line-height:16px;color:var(--mut);border:1px solid var(--line2);border-radius:9999px;padding:0 7px;margin-left:6px;white-space:nowrap;flex:none}
+.tx a,.lk,.blue{color:var(--blue)}.tx a:hover{text-decoration:underline}
+.re{color:var(--mut)}
+.md{margin-top:12px;border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:var(--line);display:block;width:100%}
+.md{position:relative;cursor:pointer;aspect-ratio:16/9}.md img,.md video{width:100%;height:100%;object-fit:cover;display:block}
+.chip{position:absolute;left:12px;bottom:12px;background:rgba(15,20,25,.8);color:#fff;font-size:13px;line-height:16px;font-weight:700;padding:4px 10px 4px 6px;border-radius:9999px;display:flex;align-items:center;gap:4px}.chip:hover{background:rgba(15,20,25,.95)}.chip .ic{width:16px;height:16px}
+.dur{position:absolute;right:12px;bottom:12px;background:rgba(15,20,25,.8);color:#fff;font-size:13px;line-height:16px;padding:2px 6px;border-radius:4px}
+.md.vid{padding:0;color:#fff;background:#0f1419;aspect-ratio:16/9}.md.tall{aspect-ratio:9/16;width:min(100%,290px)}iframe.vid{border:0}.pl{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:rgba(15,20,25,.75);display:grid;place-items:center}.pl .ic{width:30px;height:30px}
+.md.fig{aspect-ratio:2000/1106;background:#fff}
+.md.up{aspect-ratio:auto;max-height:510px}.md.up img{height:auto;max-height:510px;object-fit:cover}
+.q{margin-top:12px;border:1px solid var(--line2);border-radius:16px;overflow:hidden;display:block;cursor:pointer}
+.q:hover{background:var(--hov)}
+.q .in{padding:12px 12px 0}
+.q .md{border-radius:0;border-width:1px 0 0;margin-top:8px}
+.q .in:last-child{padding-bottom:12px}
+.acts{display:flex;justify-content:space-between;margin-top:12px;color:var(--mut);max-width:600px;margin-left:-8px}
+.ac{display:flex;align-items:center;font-size:13px;line-height:16px;min-width:34px}
+.ac i{width:34.75px;height:34.75px;border-radius:50%;display:grid;place-items:center;margin:-8px 0}
+.ac .ic{width:18.75px;height:18.75px}
+.ac span{padding:0 4px 0 0;min-width:1.2em}
+.ac:hover{color:var(--blue)}.ac:hover i{background:rgba(29,155,240,.1)}
+.ac.rp:hover,.ac.rp.on{color:var(--green)}.ac.rp:hover i{background:rgba(0,186,124,.1)}
+.ac.lk2:hover,.ac.lk2.on{color:var(--pink)}.ac.lk2:hover i{background:rgba(249,24,128,.1)}
+.ac.bm.on{color:var(--blue)}
+.acr{display:flex}
+/* focused post */
+.fp{padding:12px 16px 0}
+.fp .hd2{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.fp .hd2 .g{flex:1;min-width:0}
+.fp .tx{font-size:17px;line-height:24px}
+.fp .when{color:var(--mut);padding:16px 0;border-bottom:1px solid var(--line)}
+.fp .st{display:flex;gap:20px;padding:16px 4px;border-bottom:1px solid var(--line);color:var(--mut);font-size:14px}
+.fp .st b{color:var(--tx)}
+.fp .acts{margin:0;padding:0 4px;height:48px;align-items:center;border-bottom:1px solid var(--line);max-width:none;justify-content:space-around}
+.fp .ac .ic{width:22.5px;height:22.5px}.fp .ac i{width:38.5px;height:38.5px}
+.th .row{position:relative}
+.th.ln .row::before{content:"";position:absolute;left:19px;top:44px;bottom:-12px;width:2px;background:var(--line2)}
+.th.up{border-bottom:0}
+.card{margin-top:12px;border:1px solid var(--line2);border-radius:16px;overflow:hidden;display:flex;align-items:stretch}
+.card:hover{background:var(--hov)}
+.card img{width:130px;object-fit:cover;border-right:1px solid var(--line2);background:#fff}
+.card div{padding:12px;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.card b{font-weight:400;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+/* right */
+.side{width:350px;margin-left:30px;flex:none}
+.side>div{position:sticky;top:0;padding-bottom:60px;display:flex;flex-direction:column;gap:16px}
+.sr{position:sticky;top:0;background:var(--bg);padding:4px 0;z-index:2;margin-bottom:-8px}
+.sr label,.srb{display:flex;align-items:center;gap:8px;height:44px;border:1px solid var(--line2);border-radius:9999px;padding:0 12px;color:var(--mut);background:var(--sbg)}
+.sr label:focus-within,.srb:focus-within{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue);color:var(--blue)}
+.sr input,.srb input{border:0;outline:0;background:none;flex:1;min-width:0;color:var(--tx)}
+.sr .ic,.srb .ic{width:16px;height:16px}
+.box{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.box h2{font-size:20px;line-height:24px;font-weight:800;padding:12px 16px}
+.box>p{padding:0 16px 12px}
+.box>.bk{margin:0 16px 16px}
+.tr{display:block;padding:12px 16px;width:100%}
+.hero-note{margin:10px 0 0;padding:10px 12px;border:1px solid var(--line,#eff3f4);border-radius:12px;font-size:14px;line-height:19px;color:var(--mut)}
+.tr:hover,.fr:hover,.li:hover{background:var(--hov)}
+.tr small{display:block;font-size:13px;line-height:16px;color:var(--mut)}
+.tr b{display:block;font-weight:700}
+.fr{display:flex;gap:8px;padding:12px 16px;align-items:center;cursor:pointer}
+.fr .g{flex:1;min-width:0}
+.fr .hd{gap:2px}
+.fr p{margin-top:4px;white-space:normal}
+.more{display:block;padding:16px;color:var(--blue);width:100%}
+.more:hover{background:var(--hov)}
+.foot{padding:0 16px;font-size:13px;line-height:20px;color:var(--mut)}
+.foot a{margin-right:12px;white-space:nowrap}.foot a:hover{text-decoration:underline}
+/* profile */
+.cover{aspect-ratio:3/1;background:var(--line2);width:100%;object-fit:cover}
+.pf{padding:12px 16px 0}
+.pf .r1{display:flex;justify-content:space-between;align-items:flex-start;height:69px}
+.pf .big{width:25%;min-width:48px;max-width:142px;aspect-ratio:1;height:auto;margin-top:-15%;border:4px solid var(--bg);background:var(--bg);font-size:44px}
+.pf .big.sq{border-radius:14px}
+.pf h2{font-size:20px;line-height:24px;font-weight:800;display:flex;align-items:center;gap:6px}
+.pf h2 .aff{width:20px;height:20px}
+.pf .bio{margin:12px 0}
+.pf .meta{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--mut);margin-bottom:12px}
+.pf .meta span{display:inline-flex;align-items:center;gap:4px}
+.pf .meta .ic{width:18.75px;height:18.75px}
+.pf .ff{display:flex;gap:20px;font-size:14px;color:var(--mut);margin-bottom:16px;min-height:4px}
+.pf .ff b{color:var(--tx)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px}
+.grid button{aspect-ratio:1;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.grid img{width:100%;height:100%;object-fit:cover}
+.empty{max-width:400px;margin:32px auto;padding:0 32px}
+.empty h2{font-size:31px;line-height:36px;font-weight:800;margin-bottom:8px}
+.empty p{color:var(--mut);margin-bottom:28px}
+.empty .bk{height:52px;padding:0 32px;font-size:17px}
+/* notifications, lists */
+.nt{display:flex;gap:8px;padding:12px 16px;cursor:pointer}
+.nt:hover{background:var(--hov)}
+.nt>i{width:40px;display:flex;justify-content:flex-end;color:var(--blue)}
+.nt>i .ic{width:30px;height:30px}
+.nt .g2{flex:1;min-width:0}
+.nt .tx{color:var(--mut);margin-top:12px}
+.nt p{margin-top:12px}
+.li{display:flex;align-items:center;padding:12px 16px;gap:12px;width:100%}
+.li .g{flex:1;min-width:0}
+.li>.ic{color:var(--mut);width:18.75px;height:18.75px}
+.sec{font-size:20px;line-height:24px;font-weight:800;padding:12px 16px}
+/* overlay */
+.ov{position:fixed;inset:0;z-index:20;background:var(--mask);display:flex;justify-content:center;align-items:flex-start;overflow-y:auto}
+.dlg{background:var(--bg);border-radius:16px;width:600px;max-width:100%;margin-top:5vh;margin-bottom:5vh;min-height:0}
+.dlg .bar{height:53px}
+.dlg .body{padding:0 16px 16px}
+.dlg .comp{border:0;padding:0 16px}
+.dlg .comp textarea{min-height:120px}
+.dlg .tools{border-top:1px solid var(--line);margin:0 16px;padding:4px 0 8px;margin-left:8px}
+.dlg h2{font-size:23px;line-height:28px;font-weight:800;margin:8px 0 8px}
+.dlg label{display:block;margin-top:16px;color:var(--mut);font-size:13px}
+.dlg .f{display:block;width:100%;margin-top:4px;padding:12px;border:1px solid var(--line2);border-radius:4px;background:var(--bg);color:var(--tx);font-size:17px;outline:0}
+.dlg .f:focus{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.dlg .wide{width:100%;height:52px;font-size:17px;margin-top:24px}
+.or{display:flex;align-items:center;gap:12px;color:var(--mut);margin:16px 0 12px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.opt{display:flex;gap:12px;margin-top:16px}
+.opt button{flex:1;height:64px;border-radius:4px;border:1px solid var(--line2);font-weight:700;text-align:center}
+.opt [aria-pressed=true]{border:2px solid var(--blue)}
+.pick{display:block;width:100%;padding:12px;border:1px solid var(--line2);border-radius:12px;margin-top:12px}
+.pick:hover{background:var(--hov)}
+.menu{position:fixed;z-index:30;background:var(--bg);border-radius:12px;box-shadow:var(--sh);min-width:240px;max-width:calc(100vw - 16px);overflow:hidden}
+.menu button,.menu a{display:flex;align-items:center;gap:12px;padding:12px 16px;width:100%;font-weight:700}
+.menu button:hover,.menu a:hover{background:var(--hov)}
+.menu .ic{width:18.75px;height:18.75px}
+.toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);background:var(--blue);color:#fff;padding:12px 16px;border-radius:4px;z-index:40;display:flex;gap:16px;max-width:calc(100vw - 24px)}
+.toast button{font-weight:700;text-decoration:underline}
+.lb{position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.9);display:grid;place-items:center;padding:16px}
+.lb img,.lb video{max-height:86vh;max-width:100%;background:#fff;border-radius:4px}.lb video{background:#000}.lb .sw{position:absolute;top:auto;left:50%;bottom:16px;transform:translateX(-50%);width:auto;height:36px;padding:0 16px;border-radius:9999px;background:#eff3f4;color:#0f1419;font-weight:700}
+.lb button{position:absolute;top:12px;left:12px;width:36px;height:36px;border-radius:50%;background:rgba(15,20,25,.75);color:#fff;display:grid;place-items:center}
+.join{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--blue);color:#fff;padding:12px 16px;display:flex;justify-content:center}
+.join>div{width:990px;max-width:100%;display:flex;align-items:center;gap:12px}
+.join .g{flex:1}.join b{display:block;font-size:23px;line-height:28px}
+.join button{white-space:nowrap;background:#fff;color:#0f1419;font-weight:700;border-radius:9999px;height:36px;padding:0 16px}
+.join~.toast{bottom:96px}.mtop,.bot,.fab{display:none}
+.drawer{position:fixed;inset:0;z-index:25;background:var(--mask)}
+.drawer>div{background:var(--bg);width:280px;max-width:80%;height:100%;padding:16px 0;overflow-y:auto}
+.drawer .me{padding:0 16px 12px}
+.drawer .me b{display:block;font-size:17px;margin-top:8px}.drawer .li{font-size:20px;line-height:24px;font-weight:700;gap:20px;padding:16px}.drawer .li .g{color:var(--tx);font-size:20px;line-height:24px}.drawer .li .ic{width:24px;height:24px;color:var(--tx)}
+/* widths */
+@media(max-width:1279px){.nav,.nav>div{width:88px}.nav>div{align-items:center}.ni{justify-content:center}.ni b,.acct .g,.acct>.ic,.post-b em{display:none}.post-b{width:52px}.post-b .ic{display:inline-block;width:24px;height:24px;vertical-align:middle}.acct{width:auto}.side{width:290px}}
+@media(max-width:1004px){.side{display:none}}
+@media(max-width:689px){main{flex:1 1 auto;min-width:0}.nav,.nav>div{width:68px}}
+@media(max-width:499px){.nav{display:none}main{border:0;padding-bottom:140px}.bot{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--bg);border-top:1px solid var(--line);height:53px;padding-bottom:env(safe-area-inset-bottom);box-sizing:content-box}.bot a{flex:1;display:grid;place-items:center;position:relative}.bot .ic{width:26px;height:26px}.bot .on .ic{stroke-width:2.5}.bot .dot{left:50%;top:6px}.fab{display:grid;place-items:center;position:fixed;right:20px;bottom:calc(73px + env(safe-area-inset-bottom));z-index:9;width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}.fab .ic{width:24px;height:24px}.mtop{display:flex;align-items:center;height:53px;padding:0 16px}.mtop .logo{margin:0 auto;transform:translateX(-16px);width:36px;height:36px}.mtop .logo svg{width:26px;height:26px}.home-comp{display:none}.ov{align-items:stretch}.dlg{border-radius:0;margin:0;min-height:100%}.join{bottom:calc(53px + env(safe-area-inset-bottom))}.join [data-a=praxisin]{display:none}.join b{font-size:17px;line-height:20px}.join .g span{display:none}.toast{bottom:76px}.empty h2{font-size:26px;line-height:30px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+a.tr{color:inherit;text-decoration:none}a.tr:hover{background:var(--hov)}
+.tr.gr{display:flex;align-items:center;gap:12px}.tr.gr a{flex:1;min-width:0;color:inherit;text-decoration:none}
+.bk.sm{min-height:32px;padding:0 14px;font-size:14px;width:auto}
+.lin{padding:12px 16px;border-bottom:1px solid var(--line)}.lin h3{font-size:15px;font-weight:800;margin:0 0 6px}
+.lr{display:block;padding:6px 0;color:inherit;text-decoration:none}.lr small{display:block;font-size:13px;color:var(--mut)}.lr span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lin p{margin:4px 0 0}.lin button.blue{background:none;border:0;padding:0;font:inherit;cursor:pointer}
+</style>
 </head>
-<body class="">
-<div class="flagband" aria-hidden="true"></div><a class="announce" href="/industries/">Nineteen open reference designs for American industry. <u>Explore the ontologies</u> <span>→</span></a>
-<header class="nav" id="nav">
-  <a class="logo" href="/" aria-label="American Stack"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 17.5 12 22l9-4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 12.5 12 17l9-4.5" fill="none" stroke="#E5384F" stroke-width="1.5"/><path d="M12 2 3 6.5 12 11l9-4.5z" fill="#3563D9"/><path d="M12.00 4.20 L12.56 5.73 L14.19 5.79 L12.90 6.79 L13.35 8.36 L12.00 7.45 L10.65 8.36 L11.10 6.79 L9.81 5.79 L11.44 5.73z" fill="#fff"/></svg><span>AMERICAN <b>Stack</b></span><small>(a project of CodeNinja)</small></a>
-  <nav class="links" id="links">
-    <a href="/american-sovereign-ai/">Sovereignty</a>
-    <a href="/aineko/">Aineko</a>
-    <a href="/hyper-ontology/">Hyper Ontology</a>
-    <a href="/agents/">Agents</a>
-    <div class="drop">
-      <button type="button" aria-expanded="false">Industries <i>▾</i></button>
-      <div class="menu"><p class="mono">Ontology for</p><a href="/ontology/power-and-utilities/">Power and Utilities</a><a href="/ontology/water/">Water</a><a href="/ontology/ports-and-logistics/">Ports and Logistics</a><a href="/ontology/rail/">Rail</a><a href="/ontology/aerospace-and-defense/">Aerospace and Defense</a><a href="/ontology/energy-and-mining/">Energy and Mining</a><a href="/ontology/advanced-manufacturing/">Advanced Manufacturing</a></div>
-    </div>
-    <a href="/developers/">Developers</a>
-    <a href="/stack/">The Stack</a>
-    <a href="/deploy/">Deploy</a>
-    <a href="/blog/">Blog</a>
-    <a href="/about/">About</a>
-    <a class="m-only" href="/contact/">Talk to us</a>
-  </nav>
-  <a class="btn white" href="/contact/">Talk to us</a>
-  <button class="burger" type="button" aria-label="Menu" aria-controls="links"><i></i><i></i></button>
-</header>
-<main id="top">
-<section class="film hero graph">
-  <div class="plate" aria-hidden="true"></div>
-  <video class="hv" autoplay muted loop playsinline preload="metadata" poster="/assets/home.jpg" aria-label="An industrial site beside a river in Tennessee, seen from the air"><source src="/assets/home.mp4" type="video/mp4"></video>
-  <div class="inner">
-    <p class="mono kick"><svg class="flag" viewBox="0 0 38 20" width="38" height="20" role="img" aria-label="Flag of the United States"><rect y="0.000" width="38" height="1.538" fill="#B31942"/><rect y="1.538" width="38" height="1.538" fill="#fff"/><rect y="3.077" width="38" height="1.538" fill="#B31942"/><rect y="4.615" width="38" height="1.538" fill="#fff"/><rect y="6.154" width="38" height="1.538" fill="#B31942"/><rect y="7.692" width="38" height="1.538" fill="#fff"/><rect y="9.231" width="38" height="1.538" fill="#B31942"/><rect y="10.769" width="38" height="1.538" fill="#fff"/><rect y="12.308" width="38" height="1.538" fill="#B31942"/><rect y="13.846" width="38" height="1.538" fill="#fff"/><rect y="15.385" width="38" height="1.538" fill="#B31942"/><rect y="16.923" width="38" height="1.538" fill="#fff"/><rect y="18.462" width="38" height="1.538" fill="#B31942"/><rect width="15.2" height="10.77" fill="#0A3161"/><circle cx="1.50" cy="1.30" r=".52" fill="#fff"/><circle cx="3.94" cy="1.30" r=".52" fill="#fff"/><circle cx="6.38" cy="1.30" r=".52" fill="#fff"/><circle cx="8.82" cy="1.30" r=".52" fill="#fff"/><circle cx="11.26" cy="1.30" r=".52" fill="#fff"/><circle cx="13.70" cy="1.30" r=".52" fill="#fff"/><circle cx="2.72" cy="3.34" r=".52" fill="#fff"/><circle cx="5.16" cy="3.34" r=".52" fill="#fff"/><circle cx="7.60" cy="3.34" r=".52" fill="#fff"/><circle cx="10.04" cy="3.34" r=".52" fill="#fff"/><circle cx="12.48" cy="3.34" r=".52" fill="#fff"/><circle cx="1.50" cy="5.38" r=".52" fill="#fff"/><circle cx="3.94" cy="5.38" r=".52" fill="#fff"/><circle cx="6.38" cy="5.38" r=".52" fill="#fff"/><circle cx="8.82" cy="5.38" r=".52" fill="#fff"/><circle cx="11.26" cy="5.38" r=".52" fill="#fff"/><circle cx="13.70" cy="5.38" r=".52" fill="#fff"/><circle cx="2.72" cy="7.42" r=".52" fill="#fff"/><circle cx="5.16" cy="7.42" r=".52" fill="#fff"/><circle cx="7.60" cy="7.42" r=".52" fill="#fff"/><circle cx="10.04" cy="7.42" r=".52" fill="#fff"/><circle cx="12.48" cy="7.42" r=".52" fill="#fff"/><circle cx="1.50" cy="9.46" r=".52" fill="#fff"/><circle cx="3.94" cy="9.46" r=".52" fill="#fff"/><circle cx="6.38" cy="9.46" r=".52" fill="#fff"/><circle cx="8.82" cy="9.46" r=".52" fill="#fff"/><circle cx="11.26" cy="9.46" r=".52" fill="#fff"/><circle cx="13.70" cy="9.46" r=".52" fill="#fff"/></svg>American Stack</p>
-    <h1>Helping American Sovereign AI win, in America and around the world.</h1>
-    <p class="sub">American open weight models, put to work inside the operations that run the country and its allies. Sovereign for each operator that runs them.</p>
-    <p class="mono tagline">American open weights. Deployed inside your walls.</p>
-    <div class="cta center">
-      <a class="btn white" href="/contact/">Request a trial</a>
-      <a class="btn line" href="/deploy/">See what we deploy</a>
-    </div>
-  </div>
-  <a class="scroll mono" href="#platform">Scroll to explore<span>↓</span></a>
-</section>
-
-<section class="featured" id="platform" aria-label="The platform"><div data-glide><div class="fhead"><div class="chips"><a href="#f0" class="on">Deploy</a><a href="#f1" class="">Amazon Ergo</a><a href="#f2" class="">Sovereignty</a><a href="#f3" class="">Local AI</a><a href="#f4" class="">Industries</a></div><div class="fnav"><button type="button" class="prev" aria-label="Previous"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M9 2 4 7l5 5" stroke="currentColor" stroke-width="1.2"/></svg></button><button type="button" class="next" aria-label="Next"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M5 2l5 5-5 5" stroke="currentColor" stroke-width="1.2"/></svg></button></div></div><div class="ftrack"><a class="card" id="f0" href="/deploy/" draggable="false"><img src="/assets/featured/f0.jpg" alt="" width="1600" height="752" loading="eager" decoding="async" draggable="false"><div class="lbl"><p class="ear">Deploy</p><h3>Deploying American Open Weights Inside Your Perimeter <span aria-hidden="true">↗</span></h3></div></a><a class="card" id="f1" href="/deploy/amazon-ergo/" draggable="false"><img src="/assets/featured/f1.jpg" alt="" width="1600" height="752" loading="eager" decoding="async" draggable="false"><div class="lbl"><p class="ear">Frontier Model</p><h3>Amazon Ergo on Hardware the Operator Holds <span aria-hidden="true">↗</span></h3></div></a><a class="card" id="f2" href="/american-sovereign-ai/" draggable="false"><img src="/assets/featured/f2.jpg" alt="" width="1600" height="752" loading="lazy" decoding="async" draggable="false"><div class="lbl"><p class="ear">Sovereignty</p><h3>American Sovereign AI, Defined in Four Tests <span aria-hidden="true">↗</span></h3></div></a><a class="card" id="f3" href="/deploy/inkling-2-mini/" draggable="false"><img src="/assets/featured/f3.jpg" alt="" width="1600" height="752" loading="lazy" decoding="async" draggable="false"><div class="lbl"><p class="ear">Local AI</p><h3>Inkling 2 Mini, Running on One Machine <span aria-hidden="true">↗</span></h3></div></a><a class="card" id="f4" href="/industries/" draggable="false"><img src="/assets/featured/f4.jpg" alt="" width="1600" height="752" loading="lazy" decoding="async" draggable="false"><div class="lbl"><p class="ear">Industries</p><h3>Reference Designs for American Industry <span aria-hidden="true">↗</span></h3></div></a></div></div></section><script>(function(){var r=document.getElementById('platform');if(!r)return;var t=r.querySelector('.ftrack'),cs=[].slice.call(t.querySelectorAll('.card')),ch=[].slice.call(r.querySelectorAll('.chips a')),pv=r.querySelector('.prev'),nx=r.querySelector('.next');
-function cur(){var x=t.scrollLeft,b=0,d=1e9;cs.forEach(function(c,i){var q=Math.abs(c.offsetLeft-cs[0].offsetLeft-x);if(q<d){d=q;b=i}});return b}
-function to(i){i=Math.max(0,Math.min(cs.length-1,i));t.scrollTo({left:cs[i].offsetLeft-cs[0].offsetLeft,behavior:'smooth'})}
-function mark(){var i=cur();ch.forEach(function(a,j){a.classList.toggle('on',j===i)});pv.disabled=t.scrollLeft<4;nx.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4}
-ch.forEach(function(a,j){a.addEventListener('click',function(e){e.preventDefault();to(j)})});pv.addEventListener('click',function(){to(cur()-1)});nx.addEventListener('click',function(){to(cur()+1)});
-t.addEventListener('scroll',function(){requestAnimationFrame(mark)},{passive:true});
-var down=false,sx=0,sl=0,moved=false;t.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=t.scrollLeft});
-window.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>4){moved=true;t.classList.add('drag')}t.scrollLeft=sl-dx});
-window.addEventListener('pointerup',function(){if(!down)return;down=false;if(moved){t.classList.remove('drag');to(cur())}});
-t.addEventListener('click',function(e){if(moved){e.preventDefault();moved=false}},true);
-var DWELL=3200,el=0,seen=false,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function touch(){el=0;paint()}function paint(){var i=cur();ch.forEach(function(a,j){a.style.setProperty('--p',j===i?Math.min(1,el/DWELL):0)})}
-['wheel','touchstart','pointerdown','keydown'].forEach(function(ev){r.addEventListener(ev,touch,{passive:true})});
-if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting},{threshold:.4}).observe(t);else seen=true;
-var lt=0;function loop(ts){var dt=lt?Math.min(ts-lt,100):0;lt=ts;if(seen&&!document.hidden&&!down){el+=dt;if(el>=DWELL){el=0;var i=cur();to(i>=cs.length-1?0:i+1)}paint()}requestAnimationFrame(loop)}if(!still)requestAnimationFrame(loop);
-mark()})();</script>
-
-<section class="sec" id="sovereignty">
-  <div class="lab mono"><b>§01</b> Sovereignty <i></i></div>
-  <div class="body">
-    <h2 class="h">Sovereignty means control. <em>The operator holds every layer.</em></h2>
-    <p class="lead">A utility, a port or a depot is sovereign in AI when nothing it depends on can be switched off, repriced or changed from outside. For an American operator that comes to nine things, and American Stack is built so that each one stays with the operator.</p>
-    <ul class="checks">
-      <li><b>Models</b><span>Open weight models of United States origin. The operator holds the weights and can inspect them.</span></li>
-      <li><b>Compute</b><span>Hardware the operator owns, on premises or air gapped where the work requires it.</span></li>
-      <li><b>Data</b><span>Records stay inside the operator's perimeter, in the United States.</span></li>
-      <li><b>Meaning</b><span>The ontology is the operation written down as code the operator owns. Ontology as Code.</span></li>
-      <li><b>Decisions</b><span>Agents act on rules the operator wrote. A named person approves consequential actions, and every action is on the record.</span></li>
-      <li><b>Memory and learning</b><span>What the system learns stays with the operator and improves its own models, in context and in weights.</span></li>
-      <li><b>Understanding</b><span>The operator can read and audit what runs: the ontology, the rules and the record. A model it holds is a model it can study.</span></li>
-      <li><b>Talent</b><span>The operator's own engineers build it and own it, working with coding agents. The capacity stays in the country.</span></li>
-      <li><b>Continuity</b><span>The ontology, the code and the memory belong to the operator. Each model keeps its maker's license, and the operator chooses the model. A better model goes in underneath and everything learned is kept.</span></li>
-    </ul>
-    <div class="cta"><a class="btn dark" href="/american-sovereign-ai/">What American Sovereign AI means</a><a class="btn out" href="/stack/">The four layers</a></div>
-  </div>
-</section>
-
-<section class="plat" id="platforms"><div class="plat-in" data-glide><p class="mono plat-k">Hyper Anthologies · The platform for American open weights</p><ul role="list"><li><a href="/hyper-pragma/"><h3><span>Hyper</span> Pragma</h3><p>Run American open weight models as governed agents, inside your perimeter</p><i class="mono" aria-hidden="true">/0.1</i></a></li><li><a href="/hyper-ontology/"><h3><span>Hyper</span> Ontology</h3><p>Give every American model the meaning and the rules of your operation</p><i class="mono" aria-hidden="true">/0.2</i></a></li><li><a href="/hyper-engram/"><h3><span>Hyper</span> Engram</h3><p>Keep what your operation learns, and distill it into weights you own</p><i class="mono" aria-hidden="true">/0.3</i></a></li><li><a href="/hyper-noesis/"><h3><span>Hyper</span> Noesis</h3><p>Open the weights you hold, and see the concepts your model judges with</p><i class="mono" aria-hidden="true">/0.4</i></a></li></ul></div></section>
-
-<section class="film short end" id="start">
-  <div class="plate" aria-hidden="true"></div>
-  <div class="inner">
-    <p class="mono">Start here</p>
-    <h2>Bring one operation and one team. Ship your first ontology.</h2>
-    <p class="filmlead">Start with a guided trial on your own data, inside your own walls.</p>
-    <div class="cta">
-      <a class="btn white" href="/contact/">Request a trial</a>
-      <a class="btn line" href="/aineko/">See Aineko work</a>
-    </div>
-  </div>
-</section><script>(function(){function init(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var els=[].slice.call(document.querySelectorAll('[data-glide],main>section.sec>.body,main>section.found,main>section.founder>.founder-in,main>section.film:not(.hero)>.inner,main>section.cards,main>.cards'));if(!els.length)return;
-var S=els.map(function(e){e.style.willChange='transform,opacity';e.style.transformOrigin='50% 0';
- var tx=[].slice.call(e.querySelectorAll('h2')).map(function(t){var cs=getComputedStyle(t),lh=parseFloat(cs.lineHeight);if(isNaN(lh))lh=parseFloat(cs.fontSize)*1.15;return {el:t,lh:lh}});
- return {el:e,cur:-1,tgt:0,tx:tx}});
-function ease(x){return 1-Math.pow(1-x,3)}
-function paint(o){var p=o.cur,e=o.el;e.style.transform='translate3d(0,'+((1-p)*170).toFixed(1)+'px,0) scale('+(.95+.05*p).toFixed(4)+')';e.style.opacity=(.18+.82*p).toFixed(3);
- o.tx.forEach(function(t){t.el.style.lineHeight=(t.lh*(1+.3*(1-p))).toFixed(1)+'px'})}
-function measure(){var vh=window.innerHeight;S.forEach(function(o){var top=o.el.parentElement.getBoundingClientRect().top;o.tgt=ease(Math.max(0,Math.min(1,(vh-top)/(vh*.9))));if(o.cur<0||document.hidden){o.cur=o.tgt;paint(o)}})}
-var run=false;function loop(){var busy=false;S.forEach(function(o){var d=o.tgt-o.cur;if(Math.abs(d)>.0008){o.cur+=d*.11;busy=true;paint(o)}else if(d){o.cur=o.tgt;paint(o)}});if(busy)requestAnimationFrame(loop);else run=false}
-function kick(){measure();if(!run&&!document.hidden){run=true;requestAnimationFrame(loop)}}
-window.addEventListener('scroll',kick,{passive:true});window.addEventListener('resize',kick);measure()}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script>
-</main>
-<div class="flagband" aria-hidden="true"></div><footer class="foot">
-  <div class="foot-in">
-    <div class="brand">
-      <a class="logo" href="/"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 17.5 12 22l9-4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 12.5 12 17l9-4.5" fill="none" stroke="#E5384F" stroke-width="1.5"/><path d="M12 2 3 6.5 12 11l9-4.5z" fill="#3563D9"/><path d="M12.00 4.20 L12.56 5.73 L14.19 5.79 L12.90 6.79 L13.35 8.36 L12.00 7.45 L10.65 8.36 L11.10 6.79 L9.81 5.79 L11.44 5.73z" fill="#fff"/></svg><span>AMERICAN <b>Stack</b></span></a>
-      <p>AI coding agents for enterprise ontologies. American in origin. Sovereign for the operator.</p>
-    </div>
-    <div><p class="mono">Platform</p><a href="/aineko/">Aineko</a><a href="/hyper-ontology/">Hyper Ontology</a><a href="/agents/#pragma">Hyper Pragma</a><a href="/agents/#engram">Hyper Engram</a><a href="/developers/">Developers</a><a href="/stack/#sovereign">Sovereign by design</a></div>
-    <div><p class="mono">Ontology for</p><a href="/ontology/power-and-utilities/">Power and Utilities</a><a href="/ontology/water/">Water</a><a href="/ontology/ports-and-logistics/">Ports and Logistics</a><a href="/ontology/rail/">Rail</a><a href="/ontology/aerospace-and-defense/">Aerospace and Defense</a><a href="/ontology/energy-and-mining/">Energy and Mining</a><a href="/ontology/advanced-manufacturing/">Advanced Manufacturing</a></div>
-    <div><p class="mono">The Stack</p><a href="/american-sovereign-ai/">American Sovereign AI</a><a href="/ai-for-critical-infrastructure/">AI for critical infrastructure</a><a href="/ai-for-allies/">A stack allies can own</a><a href="/#sovereignty">What sovereignty means</a><a href="/thesis/#idea">The idea</a><a href="/thesis/#pov">Point of view</a><a href="/stack/">The four layers</a></div>
-    <div><p class="mono">Company</p><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a></div>
-  </div>
-  <p class="mono legal"><svg class="flag" viewBox="0 0 38 20" width="38" height="20" role="img" aria-label="Flag of the United States"><rect y="0.000" width="38" height="1.538" fill="#B31942"/><rect y="1.538" width="38" height="1.538" fill="#fff"/><rect y="3.077" width="38" height="1.538" fill="#B31942"/><rect y="4.615" width="38" height="1.538" fill="#fff"/><rect y="6.154" width="38" height="1.538" fill="#B31942"/><rect y="7.692" width="38" height="1.538" fill="#fff"/><rect y="9.231" width="38" height="1.538" fill="#B31942"/><rect y="10.769" width="38" height="1.538" fill="#fff"/><rect y="12.308" width="38" height="1.538" fill="#B31942"/><rect y="13.846" width="38" height="1.538" fill="#fff"/><rect y="15.385" width="38" height="1.538" fill="#B31942"/><rect y="16.923" width="38" height="1.538" fill="#fff"/><rect y="18.462" width="38" height="1.538" fill="#B31942"/><rect width="15.2" height="10.77" fill="#0A3161"/><circle cx="1.50" cy="1.30" r=".52" fill="#fff"/><circle cx="3.94" cy="1.30" r=".52" fill="#fff"/><circle cx="6.38" cy="1.30" r=".52" fill="#fff"/><circle cx="8.82" cy="1.30" r=".52" fill="#fff"/><circle cx="11.26" cy="1.30" r=".52" fill="#fff"/><circle cx="13.70" cy="1.30" r=".52" fill="#fff"/><circle cx="2.72" cy="3.34" r=".52" fill="#fff"/><circle cx="5.16" cy="3.34" r=".52" fill="#fff"/><circle cx="7.60" cy="3.34" r=".52" fill="#fff"/><circle cx="10.04" cy="3.34" r=".52" fill="#fff"/><circle cx="12.48" cy="3.34" r=".52" fill="#fff"/><circle cx="1.50" cy="5.38" r=".52" fill="#fff"/><circle cx="3.94" cy="5.38" r=".52" fill="#fff"/><circle cx="6.38" cy="5.38" r=".52" fill="#fff"/><circle cx="8.82" cy="5.38" r=".52" fill="#fff"/><circle cx="11.26" cy="5.38" r=".52" fill="#fff"/><circle cx="13.70" cy="5.38" r=".52" fill="#fff"/><circle cx="2.72" cy="7.42" r=".52" fill="#fff"/><circle cx="5.16" cy="7.42" r=".52" fill="#fff"/><circle cx="7.60" cy="7.42" r=".52" fill="#fff"/><circle cx="10.04" cy="7.42" r=".52" fill="#fff"/><circle cx="12.48" cy="7.42" r=".52" fill="#fff"/><circle cx="1.50" cy="9.46" r=".52" fill="#fff"/><circle cx="3.94" cy="9.46" r=".52" fill="#fff"/><circle cx="6.38" cy="9.46" r=".52" fill="#fff"/><circle cx="8.82" cy="9.46" r=".52" fill="#fff"/><circle cx="11.26" cy="9.46" r=".52" fill="#fff"/><circle cx="13.70" cy="9.46" r=".52" fill="#fff"/></svg> © 2026 American Stack</p>
-</footer>
-<script src="/graph-data.js"></script>
-<script src="/graph.js"></script>
-<script src="/site.js"></script>
-</body>
+<body>
+<div class="wrap"><header class="nav" id="nav"></header><main id="main"></main><aside class="side" id="side"></aside></div>
+<nav class="bot" id="bot" aria-label="Main"></nav>
+<div id="layer"></div>
+<script src="app.js?v=8719b64a95"></script>
+<noscript><h1>Technologies of Freedom</h1><p>A community for open sovereign AI ideas for the physical world. Each post states a real problem and shares its end to end architecture for anyone to own and build on.</p><ul><li><a href="https://codeatoms.ai/passing-vessel-safety-us/">A river port that sees a passing ship before the wharf feels it.</a></li><li><a href="https://codeatoms.ai/hospital-imaging-defence-us/">Imaging centers that keep reading scans through a cyber attack.</a></li><li><a href="https://codeatoms.ai/wayside-bearing-watch-us/">Catch the hot bearing two detectors early.</a></li><li><a href="https://codeatoms.ai/engine-mro-shop-us/">An engine shop that always knows its critical path.</a></li><li><a href="https://codeatoms.ai/mobile-robot-fulfilment-centre-saudi-arabia/">A warehouse where robots and people share the floor safely.</a></li><li><a href="https://codeatoms.ai/open-pit-mine-haul-fleet-saudi-arabia/">A haul fleet that says which truck will stop next.</a></li><li><a href="https://codeatoms.ai/wafer-defect-inspection-us/">A chip fab that names the defect and finds the tool behind it.</a></li><li><a href="https://codeatoms.ai/restricted-crop-monitoring-saudi-arabia/">Protect the groundwater from space.</a></li><li><a href="https://codeatoms.ai/steel-production-count-pakistan/">Count every billet where it is made.</a></li><li><a href="https://codeatoms.ai/wildfire-risk-distribution-us/">See the power line that could start a fire, 48 hours early.</a></li></ul><p><a href="https://americanstack.ai/home/">American Stack</a> · <a href="https://codeatoms.ai/">Code Atoms</a></p></noscript></body>
 </html>

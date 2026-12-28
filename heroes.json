@@ -1,0 +1,208 @@
+[
+ {
+  "h": "andrej-karpathy",
+  "n": "Andrej Karpathy",
+  "about": "Wrote nanoGPT and micrograd, small open code that shows how language models and neural networks are trained.",
+  "links": [
+   {
+    "n": "GitHub",
+    "u": "https://github.com/karpathy"
+   }
+  ],
+  "seen": "2026-12-28",
+  "img": "img/hero/andrej-karpathy.webp",
+  "credit": "Gladwin Analytics, CC BY 3.0, via Wikimedia Commons, cropped"
+ },
+ {
+  "h": "simon-willison",
+  "n": "Simon Willison",
+  "about": "Wrote llm, an open command line tool and Python library for working with language models, including ones installed on your own machine.",
+  "links": [
+   {
+    "n": "GitHub",
+    "u": "https://github.com/simonw"
+   }
+  ],
+  "seen": "2026-12-28",
+  "img": "img/hero/simon-willison.webp",
+  "credit": "Paul Downey, CC BY 2.0, via Wikimedia Commons, cropped"
+ },
+ {
+  "h": "amir-husain",
+  "n": "Amir Husain",
+  "about": "Wrote Kindi, an open inference engine for cheap and old graphics cards.",
+  "links": [
+   {
+    "n": "GitHub",
+    "u": "https://github.com/ahtx"
+   },
+   {
+    "n": "amirhusain.com",
+    "u": "https://amirhusain.com"
+   }
+  ],
+  "seen": "2026-12-28",
+  "img": "img/hero/amir-husain.webp",
+  "credit": "Fr-210-O, CC0, via Wikimedia Commons, cropped"
+ },
+ {
+  "h": "thomas-wolf",
+  "n": "Thomas Wolf",
+  "about": "First named author of Transformers, the open library most open language models are loaded and run with.",
+  "links": [
+   {
+    "n": "GitHub",
+    "u": "https://github.com/huggingface/transformers"
+   }
+  ],
+  "seen": "2026-12-28",
+  "img": "img/hero/thomas-wolf.webp",
+  "credit": "Slush, CC BY 3.0, via Wikimedia Commons, cropped"
+ },
+ {
+  "h": "limor-fried",
+  "n": "Limor Fried",
+  "about": "Wrote Adafruit GFX and many more open libraries and board designs that let anyone build their own electronics.",
+  "links": [
+   {
+    "n": "GitHub",
+    "u": "https://github.com/adafruit/Adafruit-GFX-Library"
+   }
+  ],
+  "seen": "2026-12-28",
+  "img": "img/hero/limor-fried.webp",
+  "credit": "Max Morse for TechCrunch, CC BY 2.0, via Wikimedia Commons, cropped"
+ },
+ {
+  "h": "massimo-banzi",
+  "n": "Massimo Banzi",
+  "about": "One of the four people of the Arduino team, whose open boards and software put a controller in reach of anyone.",
+  "links": [
+   {
+    "n": "GitHub",
+    "u": "https://github.com/arduino/Arduino"
+   }
+  ],
+  "seen": "2026-12-28",
+  "img": "img/hero/massimo-banzi.webp",
+  "credit": "David Cuartielles, CC BY-SA 2.0, via Wikimedia Commons, cropped"
+ },
+ {
+  "h": "linus-torvalds",
+  "n": "Linus Torvalds",
+  "about": "Started Linux and still maintains it. It is the open system that nearly every sovereign machine runs on.",
+  "links": [
+   {
+    "n": "GitHub",
+    "u": "https://github.com/torvalds/linux"
+   }
+  ],
+  "seen": "2026-12-28",
+  "img": "img/hero/linus-torvalds.webp",
+  "credit": "Krd and Von Sprat, CC BY-SA 4.0, via Wikimedia Commons, cropped"
+ },
+ {
+  "h": "guido-van-rossum",
+  "n": "Guido van Rossum",
+  "about": "Created Python, the open language that most open AI work is written in.",
+  "links": [
+   {
+    "n": "GitHub",
+    "u": "https://github.com/python/cpython"
+   }
+  ],
+  "seen": "2026-12-28",
+  "img": "img/hero/guido-van-rossum.webp",
+  "credit": "Daniel Stroud, CC BY-SA 4.0, via Wikimedia Commons, cropped"
+ },
+ {
+  "h": "daniel-stenberg",
+  "n": "Daniel Stenberg",
+  "about": "Wrote curl and has kept it open for decades. It moves data for almost every connected machine.",
+  "links": [
+   {
+    "n": "GitHub",
+    "u": "https://github.com/curl/curl"
+   }
+  ],
+  "seen": "2026-12-28",
+  "img": "img/hero/daniel-stenberg.webp",
+  "credit": "Daniel Stenberg, CC BY 4.0, via Wikimedia Commons, cropped"
+ },
+ {
+  "h": "jeremy-howard",
+  "n": "Jeremy Howard",
+  "about": "Wrote the open fastai course book with Sylvain Gugger, which teaches deep learning to people who only know how to code.",
+  "links": [
+   {
+    "n": "GitHub",
+    "u": "https://github.com/fastai/fastbook"
+   }
+  ],
+  "seen": "2026-12-28",
+  "img": "img/hero/jeremy-howard.webp",
+  "credit": "Hr0207, CC0, via Wikimedia Commons, cropped"
+ },
+ {
+  "h": "francois-chollet",
+  "n": "François Chollet",
+  "about": "Created Keras, an open library that made building and training neural networks simple to read and write.",
+  "links": [
+   {
+    "n": "GitHub",
+    "u": "https://github.com/keras-team/keras"
+   }
+  ],
+  "seen": "2026-12-28",
+  "img": "img/hero/francois-chollet.webp",
+  "credit": "Kaicarver, CC BY-SA 4.0, via Wikimedia Commons, cropped"
+ },
+ {
+  "h": "georgi-gerganov",
+  "n": "Georgi Gerganov",
+  "about": "Wrote llama.cpp, the engine that runs open language models on a wide range of ordinary hardware, from laptops to servers.",
+  "links": [
+   {
+    "n": "GitHub",
+    "u": "https://github.com/ggerganov"
+   }
+  ],
+  "seen": "2026-12-28"
+ },
+ {
+  "h": "ettore-di-giacinto",
+  "n": "Ettore Di Giacinto",
+  "about": "Created LocalAI, which runs open models for chat, images and speech on your own machines.",
+  "links": [
+   {
+    "n": "GitHub",
+    "u": "https://github.com/mudler"
+   }
+  ],
+  "seen": "2026-12-28"
+ },
+ {
+  "h": "andrei-betlen",
+  "n": "Andrei Betlen",
+  "about": "Wrote llama-cpp-python, the Python bindings for llama.cpp.",
+  "links": [
+   {
+    "n": "GitHub",
+    "u": "https://github.com/abetlen"
+   }
+  ],
+  "seen": "2026-12-28"
+ },
+ {
+  "h": "phil-wang",
+  "n": "Phil Wang",
+  "about": "Writes open implementations of new research, such as vit-pytorch for the Vision Transformer.",
+  "links": [
+   {
+    "n": "GitHub",
+    "u": "https://github.com/lucidrains"
+   }
+  ],
+  "seen": "2026-12-28"
+ }
+]
