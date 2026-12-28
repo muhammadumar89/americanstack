@@ -69,7 +69,7 @@ function build(s0){RAW=s0;const now=nowT(),s=Object.assign({},s0,{posts:s0.posts
   objects()}
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
-const getstate=ask=>getj(()=>STATIC?(ask?fetch('./state.json',{cache:'no-cache'}) /* Home asks the site itself, not the browser's ten minute copy, and not the copy named by this build (publish_stack.py names only the plain fetch) */:fetch('state.json?v=e8fd8433ab')):fetch(API+'/api/state',{credentials:'include'}));
+const getstate=ask=>getj(()=>STATIC?(ask?fetch('./state.json',{cache:'no-cache'}) /* Home asks the site itself, not the browser's ten minute copy, and not the copy named by this build (publish_stack.py names only the plain fetch) */:fetch('state.json?v=f581015b4d')):fetch(API+'/api/state',{credentials:'include'}));
 async function sync(quiet,got){try{const c=STATIC?(CLOCK||clock()):0;CLOCK=null;const s=await (got||getstate());await c;build(s);if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 const IMP={};   // post id -> its impact on the world, judged without knowing who posted it
@@ -197,7 +197,7 @@ const SITE={'huggingface.co':'Hugging Face','github.com':'GitHub','gitlab.com':'
 const host=u=>{try{return SITE[new URL(u).hostname]||''}catch(e){return''}};
 // Other people's work goes out under their own name, with a link to where they shared it. They have no account here.
 const from=o=>{const s=o.src||{n:o.on[0].by,u:o.on[0].u};return`\n<small class="via">${o.hero?'<span class="cel">Shared by the community</span> \u00b7 ':''}${o.src?'As shared by':'Open work by'} <a href="${E(s.u)}" target="_blank" rel="noopener">${E(s.n)}</a>${host(s.u)?' on '+host(s.u):''}</small>`};
-const olnk=o=>`\n\nBuilt on open work:\n${o.on.map(x=>`<a href="${E(x.u)}" target="_blank" rel="noopener">${E(x.n)}</a> by ${E(x.by)}${x.lic?' \u00b7 '+E(x.lic):''}`).join('\n')}${o.who&&o.who.length?'\nPeople behind it: '+o.who.map(x=>`<a href="${E(x.u)}" target="_blank" rel="noopener">${E(x.n)}</a>`).join(', '):''}${from(o)}`;
+const olnk=o=>`\n\nBuilt on open work:\n${o.on.map(x=>`<a href="${E(x.u)}" target="_blank" rel="noopener">${E(x.n)}</a> by ${E(x.by)}${x.lic?' \u00b7 '+E(x.lic):''}`).join('\n')}${o.who&&o.who.length?'\nPeople behind it: '+o.who.map(x=>`<a href="${E(x.u)}" target="_blank" rel="noopener">${E(x.n)}</a>`).join(', '):''}${o.path?`\n<a class="ap" href="/path/${E(o.id)}" target="_blank" title="Steps your own agent can follow to build this idea">Agent path</a>`:''}${from(o)}`;
 const vlnk=v=>(v.title?`\n<small class="via">Video: ${E(v.title)}</small>`:'')+(v.link?`\n\n<a href="${E(v.link)}" target="_blank" rel="noopener">${E(v.link.replace(/^https:\/\/|\/$/g,''))}</a>`:'');
 const lnk=p=>p.v?vlnk(p.v):p.o?olnk(p.o):p.d?`\n\nThe end-to-end architecture is open. Own it and build on top of it:\n<a href="https://codeatoms.ai/${E(p.d.id)}/" target="_blank" rel="noopener">codeatoms.ai/${E(p.d.id)}</a>`:'';
 const feed=(l,empty)=>{if(!l.length)return empty;const k=lkey(),n=MO?LEN[k]||PAGE:l.length;REST=l.length>n?{k,l,n}:null;return l.slice(0,n).map(cell).join('')+(REST?'<div id="more" aria-hidden="true"></div>':'')};
@@ -523,9 +523,9 @@ function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowe
   /* Everything is asked for at the same time: one after another took seven trips to the server before the first idea. */
   if(STATIC)firstclock();
   const opt=f=>getj(f).catch(()=>[]),fill=(o,k)=>l=>l.forEach(x=>o[k(x)]=x),state=STATIC||API?getstate():null;if(state)state.catch(()=>0);
-  await Promise.all([getj(()=>fetch('ideas.json?v=e8fd8433ab')).then(l=>{D=l;fill(IDEAS,x=>x.id)(l)}),
-    opt(()=>fetch('open.json?v=e8fd8433ab')).then(fill(OPEN,x=>'open:'+x.id)),opt(()=>fetch('heroes.json?v=e8fd8433ab')).then(fill(HERO,x=>x.h)),
-    opt(()=>fetch('videos.json?v=e8fd8433ab')).then(fill(VID,x=>'video:'+x.id)),opt(()=>fetch('impact.json?v=e8fd8433ab')).then(fill(IMP,x=>x.id))]);   // impact/impact.py
+  await Promise.all([getj(()=>fetch('ideas.json?v=f581015b4d')).then(l=>{D=l;fill(IDEAS,x=>x.id)(l)}),
+    opt(()=>fetch('open.json?v=f581015b4d')).then(fill(OPEN,x=>'open:'+x.id)),opt(()=>fetch('heroes.json?v=f581015b4d')).then(fill(HERO,x=>x.h)),
+    opt(()=>fetch('videos.json?v=f581015b4d')).then(fill(VID,x=>'video:'+x.id)),opt(()=>fetch('impact.json?v=f581015b4d')).then(fill(IMP,x=>x.id))]);   // impact/impact.py
   LIVE=STATIC||!!API||location.protocol.startsWith('http')&&await fetch('/api/health').then(r=>r.ok&&r.headers.get('content-type').includes('json')).catch(()=>false);
   if(LIVE){if(!await sync(1,state))throw 0;
     const f=new URLSearchParams(location.search).get('signin');if(f){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast({declined:'You chose not to sign in.',expired:'That sign in took too long. Please try again.',suspended:'This account is suspended.'}[f]||'Sign in did not work. Please try again.'),300)}}
