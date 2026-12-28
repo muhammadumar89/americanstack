@@ -44,6 +44,10 @@ thomas-wolf.html
 uaestack.html
 umar.html
 warehousing.html
+i/open-openplc-workshop-line-control.html
+i/open-valhalla-coop-delivery-routes.html
+i/open-chirpstack-town-meter-network.html
+i/open-openmrs-district-clinic-records.html
 i/open-farmbot-school-seed-bed.html
 i/open-open-meteo-port-wind-desk.html
 i/open-px4-track-patrol-drone.html
