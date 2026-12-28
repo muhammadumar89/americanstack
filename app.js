@@ -26,7 +26,7 @@ async function api(method,path,body){
   return j}
 /* The queue (Umar, 28 Dec 2026): a post with a time still to come waits. It is drawn only once its time has come, and
    "new posts" counts real posts since this visitor's last visit, never a made up number. */
-let RAW=null,SHOWN=0,NEWN=0,OFF=0;const KEYV='tof.visit';
+let REVIEW=null,RAW=null,SHOWN=0,NEWN=0,OFF=0;const KEYV='tof.visit';
 /* One clock for everyone: the time comes from the site's own answer, not from the visitor's device, so a device set
    ahead does not bring a post out early, and refreshing never does. Without that answer the device clock is used. */
 const nowT=()=>Date.now()+OFF;
@@ -38,11 +38,11 @@ function build(s0){RAW=s0;const now=nowT(),s=Object.assign({},s0,{posts:s0.posts
   st=Object.assign({},DEF,{d:st.d,me:m?m.h:null,admin:!!(m&&m.admin),fol:m?m.fol:[],like:m?m.like:[],bm:m?m.bm:[],hide:m?m.hide:[],mute:m?m.mute:[],rp:m?m.rp.map(r=>({id:r.id,ts:Date.parse(r.at)})):[],posts:[],co:[],acct:null});
   SEED=[];s.posts.forEach(p=>{const x=p.design&&IDEAS[p.design];
     if(x){if(x.clip)SEED.push({id:p.id,by:p.by,text:p.text,date:p.at.slice(0,10),fig:x.fig,clip:x.clip,d:x,...impact(p.design,p.text),likes:p.likes,reposts:p.reposts})}
-    else if(!p.design||OPEN[p.design]||VID[p.design])st.posts.push({id:p.id,by:p.by,text:p.text,ts:Date.parse(p.at),re:p.re||undefined,q:p.q||undefined,likes:p.likes,reposts:p.reposts,ag:p.agent||undefined,o:p.design?OPEN[p.design]:undefined,v:p.design?VID[p.design]:undefined,...impact(p.design,p.text)})});
+    else if(!p.design||OPEN[p.design]||VID[p.design])st.posts.push({id:p.id,by:p.by,text:p.text,ts:Date.parse(p.at),re:p.re||undefined,q:p.q||undefined,likes:p.likes,reposts:p.reposts,ag:p.agent||undefined,held:p.held||undefined,o:p.design?OPEN[p.design]:undefined,v:p.design?VID[p.design]:undefined,...impact(p.design,p.text)})});
   objects()}
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
-async function sync(quiet){try{if(STATIC)await clock();const r=await (STATIC?fetch('state.json?v=0bc3297be7'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
+async function sync(quiet){try{if(STATIC)await clock();const r=await (STATIC?fetch('state.json?v=a91e188f39'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 const IMP={};   // post id -> its impact on the world, judged without knowing who posted it
 const impact=(id,text)=>{const r=IMP[id];return r&&r.text===String(text).slice(0,280)?{imp:r.imp,why:r.why}:{}};   // a reworded post has no score until it is judged again
@@ -128,7 +128,7 @@ function vid(p){const v=p.v,s=`<img src="${E(vpic(v))}" alt="" loading="lazy"><s
 function media(p){if(p.v)return vid(p);const s=pic(p);if(!s)return'';const id=E(p.id);
   if(!p.d)return`<button class="md${p.img?' up':''}" data-a="zoom" data-id="${id}" aria-label="Open the picture"><img src="${s}" alt="${p.arch?'Reference architecture':'Picture'}" loading="lazy"></button>`;
   return`<div class="md" data-a="zoom" data-id="${id}" role="button" tabindex="0" aria-label="Open">${p.clip?`<video src="clip/${p.fig}.mp4" poster="${s}" muted loop playsinline preload="none" aria-label="Simulation of ${E(p.d.t)}"></video><span class="dur">0:12</span>`:`<img src="${s}" alt="${E(p.d.t)}" loading="lazy">`}</div>`}
-function head(p,a){return`<div class="hd"><a class="nm" href="#u-${E(a.h)}">${E(a.n)}</a>${affb(a)}${a.hero?'':`<a class="h" href="#u-${E(a.h)}">@${E(a.h)}</a>`}<span class="t">· ${when(p)}</span>${p.ag?'<span class="tag" title="Shared by this person\u2019s own agent">Agent</span>':BOT[a.h]?'<span class="tag" title="Shared by an AI agent run by American Stack">Agent</span>':''}${p.o&&!a.hero&&!STACK[a.h]&&!BOT[a.h]?'<span class="tag" title="Shared by a Code Atoms community channel">Community</span>':''}<button class="mo" data-a="pmenu" data-id="${E(p.id)}" aria-label="More">${ic('dots')}</button></div>`}
+function head(p,a){return`<div class="hd"><a class="nm" href="#u-${E(a.h)}">${E(a.n)}</a>${affb(a)}${a.hero?'':`<a class="h" href="#u-${E(a.h)}">@${E(a.h)}</a>`}<span class="t">· ${when(p)}</span>${p.ag?'<span class="tag" title="Shared by this person\u2019s own agent">Agent</span>':BOT[a.h]?'<span class="tag" title="Shared by an AI agent run by American Stack">Agent</span>':''}${p.o&&!a.hero&&!STACK[a.h]&&!BOT[a.h]?'<span class="tag" title="Shared by a Code Atoms community channel">Community</span>':''}${p.held?'<span class="tag" title="Only you and the team can see this post until it has been looked at">Waiting for review</span>':''}<button class="mo" data-a="pmenu" data-id="${E(p.id)}" aria-label="More">${ic('dots')}</button></div>`}
 function quote(id){const p=post(id);if(!p)return'';const a=acc(p.by);return`<a class="q" href="#i-${E(p.id)}"><div class="in"><div class="hd">${av(a,'s20')}<span class="nm">${E(a.n)}</span>${affb(a)}<span class="h">@${E(a.h)}</span><span class="t">· ${when(p)}</span></div><div class="tx">${E(p.text)}</div></div>${pic(p)?`<div class="md"><img src="${pic(p)}" alt="" loading="lazy"></div>`:''}</a>`}
 const num=n=>n?`<span>${n}</span>`:'<span></span>';
 function acts(p){const id=E(p.id),lk=st.like.includes(p.id),bm=st.bm.includes(p.id),rp=st.rp.some(r=>r.id===p.id);
@@ -210,6 +210,11 @@ notifications(){if(!me())return bar('Notifications')+empty('Join to get notifica
   const l=notes();st.seen=l.length?ts(l[0]):st.seen;save();
   const b=tab.noti==='all'?(l.map(p=>{const a=acc(p.by);return`<article class="cell nt" data-go="i-${E(p.id)}"><i>${ic('bell',1)}</i><div class="g2">${av(a,'s32')}<p>New idea from <b>${E(a.n)}</b> <span class="mut">· ${when(p)}</span></p><div class="tx">${E(p.text)}</div></div></article>`}).join('')||empty('Nothing to see here yet','Follow channels and people. New ideas from them show up here.','<a class="bk" href="#explore">Find channels</a>')):empty('Nothing to see here yet','When someone mentions you, you\u2019ll find it here.');
   return`<div class="top"><div class="bar"><h1>Notifications</h1></div>${tabsH('noti',[['all','All'],['men','Mentions']])}</div>${b}`},
+review(){if(!st.admin)return bar('Review')+empty('Only for the team','This page is for the people who look after the platform.');
+  if(!REVIEW){api('GET','/api/admin/review').then(j=>{REVIEW=j?j.posts:[];if(route()[0]==='review')draw()});return bar('Review')+empty('Loading','')}
+  const WHY={links:'Waiting: links',words:'Waiting: a word on the list',reports:'Waiting: reported by several people'},R={spam:'spam',abuse:'abuse',false:'false or misleading',other:'something else'};
+  return bar('Review',REVIEW.length+' to look at')+(REVIEW.length?REVIEW.map(p=>{const a=acc(p.by)||{h:p.by,n:p.by},n=Object.entries(p.reports||{}).map(([k,v])=>v+' '+(R[k]||k)).join(', ');
+    return`<article class="cell rv"><div><div class="hd"><a class="nm" href="#u-${E(a.h)}">${E(a.n)}</a><a class="h" href="#u-${E(a.h)}">@${E(a.h)}</a></div><p class="tx">${E(p.text)}</p><p class="mut">${E([WHY[p.held],n&&'Reports: '+n].filter(Boolean).join(' \u00b7 '))}</p><div class="rvb"><button class="bk" data-a="release" data-id="${E(p.id)}">Let it through</button><button class="bw" data-a="remove" data-id="${E(p.id)}">Remove the post</button><button class="bw" data-a="suspend" data-v="${E(p.by)}">Suspend @${E(p.by)}</button></div></div></article>`}).join(''):empty('Nothing to review','Posts that wait and posts people report will show here.'))},
 bookmarks(){return bar('Bookmarks',me()?'@'+st.me:'')+feed(st.bm.map(post).filter(Boolean).map(p=>({p})),empty('Save ideas for later','Bookmark ideas to easily find them again in the future.'))},
 companies(){const mine=st.co.map(c=>c.h);
   return bar('Companies')+`<div class="sec">Build your company in the open</div><p style="padding:0 16px 12px" class="mut">A company page gets a square picture, and its people carry its badge next to their name.</p><div style="padding:0 16px 16px">${LIVE?'<span class="mut">Company pages open soon. Your company name already shows on your profile.</span>':'<button class="bk" data-a="co">Create a company page</button>'}</div><div class="cell"></div>${mine.length?`<div class="sec">Your pages</div>${mine.map(h=>person(h,1)).join('')}<div class="cell"></div>`:''}<div class="sec">Companies</div>${['codeatoms',...Object.keys(STACK)].map(h=>person(h,1)).join('')}`},
@@ -225,7 +230,7 @@ const unread=()=>notes().filter(p=>ts(p)>st.seen).length;
 /* chrome */
 /* Clean addresses (Umar, 28 Dec 2026): /home, /<name>, /i/<post>, like X. Inside, a place is still a key such as u-rail.
    Old links with a hashtag (/#u-rail) keep working: they are turned into the clean address on arrival. */
-const VIEWS=['home','explore','notifications','bookmarks','companies','platform','search'];
+const VIEWS=['home','explore','notifications','bookmarks','companies','platform','search','review'];
 const key2path=k=>{k=k||'home';const i=k.indexOf('-'),v=i>0?k.slice(0,i):k,a=i>0?k.slice(i+1):'';return v==='u'?'/'+a:v==='i'?'/i/'+a:'/'+k};
 const path2key=p=>{try{p=decodeURIComponent(p)}catch(e){}const s=p.replace(/\.html$/,'').split('/').filter(Boolean);if(!s.length||s[0]==='index')return'home';
   return s[0]==='i'&&s[1]?'i-'+s[1]:VIEWS.includes(s[0])?s[0]:'u-'+s[0]};
@@ -237,7 +242,7 @@ const rkey=()=>CLEAN?RK:(location.hash.slice(1)||'home');
 function goto(k){if(!CLEAN){location.hash=k;return}if(k===RK)return;RK=k;history.pushState(null,'',key2path(k));scrollTo(0,0);onroute()}
 function route(){const h=rkey();const i=h.indexOf('-');const v=i>0?h.slice(0,i):h,arg=i>0?decodeURIComponent(h.slice(i+1)):'';return V[v]?[v,arg]:h==='search'?['explore','']:['home','']}
 function nav(){const[v,arg]=route(),m=me(),n=unread();
-  const items=[['home','Home','home'],['explore','Explore','search']].concat(m?[['notifications','Notifications','bell'],['bookmarks','Bookmarks','bookmark']]:[],[['companies','Companies','building']],m?[['u-'+st.me,'Profile','user']]:[]);
+  const items=[['home','Home','home'],['explore','Explore','search']].concat(m?[['notifications','Notifications','bell'],['bookmarks','Bookmarks','bookmark']]:[],[['companies','Companies','building']],m?[['u-'+st.me,'Profile','user']]:[],st.admin?[['review','Review','sad']]:[]);
   const on=k=>k===v||(k==='u-'+st.me&&v==='u'&&arg===st.me);
   $('#nav').innerHTML=`<div><a class="logo brand" href="#home" aria-label="American Stack" title="American Stack">${LOGO}<b>American Stack</b></a><nav aria-label="Main">${items.map(([k,l,i])=>`<a class="ni${on(k)?' on':''}" href="#${k}" aria-label="${l}"><span>${ic(i,on(k)&&i!=='search')}${k==='notifications'&&n&&v!=='notifications'?`<span class="dot">${n}</span>`:''}<b>${l}</b></span></a>`).join('')}<a class="ni" href="/overview/" aria-label="Overview of American Stack" title="Overview of American Stack"><span>${ic('globe')}<b>Overview</b></span></a><a class="ni" href="https://codeatoms.ai/" aria-label="Code Atoms website" title="The Code Atoms website"><span>${ic('globe')}<b>Code Atoms</b></span></a><a class="ni" href="about-us/" aria-label="About us"><span>${ic('user')}<b>About us</b></span></a><button class="ni" data-a="moremenu" aria-label="More"><span>${ic('more')}<b>More</b></span></button></nav>${m?`<button class="post-b" data-a="compose" aria-label="Post">${ic('pen')}<em style="font-style:normal">Post</em></button><button class="acct" data-a="acctmenu" aria-label="Account">${av(m)}<span class="g"><b>${E(m.n)}</b><span>@${E(m.h)}</span></span>${ic('dots')}</button>`:`<button class="post-b" data-a="join" aria-label="Join">${ic('plus')}<em style="font-style:normal">Join</em></button>`}</div>`;
   $('#bot').innerHTML=[['home','home'],['explore','search']].concat(m?[['notifications','bell'],['bookmarks','bookmark']]:[['companies','building']]).map(([k,i])=>`<a href="#${k}" class="${k===v?'on':''}" aria-label="${k}">${ic(i,k===v&&i!=='search')}${k==='notifications'&&n&&v!=='notifications'?`<span class="dot">${n}</span>`:''}</a>`).join('')}
@@ -306,7 +311,12 @@ hide(el){st.hide.push(el.dataset.id);send('POST',`/api/posts/${el.dataset.id}/hi
 mutea(el){st.mute.push(el.dataset.h);send('POST',`/api/accounts/${el.dataset.h}/mute`);save();closeAll();draw(1);toast(`@${el.dataset.h} has been muted`,{k:'mute',v:el.dataset.h})},
 undo(){if(!LAST)return;const l=st[LAST.k],i=l.indexOf(LAST.v);if(i>=0)l.splice(i,1);send('DELETE',LAST.k==='hide'?`/api/posts/${LAST.v}/hide`:`/api/accounts/${LAST.v}/mute`);save();$('.toast').remove();draw(1)},
 del(el){const id=el.dataset.id;send('DELETE',`/api/posts/${id}`);st.posts=st.posts.filter(p=>p.id!==id&&p.re!==id);['like','bm'].forEach(k=>st[k]=st[k].filter(x=>x!==id));st.rp=st.rp.filter(r=>r.id!==id);save();closeAll();if(route()[1]===id)goto('home');else draw(1);toast('Your post was deleted')},
-report(el){send('POST',`/api/posts/${el.dataset.id}/report`);closeAll();toast('Thanks. We\u2019ll take a look.')},
+report(el){const id=E(el.dataset.id);dialog(`<div class="bar"><button class="rb" data-a="close" data-x="1" aria-label="Close">${ic('close')}</button><h1>Report this post</h1></div><div class="body"><p class="mut">What is wrong with it? Only our team sees your report.</p><div class="rep">${[['spam','Spam or advertising'],['abuse','Abuse, hate or threats'],['false','False or misleading'],['other','Something else']].map(o=>`<button data-a="reportsend" data-id="${id}" data-v="${o[0]}">${o[1]}</button>`).join('')}</div></div>`)},
+reportsend(el){send('POST',`/api/posts/${el.dataset.id}/report`,{reason:el.dataset.v});closeAll();toast('Thanks. We\u2019ll take a look.')},
+/* The owner's review queue: posts that wait, and posts people reported. Release lets one through for good. */
+async release(el){if(await api('POST',`/api/admin/posts/${el.dataset.id}/release`)){REVIEW=null;await sync(1);draw()}},
+async remove(el){if(await api('DELETE',`/api/posts/${el.dataset.id}`)){REVIEW=null;await sync(1);draw()}},
+async suspend(el){if(await api('POST',`/api/admin/suspend/${el.dataset.v}`)){REVIEW=null;await sync(1);draw();toast('@'+el.dataset.v+' is suspended')}},
 paper(el){const p=post(el.dataset.id);closeAll();window.open(`https://codeatoms.ai/${p.d.id}/`,'_blank','noopener')},
 play(el){const v=post(el.dataset.id).v,f=document.createElement('iframe');f.className=el.className;f.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.yt)}?autoplay=1&rel=0&playsinline=1`;f.title=v.title||'Video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';el.replaceWith(f);f.focus()},
 zoom(el,ev,arc){const p=post(el.dataset.id);A.unzoom();const d=document.createElement('div');d.className='lb';d.dataset.a='unzoom';const two=p.d&&1;
@@ -387,11 +397,11 @@ if(CLEAN){new MutationObserver(m=>m.forEach(x=>x.addedNodes.forEach(n=>{if(n.nod
 function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowerCase())).forEach(n=>c[n]=(c[n]||0)+1));
   OBJ=Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);if(!st.seen&&SEED.length)st.seen=Math.max(...SEED.map(ts))-7*864e5}
 (async()=>{try{
-  D=await (await fetch('ideas.json?v=0bc3297be7')).json();D.forEach(x=>IDEAS[x.id]=x);
-  (await fetch('open.json?v=0bc3297be7').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
-  (await fetch('heroes.json?v=0bc3297be7').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>HERO[x.h]=x);
-  (await fetch('videos.json?v=0bc3297be7').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>VID['video:'+x.id]=x);
-  (await fetch('impact.json?v=0bc3297be7').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>IMP[x.id]=x);   // impact/impact.py
+  D=await (await fetch('ideas.json?v=a91e188f39')).json();D.forEach(x=>IDEAS[x.id]=x);
+  (await fetch('open.json?v=a91e188f39').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
+  (await fetch('heroes.json?v=a91e188f39').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>HERO[x.h]=x);
+  (await fetch('videos.json?v=a91e188f39').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>VID['video:'+x.id]=x);
+  (await fetch('impact.json?v=a91e188f39').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>IMP[x.id]=x);   // impact/impact.py
   LIVE=STATIC||!!API||location.protocol.startsWith('http')&&await fetch('/api/health').then(r=>r.ok&&r.headers.get('content-type').includes('json')).catch(()=>false);
   if(LIVE){if(!await sync(1))throw 0;
     const f=new URLSearchParams(location.search).get('signin');if(f){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast({declined:'You chose not to sign in.',expired:'That sign in took too long. Please try again.',suspended:'This account is suspended.'}[f]||'Sign in did not work. Please try again.'),300)}}
