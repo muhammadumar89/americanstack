@@ -33,7 +33,10 @@ const nowT=()=>Date.now()+OFF;
 async function clock(){try{const r=await fetch('?clock='+Date.now(),{method:'HEAD',cache:'no-store'}),d=Date.parse(r.headers.get('date')||'');if(d){const o=d-Date.now();OFF=Math.abs(o)>90000?o:0}}catch(e){}}
 const dueN=()=>RAW?RAW.posts.filter(p=>Date.parse(p.at)<=nowT()).length:0;
 function build(s0){RAW=s0;const now=nowT(),s=Object.assign({},s0,{posts:s0.posts.filter(p=>Date.parse(p.at)<=now)});SHOWN=s.posts.length;
-  if(!build.once){build.once=1;let v=0;try{v=+localStorage.getItem(KEYV)||0}catch(e){}NEWN=v?s.posts.filter(p=>!p.re&&Date.parse(p.at)>v).length:0;try{localStorage.setItem(KEYV,now)}catch(e){}}
+  if(!build.once){build.once=1;/* A visit lasts until half an hour passes without the page: a refresh inside a visit must not wipe the count
+     (Umar, 28 Dec 2026: he refreshed and never saw "new posts"). The mark moves when the visitor presses the bar. */
+    let v=0,l=0;try{v=+localStorage.getItem(KEYV)||0;l=+localStorage.getItem(KEYV+'.at')||v;if(v&&now-l>18e5){v=l;localStorage.setItem(KEYV,v)}if(!v)localStorage.setItem(KEYV,now);localStorage.setItem(KEYV+'.at',now)}catch(e){}
+    NEWN=v?s.posts.filter(p=>!p.re&&Date.parse(p.at)>v).length:0}
   SIGNIN=!!s.signin;AGENTS=!!s.agents;ACCTS={};s.accounts.forEach(a=>ACCTS[a.h]=a);const m=s.me;try{m?localStorage.setItem('tof.in','1'):localStorage.removeItem('tof.in')}catch(e){}
   st=Object.assign({},DEF,{d:st.d,me:m?m.h:null,admin:!!(m&&m.admin),fol:m?m.fol:[],like:m?m.like:[],build:m&&m.build?m.build:[],bm:m?m.bm:[],hide:m?m.hide:[],mute:m?m.mute:[],rp:m?m.rp.map(r=>({id:r.id,ts:Date.parse(r.at)})):[],posts:[],co:[],acct:null});
   SEED=[];s.posts.forEach(p=>{const x=p.design&&IDEAS[p.design];
@@ -42,7 +45,7 @@ function build(s0){RAW=s0;const now=nowT(),s=Object.assign({},s0,{posts:s0.posts
   objects()}
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
-async function sync(quiet){try{if(STATIC)await clock();const r=await (STATIC?fetch('state.json?v=47667b0929'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
+async function sync(quiet){try{if(STATIC)await clock();const r=await (STATIC?fetch('state.json?v=b7d5a23f52'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 const IMP={};   // post id -> its impact on the world, judged without knowing who posted it
 const impact=(id,text)=>{const r=IMP[id];return r&&r.text===String(text).slice(0,280)?{imp:r.imp,why:r.why}:{}};   // a reworded post has no score until it is judged again
@@ -161,7 +164,7 @@ const trendCell=(x,i)=>`<button class="tr" data-a="q" data-k="${x.k}" data-v="${
 function mixed(){const t=trends(),o=OBJ.slice(0,3).map(x=>({k:'obj',v:x[0],m:'Shared object · Trending',t:'#'+tag(x[0]),n:x[1]})),c=countries();return[t[0],o[0],t[1],c[0],o[1],t[2],c[1],o[2],t[3],t[4]].filter(Boolean)}
 
 const waiting=()=>dueN()-SHOWN;
-const newbar=()=>{const w=waiting();return w>0?`<button class="newp" data-a="fresh">Show ${w} new ${w>1?'posts':'post'}</button>`:NEWN>0?`<div class="newp seen">${NEWN} new ${NEWN>1?'posts':'post'} since your last visit</div>`:''};
+const newbar=()=>{const w=waiting();return w>0?`<button class="newp" data-a="fresh">Show ${w} new ${w>1?'posts':'post'}</button>`:NEWN>0?`<button class="newp seen" data-a="fresh">${NEWN} new ${NEWN>1?'posts':'post'} since your last visit</button>`:''};
 setInterval(()=>{if(STATIC&&Math.random()<.1)clock();if(waiting()>0&&route()[0]==='home'&&!document.querySelector('.newp[data-a]')&&!document.querySelector('iframe.vid'))draw(1)},30000);
 /* views */
 const V={
@@ -274,7 +277,7 @@ function lineage(p){const from=p.q&&post(p.q),kids=builtOn(p.id);if(!from&&!kids
   return`<section class="lin"><h3>Lineage</h3>${from?row(from,'Grew from'):''}${kids.map(k=>row(k,'Grew into')).join('')}${!kids.length?`<p class="mut">Nothing has grown from this yet. <button class="blue" data-a="buildon" data-id="${E(p.id)}">Build on it</button></p>`:''}</section>`}
 function side(){const[v]=route(),m=me();
   const sug=['codeatoms',...live()].filter(h=>!st.fol.includes(h)).slice(0,3);
-  $('#side').innerHTML=`<div>${v==='explore'?'':`<div class="sr"><label>${ic('search')}<input id="sq" type="search" placeholder="Search" aria-label="Search"></label></div>`}<section class="box"><h2>American Stack</h2><p>Technologies of freedom: open ideas for sovereign AI in the physical world. Each one comes with its reference architecture.</p><button class="bk${m?'':' bb'}" data-a="${m?'compose':'join'}">${m?'Share your idea':'Join'}</button></section><section class="box"><h2>${BOXT}</h2>${seeking().slice(0,4).map(problemCell).join('')}<a class="more" href="#explore">Show more</a></section><section class="box"><h2>Build on this</h2>${grown().slice(0,3).map(grownCell).join('')}</section><div class="foot"><a href="about-us/">About us</a><a href="#platform">Platform</a><a href="https://codeatoms.ai/praxis/" target="_blank" rel="noopener">Praxis</a><a href="https://codeatoms.ai/infinity-founders/" target="_blank" rel="noopener">Infinity Founders</a><a href="https://codeatoms.ai/sovereign-ai-reference-architectures/" target="_blank" rel="noopener">Research</a><span>© 2026 Code Atoms</span></div></div>`}
+  $('#side').innerHTML=`<div>${v==='explore'?'':`<div class="sr"><label>${ic('search')}<input id="sq" type="search" placeholder="Search" aria-label="Search"></label></div>`}<section class="box"><h2>American Stack</h2><p>Technologies of freedom: open ideas for sovereign AI in the physical world. Each one comes with its reference architecture.</p><button class="bk${m?'':' bb'}" data-a="${m?'compose':'join'}">${m?'Share your idea':'Join'}</button></section><section class="box"><h2>${BOXT}</h2>${seeking().slice(0,4).map(problemCell).join('')}<a class="more" href="#explore">Show more</a></section><section class="box"><h2>Build on this</h2>${grown().slice(0,3).map(grownCell).join('')}</section><div class="foot"><a href="about-us/">About us</a><a href="rules/">Rules</a><a href="terms/">Terms</a><a href="privacy/">Privacy</a><a href="#platform">Platform</a><a href="https://codeatoms.ai/praxis/" target="_blank" rel="noopener">Praxis</a><a href="https://codeatoms.ai/infinity-founders/" target="_blank" rel="noopener">Infinity Founders</a><a href="https://codeatoms.ai/sovereign-ai-reference-architectures/" target="_blank" rel="noopener">Research</a><span>© 2026 Code Atoms</span></div></div>`}
 /* A press on a button redraws the page. While a video plays, only the buttons change, or the player would start over. */
 function playing(html){if(!$('#main iframe.vid'))return false;const t=document.createElement('div');t.innerHTML=html;
   const a=[...document.querySelectorAll('#main .acts')],b=[...t.querySelectorAll('.acts')],id=x=>x.querySelector('[data-id]').dataset.id;
@@ -339,7 +342,7 @@ play(el){const v=post(el.dataset.id).v,f=document.createElement('iframe');f.clas
 zoom(el,ev,arc){const p=post(el.dataset.id);A.unzoom();const d=document.createElement('div');d.className='lb';d.dataset.a='unzoom';const two=p.d&&1;
   d.innerHTML=`<button data-a="unzoom" aria-label="Close">${ic('close')}</button>${arc||!p.clip?`<img src="${arc?fig(p):pic(p)}" alt="${arc?'Reference architecture':''}">`:`<video src="clip/${p.fig}.mp4" poster="${pic(p)}" controls autoplay muted loop playsinline></video>`}${two?`<button class="sw" data-a="${arc?'zoom':'zoomarch'}" data-id="${E(p.id)}">${arc?(p.clip?'Simulation':'Picture'):'Architecture'}</button>`:''}`;document.body.appendChild(d);$('button',d).focus()},
 zoomarch(el,ev){A.zoom(el,ev,1)},
-fresh(){NEWN=0;build(RAW);scrollTo(0,0);draw()},
+fresh(){NEWN=0;try{localStorage.setItem(KEYV,nowT())}catch(e){}build(RAW);scrollTo(0,0);draw()},
 unzoom(el,ev){if(ev&&ev.target.closest('video,img'))return;const l=$('.lb');if(l)l.remove()},
 open(){if(innerWidth>=500&&me()){draft={t:'',arch:null,img:null,re:null,q:null};compose()}},
 compose(el){if(!need())return;draft={t:'',arch:null,img:null,re:null,q:null};compose();if(el.dataset.v==='praxis')A.praxis();if(el.dataset.v==='img')$('#file').click()},
@@ -380,7 +383,7 @@ async agentkeydel(el){if(await api('DELETE','/api/me/agent-keys/'+el.dataset.id)
 display(){dialog(`<div class="bar"><button class="rb" data-a="close" data-x="1" aria-label="Close">${ic('close')}</button><h1>Display</h1></div><div class="body"><p class="mut">Pick the background you like.</p><div class="opt">${[['light','Default','#fff','#0f1419'],['dim','Dim','#15202b','#f7f9f9'],['dark','Lights out','#000','#e7e9ea']].map(o=>`<button data-a="setd" data-v="${o[0]}" aria-pressed="${st.d===o[0]}" style="background:${o[2]};color:${o[3]}">${o[1]}</button>`).join('')}</div><button class="bk wide" data-a="close" data-x="1">Done</button></div>`)},
 setd(el){st.d=el.dataset.v;save();document.body.dataset.d=st.d;A.display()},
 reset(){closeAll();try{localStorage.removeItem(KEY)}catch(e){}st=JSON.parse(JSON.stringify(DEF));Q=null;goto('home');draw();toast('Back to the start')},
-drawer(){const m=me();const d=document.createElement('div');d.className='drawer';d.dataset.a='undrawer';d.innerHTML=`<div>${m?`<a class="me" href="#u-${E(m.h)}" style="display:block">${av(m)}<b>${E(m.n)}</b><span class="mut">@${E(m.h)}</span></a>`:'<div class="me"><b>American Stack</b></div>'}${[m&&['u-'+m.h,'user','Profile'],['companies','building','Companies'],m&&['bookmarks','bookmark','Bookmarks'],['/overview/','globe','Overview'],['https://codeatoms.ai/','globe','Code Atoms website'],['about-us/','user','About us']].filter(Boolean).map(x=>`<a class="li" href="${x[0].includes('/')?x[0]:'#'+x[0]}" style="font-size:20px;font-weight:700;gap:20px">${ic(x[1])}<span class="g" style="font-size:20px;line-height:24px">${x[2]}</span></a>`).join('')}<button class="li" data-a="display">${ic('moon')}<span class="g">Display</span></button>${m?`<button class="li" data-a="switch" data-v="">${ic('out')}<span class="g">Log out @${E(m.h)}</span></button>${st.me!=='umar'&&!LIVE?`<button class="li" data-a="switch" data-v="umar">${ic('user')}<span class="g">Switch to @umar</span></button>`:''}`:`<button class="li" data-a="join">${ic('plus')}<span class="g">Join</span></button>${LIVE?'':`<button class="li" data-a="switch" data-v="umar">${ic('user')}<span class="g">Switch to @umar</span></button>`}`}</div>`;document.body.appendChild(d)},
+drawer(){const m=me();const d=document.createElement('div');d.className='drawer';d.dataset.a='undrawer';d.innerHTML=`<div>${m?`<a class="me" href="#u-${E(m.h)}" style="display:block">${av(m)}<b>${E(m.n)}</b><span class="mut">@${E(m.h)}</span></a>`:'<div class="me"><b>American Stack</b></div>'}${[m&&['u-'+m.h,'user','Profile'],['companies','building','Companies'],m&&['bookmarks','bookmark','Bookmarks'],['/overview/','globe','Overview'],['https://codeatoms.ai/','globe','Code Atoms website'],['about-us/','user','About us'],['rules/','link','Rules, terms and privacy']].filter(Boolean).map(x=>`<a class="li" href="${x[0].includes('/')?x[0]:'#'+x[0]}" style="font-size:20px;font-weight:700;gap:20px">${ic(x[1])}<span class="g" style="font-size:20px;line-height:24px">${x[2]}</span></a>`).join('')}<button class="li" data-a="display">${ic('moon')}<span class="g">Display</span></button>${m?`<button class="li" data-a="switch" data-v="">${ic('out')}<span class="g">Log out @${E(m.h)}</span></button>${st.me!=='umar'&&!LIVE?`<button class="li" data-a="switch" data-v="umar">${ic('user')}<span class="g">Switch to @umar</span></button>`:''}`:`<button class="li" data-a="join">${ic('plus')}<span class="g">Join</span></button>${LIVE?'':`<button class="li" data-a="switch" data-v="umar">${ic('user')}<span class="g">Switch to @umar</span></button>`}`}</div>`;document.body.appendChild(d)},
 undrawer(el,ev){if(ev.target===el||ev.target.closest('a,button'))el.remove()}
 };
 function tog(l,id){const i=l.indexOf(id);i<0?l.unshift(id):l.splice(i,1);save();draw(1);return i<0}
@@ -414,11 +417,11 @@ if(CLEAN){new MutationObserver(m=>m.forEach(x=>x.addedNodes.forEach(n=>{if(n.nod
 function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowerCase())).forEach(n=>c[n]=(c[n]||0)+1));
   OBJ=Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);if(!st.seen&&SEED.length)st.seen=Math.max(...SEED.map(ts))-7*864e5}
 (async()=>{try{
-  D=await (await fetch('ideas.json?v=47667b0929')).json();D.forEach(x=>IDEAS[x.id]=x);
-  (await fetch('open.json?v=47667b0929').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
-  (await fetch('heroes.json?v=47667b0929').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>HERO[x.h]=x);
-  (await fetch('videos.json?v=47667b0929').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>VID['video:'+x.id]=x);
-  (await fetch('impact.json?v=47667b0929').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>IMP[x.id]=x);   // impact/impact.py
+  D=await (await fetch('ideas.json?v=b7d5a23f52')).json();D.forEach(x=>IDEAS[x.id]=x);
+  (await fetch('open.json?v=b7d5a23f52').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
+  (await fetch('heroes.json?v=b7d5a23f52').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>HERO[x.h]=x);
+  (await fetch('videos.json?v=b7d5a23f52').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>VID['video:'+x.id]=x);
+  (await fetch('impact.json?v=b7d5a23f52').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>IMP[x.id]=x);   // impact/impact.py
   LIVE=STATIC||!!API||location.protocol.startsWith('http')&&await fetch('/api/health').then(r=>r.ok&&r.headers.get('content-type').includes('json')).catch(()=>false);
   if(LIVE){if(!await sync(1))throw 0;
     const f=new URLSearchParams(location.search).get('signin');if(f){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast({declined:'You chose not to sign in.',expired:'That sign in took too long. Please try again.',suspended:'This account is suspended.'}[f]||'Sign in did not work. Please try again.'),300)}}
