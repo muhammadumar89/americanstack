@@ -11,18 +11,19 @@ const COLOGO='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns=
 const CH={energy:['Energy & Utilities','Power grids, water and gas. Ideas for the control room.'],oilgas:['Oil & Gas','Pipelines, terminals and plants.'],mining:['Mining','Pits, tunnels, tailings and haul fleets.'],rail:['Rail','Track, trains and dispatch.'],ports:['Ports & Maritime','Berths, vessels, cranes and gates.'],aviation:['Aviation','Hangars, engines and certified parts.'],manufacturing:['Manufacturing','Plants, machines and vehicles.'],heavy:['Heavy Industry','Steel, cement, fertilizer and construction.'],agriculture:['Agriculture','Water, crops and land, from field and space.'],supply:['Supply Chain','Freight, customs and cold chain.'],warehousing:['Warehousing','Robots, docks and stock.'],chips:['Semiconductors','Chip design and the fab.'],health:['Healthcare','Hospitals and imaging.']};
 const SAMPLES=[{n:'Flood gate control for a river authority',sec:'energy',src:['River gauges','Gate controllers','Weather feed','Duty log'],who:'The duty engineer',objs:['River reach','Gate','Gauge','Forecast','Work order'],t:'A river that opens its own gates only when a person says yes.'},{n:'Patrol drones for a solar farm',sec:'energy',src:['Drone fleet','Panel register','Inverter data'],who:'The site manager',objs:['Panel row','Inverter','Mission','Detection','Work order'],t:'Drones that find the dead panel and book the repair.'},{n:'Energy use in a desalination plant',sec:'heavy',src:['Plant historian','Power meters','Lab results'],who:'The shift lead',objs:['Pump','Membrane','Meter','Lab result','Setpoint'],t:'Clean water for less power, tuned on the plant\u2019s own server.'}];
 /* Freedom Marketplace (Umar, 28 Dec 2026): finished products built on open source stacks, unlike the
-   open ideas on the wall. None is a public download: each is behind approved access. Each card says plainly who can use the
+   open ideas on the wall. None is a public download. The words come from
+   each product's own page on codeatoms.ai, and the card links there. Each card says plainly who can use the
    tool today. No prices, no counts. A new tool is one more entry here. */
 const mkn=(x,y,w,t,c)=>`<rect x="${x}" y="${y}" width="${w}" height="26" rx="6" fill="${c||'#1d2733'}" stroke="#4b5b6b"/><text x="${x+w/2}" y="${y+17}" text-anchor="middle">${t}</text>`;
 const mkl=d=>`<path d="${d}" fill="none" stroke="#6b7c8d" stroke-width="1.5"/>`;
 const TOOLS=[
 {n:'Praxis',what:'Turns a real problem into a complete system design on open models: what to sense, where each model runs, what it costs and who approves each action.',make:'the full design for a mine, a port or a power grid, from one page of requirements.',open:'Free access',how:'For engineers. Each account is approved first.',go:[['Get free access','https://app.codeatoms.ai/signup'],['See how it works','https://codeatoms.ai/praxis/']],
  pic:'<g transform="translate(0 10)">'+mkl('M160 38v14M160 78v14M100 105H76M220 105h24')+mkn(95,12,130,'Your problem','#3563D9')+mkn(95,52,130,'System design')+mkn(100,92,120,'Architecture')+mkn(16,92,60,'Cost')+mkn(244,92,60,'People')+'</g>'},
-{n:'Hyper Ontology',what:'Bring any open weight model. Hyper Ontology gives it a living picture of your operation: its things, their links, their rules and the moves allowed.',make:'an operations platform for a plant or a port, run on a model you own.',open:'On request',how:'Not open to everyone. Access is approved first.',go:[['Ask for access','/contact/?start=Hyper%20Ontology%3A%20'],['See how it works','/hyper-ontology/']],
+{n:'Hyper Ontology',what:'The digital twin of your organization. Bring any open weight model, and it works from one living model of your operation: its data, logic, actions and rules.',make:'a living system from a reference architecture, over the systems you already run.',open:'Not public yet',how:'Coming later. For now, access is by request.',go:[['Ask for access','/contact/?start=Hyper%20Ontology%3A%20'],['See how it works','https://codeatoms.ai/hyper-ontology/']],
  pic:mkl('M160 75 62 33M160 75 258 33M160 75 62 117M160 75 258 117M62 46v58')+mkn(118,62,84,'Work order','#3563D9')+mkn(24,20,76,'Pump')+mkn(220,20,76,'Engineer')+mkn(24,104,76,'Sensor')+mkn(220,104,76,'Site')},
-{n:'Hyper Pragma',what:'Turns an open weight model into agents that work on your ontology. They act only through the rules you wrote, and a named person approves what matters.',make:'an agent that spots a fault, checks the records and opens the work order.',open:'On request',how:'Not open to everyone. Access is approved first.',go:[['Ask for access','/contact/?start=Hyper%20Pragma%3A%20'],['See how it works','/hyper-pragma/']],
+{n:'Hyper Pragma',what:'The AI layer on your ontology. Agents read what each record means, take governed actions inside your workflows and learn from every run.',make:'an agent that finds new faults, opens the work orders and skips the duplicates.',open:'Not public yet',how:'Coming later. For now, access is by request.',go:[['Ask for access','/contact/?start=Hyper%20Pragma%3A%20'],['See how it works','https://codeatoms.ai/hyper-pragma/']],
  pic:'<g transform="translate(0 -17)">'+mkl('M84 75h16M168 75h16M252 75h12M142 88v26h-88V88')+mkn(16,62,68,'Watch')+mkn(100,62,68,'Decide')+mkn(184,62,68,'Approve','#B3243A')+mkn(264,62,42,'Act')+'<text x="98" y="132" text-anchor="middle" fill="#9fb0c0">every run is graded</text></g>'},
-{n:'Hyper Engram',what:'Gives any open weight model a memory you own. What your agents learn is kept, compressed into principles and read again before the next run.',make:'agents that remember last night\u2019s mistake and do not repeat it.',open:'On request',how:'Not open to everyone. Access is approved first.',go:[['Ask for access','/contact/?start=Hyper%20Engram%3A%20'],['See how it works','/hyper-engram/']],
+{n:'Hyper Engram',what:'Trains sovereign AI models in their weights and in their memory, from every run of your operation. All of it stays inside your own walls.',make:'agents that start each run with what the last one learned.',open:'Not public yet',how:'Coming later. For now, access is by request.',go:[['Ask for access','/contact/?start=Hyper%20Engram%3A%20'],['See how it works','https://codeatoms.ai/hyper-engram/']],
  pic:[25,50,75,100,125].map(y=>mkl(`M34 ${y}C80 ${y} 90 75 118 75M202 75C230 75 240 ${y} 286 ${y}`)+`<circle cx="30" cy="${y}" r="5" fill="#9fb0c0"/><circle cx="290" cy="${y}" r="5" fill="#E5384F"/>`).join('')+mkn(118,62,84,'Memory','#3563D9')}];
 const KEY='tof-x-2';
 const DEF={me:'umar',acct:null,fol:['codeatoms'],like:[],build:[],bm:[],rp:[],posts:[],hide:[],mute:[],co:[],d:'light',seen:0};
@@ -59,7 +60,7 @@ function build(s0){RAW=s0;const now=nowT(),s=Object.assign({},s0,{posts:s0.posts
   objects()}
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
-async function sync(quiet){try{if(STATIC)await clock();const r=await (STATIC?fetch('state.json?v=eff5bcc327'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
+async function sync(quiet){try{if(STATIC)await clock();const r=await (STATIC?fetch('state.json?v=1f9f3abd5f'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 const IMP={};   // post id -> its impact on the world, judged without knowing who posted it
 const impact=(id,text)=>{const r=IMP[id];return r&&r.text===String(text).slice(0,280)?{imp:r.imp,why:r.why}:{}};   // a reworded post has no score until it is judged again
@@ -467,11 +468,11 @@ if(CLEAN){new MutationObserver(m=>m.forEach(x=>x.addedNodes.forEach(n=>{if(n.nod
 function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowerCase())).forEach(n=>c[n]=(c[n]||0)+1));
   OBJ=Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);if(!st.seen&&SEED.length)st.seen=Math.max(...SEED.map(ts))-7*864e5}
 (async()=>{try{
-  D=await (await fetch('ideas.json?v=eff5bcc327')).json();D.forEach(x=>IDEAS[x.id]=x);
-  (await fetch('open.json?v=eff5bcc327').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
-  (await fetch('heroes.json?v=eff5bcc327').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>HERO[x.h]=x);
-  (await fetch('videos.json?v=eff5bcc327').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>VID['video:'+x.id]=x);
-  (await fetch('impact.json?v=eff5bcc327').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>IMP[x.id]=x);   // impact/impact.py
+  D=await (await fetch('ideas.json?v=1f9f3abd5f')).json();D.forEach(x=>IDEAS[x.id]=x);
+  (await fetch('open.json?v=1f9f3abd5f').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
+  (await fetch('heroes.json?v=1f9f3abd5f').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>HERO[x.h]=x);
+  (await fetch('videos.json?v=1f9f3abd5f').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>VID['video:'+x.id]=x);
+  (await fetch('impact.json?v=1f9f3abd5f').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>IMP[x.id]=x);   // impact/impact.py
   LIVE=STATIC||!!API||location.protocol.startsWith('http')&&await fetch('/api/health').then(r=>r.ok&&r.headers.get('content-type').includes('json')).catch(()=>false);
   if(LIVE){if(!await sync(1))throw 0;
     const f=new URLSearchParams(location.search).get('signin');if(f){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast({declined:'You chose not to sign in.',expired:'That sign in took too long. Please try again.',suspended:'This account is suspended.'}[f]||'Sign in did not work. Please try again.'),300)}}
