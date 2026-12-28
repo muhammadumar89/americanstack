@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Phil Wang (@phil-wang) / American Stack</title>
 <meta name="tof-api" content="static">
+<link rel="preload" href="ideas.json?v=3d23a2c9a1" as="fetch" crossorigin><link rel="preload" href="state.json?v=3d23a2c9a1" as="fetch" crossorigin><link rel="preload" href="open.json?v=3d23a2c9a1" as="fetch" crossorigin><link rel="preload" href="impact.json?v=3d23a2c9a1" as="fetch" crossorigin><link rel="preload" href="heroes.json?v=3d23a2c9a1" as="fetch" crossorigin><link rel="preload" href="videos.json?v=3d23a2c9a1" as="fetch" crossorigin>
 <script>(function(){try{if(localStorage.getItem('tof.in'))return}catch(e){}var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-1J2YRZ6MNV';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-1J2YRZ6MNV')})()</script>
 <meta name="description" content="A community for open sovereign AI ideas for the physical world. Each post states a real problem and shares its end to end architecture for anyone to own and build on.">
 <link rel="canonical" href="https://americanstack.ai/phil-wang">
@@ -13,6 +14,8 @@
 <meta property="og:description" content="A community for open sovereign AI ideas for the physical world. Each post states a real problem and shares its end to end architecture for anyone to own and build on.">
 <meta property="og:url" content="https://americanstack.ai/phil-wang">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://americanstack.ai/brand/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg">
 <style>
 :root{--bg:#fff;--bga:rgba(255,255,255,.85);--tx:#0f1419;--mut:#536471;--line:#eff3f4;--line2:#cfd9de;--hov:rgba(15,20,25,.04);--hov2:rgba(15,20,25,.1);--btn:#0f1419;--btx:#fff;--blue:#1d9bf0;--pink:#f91880;--green:#00ba7c;--sbg:#fff;--mask:rgba(0,0,0,.4);--sh:0 0 15px rgba(101,119,134,.2),0 0 3px 1px rgba(101,119,134,.15)}
@@ -267,7 +270,7 @@ main{width:600px;max-width:100%;flex:none;border:solid var(--line);border-width:
 .lb button{position:absolute;top:12px;left:12px;width:36px;height:36px;border-radius:50%;background:rgba(15,20,25,.75);color:#fff;display:grid;place-items:center}
 .join{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--blue);color:#fff;padding:12px 16px;display:flex;justify-content:center}
 .join>div{width:990px;max-width:100%;display:flex;align-items:center;gap:12px}
-.join .g{flex:1}.join b{display:block;font-size:23px;line-height:28px}
+.join .g{flex:1;min-width:0}.join .g span{color:#fff}.join b{display:block;font-size:23px;line-height:28px}
 .join button{white-space:nowrap;background:#fff;color:#0f1419;font-weight:700;border-radius:9999px;height:36px;padding:0 16px}
 .join~.toast{bottom:96px}.mtop,.bot,.fab{display:none}
 .drawer{position:fixed;inset:0;z-index:25;background:var(--mask)}
@@ -278,7 +281,7 @@ main{width:600px;max-width:100%;flex:none;border:solid var(--line);border-width:
 @media(max-width:1279px){.nav,.nav>div{width:88px}.nav>div{align-items:center}.ni{justify-content:center}.ni b,.acct .g,.acct>.ic,.post-b em{display:none}.post-b{width:52px}.post-b .ic{display:inline-block;width:24px;height:24px;vertical-align:middle}.acct{width:auto}.side{width:290px}}
 @media(max-width:1004px){.side{display:none}}
 @media(max-width:689px){main{flex:1 1 auto;min-width:0}.nav,.nav>div{width:68px}}
-@media(max-width:499px){.nav{display:none}main{border:0;padding-bottom:140px}.bot{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--bg);border-top:1px solid var(--line);height:53px;padding-bottom:env(safe-area-inset-bottom);box-sizing:content-box}.bot a{flex:1;display:grid;place-items:center;position:relative}.bot .ic{width:26px;height:26px}.bot .on .ic{stroke-width:2.5}.bot .dot{left:50%;top:6px}.fab{display:grid;place-items:center;position:fixed;right:20px;bottom:calc(73px + env(safe-area-inset-bottom));z-index:9;width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}.fab .ic{width:24px;height:24px}.mtop{display:flex;align-items:center;height:53px;padding:0 16px}.mtop .logo{margin:0 auto;transform:translateX(-16px);width:36px;height:36px}.mtop .logo svg{width:26px;height:26px}.home-comp{display:none}.ov{align-items:stretch}.dlg{border-radius:0;margin:0;min-height:100%}.join{bottom:calc(53px + env(safe-area-inset-bottom))}.join [data-a=praxisin]{display:none}.join b{font-size:17px;line-height:20px}.join .g span{display:none}.toast{bottom:76px}.empty h2{font-size:26px;line-height:30px}}
+@media(max-width:499px){.nav{display:none}main{border:0;padding-bottom:140px}.bot{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--bg);border-top:1px solid var(--line);height:53px;padding-bottom:env(safe-area-inset-bottom);box-sizing:content-box}.bot a{flex:1;display:grid;place-items:center;position:relative}.bot .ic{width:26px;height:26px}.bot .on .ic{stroke-width:2.5}.bot .dot{left:50%;top:6px}.fab{display:grid;place-items:center;position:fixed;right:20px;bottom:calc(73px + env(safe-area-inset-bottom));z-index:9;width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}.fab .ic{width:24px;height:24px}.mtop{display:flex;align-items:center;height:53px;padding:0 16px}.mtop .logo{margin:0 auto;transform:translateX(-16px);width:36px;height:36px}.mtop .logo svg{width:26px;height:26px}.home-comp{display:none}.ov{align-items:stretch}.dlg{border-radius:0;margin:0;min-height:100%}.join{bottom:calc(53px + env(safe-area-inset-bottom))}.join [data-a=praxisin]{display:none}.join b{font-size:15px;line-height:20px}.join .g b{white-space:normal}.join~.fab{bottom:calc(133px + env(safe-area-inset-bottom))}.join .g span{display:none}.toast{bottom:76px}.empty h2{font-size:26px;line-height:30px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 a.tr{color:inherit;text-decoration:none}a.tr:hover{background:var(--hov)}
 .tr.gr{display:flex;align-items:center;gap:12px}.tr.gr a{flex:1;min-width:0;color:inherit;text-decoration:none}
@@ -286,12 +289,14 @@ a.tr{color:inherit;text-decoration:none}a.tr:hover{background:var(--hov)}
 .lin{padding:12px 16px;border-bottom:1px solid var(--line)}.lin h3{font-size:15px;font-weight:800;margin:0 0 6px}
 .lr{display:block;padding:6px 0;color:inherit;text-decoration:none}.lr small{display:block;font-size:13px;color:var(--mut)}.lr span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lin p{margin:4px 0 0}.lin button.blue{background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.skh{font-size:20px;line-height:53px;font-weight:800;padding:0 16px}.sk{padding:12px 16px;display:flex;gap:8px;border-bottom:1px solid var(--line)}.sk i{display:block;border-radius:6px;background:var(--line);height:12px;margin:4px 0 10px}.sk>i{width:40px;height:40px;border-radius:50%;flex:none;margin:0}.sk div{flex:1}.sk i:nth-child(1){width:38%}.sk i:nth-child(4){width:70%}.sk>i:nth-child(1){width:40px}
 </style>
 </head>
 <body>
-<div class="wrap"><header class="nav" id="nav"></header><main id="main"></main><aside class="side" id="side"></aside></div>
+<script>try{document.body.dataset.d=localStorage.getItem('tof-d')||'light'}catch(e){}</script>
+<div class="wrap"><header class="nav" id="nav"></header><main id="main"><h1 class="skh">American Stack</h1><div class="sk" aria-hidden="true"><i></i><div><i></i><i></i><i></i><i></i></div></div><div class="sk" aria-hidden="true"><i></i><div><i></i><i></i><i></i><i></i></div></div><div class="sk" aria-hidden="true"><i></i><div><i></i><i></i><i></i><i></i></div></div><div class="sk" aria-hidden="true"><i></i><div><i></i><i></i><i></i><i></i></div></div><div class="sk" aria-hidden="true"><i></i><div><i></i><i></i><i></i><i></i></div></div></main><aside class="side" id="side"></aside></div>
 <nav class="bot" id="bot" aria-label="Main"></nav>
 <div id="layer"></div>
-<script src="app.js?v=1f9f3abd5f"></script>
+<script src="app.js?v=3d23a2c9a1"></script>
 <noscript><h1>American Stack</h1><p>A community for open sovereign AI ideas for the physical world. Each post states a real problem and shares its end to end architecture for anyone to own and build on.</p><ul><li><a href="https://codeatoms.ai/passing-vessel-safety-us/">A river port that sees a passing ship before the wharf feels it.</a></li><li><a href="https://codeatoms.ai/hospital-imaging-defence-us/">Imaging centers that keep reading scans through a cyber attack.</a></li><li><a href="https://codeatoms.ai/wayside-bearing-watch-us/">Catch the hot bearing two detectors early.</a></li><li><a href="https://codeatoms.ai/engine-mro-shop-us/">An engine shop that always knows its critical path.</a></li><li><a href="https://codeatoms.ai/mobile-robot-fulfilment-centre-saudi-arabia/">A warehouse where robots and people share the floor safely.</a></li><li><a href="https://codeatoms.ai/open-pit-mine-haul-fleet-saudi-arabia/">A haul fleet that says which truck will stop next.</a></li><li><a href="https://codeatoms.ai/wafer-defect-inspection-us/">A chip fab that names the defect and finds the tool behind it.</a></li><li><a href="https://codeatoms.ai/restricted-crop-monitoring-saudi-arabia/">Protect the groundwater from space.</a></li><li><a href="https://codeatoms.ai/steel-production-count-pakistan/">Count every billet where it is made.</a></li><li><a href="https://codeatoms.ai/wildfire-risk-distribution-us/">See the power line that could start a fire, 48 hours early.</a></li></ul><p><a href="https://americanstack.ai/overview/">About American Stack</a> · <a href="https://codeatoms.ai/">Code Atoms</a></p></noscript></body>
 </html>
