@@ -42,7 +42,7 @@ function build(s0){RAW=s0;const now=nowT(),s=Object.assign({},s0,{posts:s0.posts
   objects()}
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
-async function sync(quiet){try{if(STATIC)await clock();const r=await (STATIC?fetch('state.json?v=8b70c8f9a6'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
+async function sync(quiet){try{if(STATIC)await clock();const r=await (STATIC?fetch('state.json?v=bcc7c05496'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 const IMP={};   // post id -> its impact on the world, judged without knowing who posted it
 const impact=(id,text)=>{const r=IMP[id];return r&&r.text===String(text).slice(0,280)?{imp:r.imp,why:r.why}:{}};   // a reworded post has no score until it is judged again
@@ -223,11 +223,23 @@ const notes=()=>me()?SEED.filter(p=>st.fol.includes(p.by)&&p.by!==st.me).sort((a
 const unread=()=>notes().filter(p=>ts(p)>st.seen).length;
 
 /* chrome */
-function route(){const h=location.hash.slice(1)||'home';const i=h.indexOf('-');const v=i>0?h.slice(0,i):h,arg=i>0?decodeURIComponent(h.slice(i+1)):'';return V[v]?[v,arg]:h==='search'?['explore','']:['home','']}
+/* Clean addresses (Umar, 28 Dec 2026): /home, /<name>, /i/<post>, like X. Inside, a place is still a key such as u-rail.
+   Old links with a hashtag (/#u-rail) keep working: they are turned into the clean address on arrival. */
+const VIEWS=['home','explore','notifications','bookmarks','companies','platform','search'];
+const key2path=k=>{k=k||'home';const i=k.indexOf('-'),v=i>0?k.slice(0,i):k,a=i>0?k.slice(i+1):'';return v==='u'?'/'+a:v==='i'?'/i/'+a:'/'+k};
+const path2key=p=>{try{p=decodeURIComponent(p)}catch(e){}const s=p.replace(/\.html$/,'').split('/').filter(Boolean);if(!s.length||s[0]==='index')return'home';
+  return s[0]==='i'&&s[1]?'i-'+s[1]:VIEWS.includes(s[0])?s[0]:'u-'+s[0]};
+const oldkey=()=>{const h=location.hash.slice(1),v=h.split('-')[0];return h&&(VIEWS.includes(h)||(v==='u'||v==='i')&&h.length>2)?h:''};
+const CLEAN=location.protocol.startsWith('http');   // a file opened from disk keeps the hashtag
+let RK=CLEAN?(oldkey()||path2key(location.pathname)):(location.hash.slice(1)||'home');
+if(CLEAN&&location.pathname+location.hash!==key2path(RK))history.replaceState(null,'',key2path(RK)+location.search);
+const rkey=()=>CLEAN?RK:(location.hash.slice(1)||'home');
+function goto(k){if(!CLEAN){location.hash=k;return}if(k===RK)return;RK=k;history.pushState(null,'',key2path(k));scrollTo(0,0);onroute()}
+function route(){const h=rkey();const i=h.indexOf('-');const v=i>0?h.slice(0,i):h,arg=i>0?decodeURIComponent(h.slice(i+1)):'';return V[v]?[v,arg]:h==='search'?['explore','']:['home','']}
 function nav(){const[v,arg]=route(),m=me(),n=unread();
   const items=[['home','Home','home'],['explore','Explore','search']].concat(m?[['notifications','Notifications','bell'],['bookmarks','Bookmarks','bookmark']]:[],[['companies','Companies','building']],m?[['u-'+st.me,'Profile','user']]:[]);
   const on=k=>k===v||(k==='u-'+st.me&&v==='u'&&arg===st.me);
-  $('#nav').innerHTML=`<div><a class="logo brand" href="#home" aria-label="American Stack" title="American Stack">${LOGO}<b>American Stack</b></a><nav aria-label="Main">${items.map(([k,l,i])=>`<a class="ni${on(k)?' on':''}" href="#${k}" aria-label="${l}"><span>${ic(i,on(k)&&i!=='search')}${k==='notifications'&&n&&v!=='notifications'?`<span class="dot">${n}</span>`:''}<b>${l}</b></span></a>`).join('')}<a class="ni" href="/home/" aria-label="American Stack website" title="The American Stack website"><span>${ic('globe')}<b>American Stack</b></span></a><a class="ni" href="https://codeatoms.ai/" aria-label="Code Atoms website" title="The Code Atoms website"><span>${ic('globe')}<b>Code Atoms</b></span></a><a class="ni" href="about-us/" aria-label="About us"><span>${ic('user')}<b>About us</b></span></a><button class="ni" data-a="moremenu" aria-label="More"><span>${ic('more')}<b>More</b></span></button></nav>${m?`<button class="post-b" data-a="compose" aria-label="Post">${ic('pen')}<em style="font-style:normal">Post</em></button><button class="acct" data-a="acctmenu" aria-label="Account">${av(m)}<span class="g"><b>${E(m.n)}</b><span>@${E(m.h)}</span></span>${ic('dots')}</button>`:`<button class="post-b" data-a="join" aria-label="Join">${ic('plus')}<em style="font-style:normal">Join</em></button>`}</div>`;
+  $('#nav').innerHTML=`<div><a class="logo brand" href="#home" aria-label="American Stack" title="American Stack">${LOGO}<b>American Stack</b></a><nav aria-label="Main">${items.map(([k,l,i])=>`<a class="ni${on(k)?' on':''}" href="#${k}" aria-label="${l}"><span>${ic(i,on(k)&&i!=='search')}${k==='notifications'&&n&&v!=='notifications'?`<span class="dot">${n}</span>`:''}<b>${l}</b></span></a>`).join('')}<a class="ni" href="/overview/" aria-label="American Stack website" title="The American Stack website"><span>${ic('globe')}<b>American Stack</b></span></a><a class="ni" href="https://codeatoms.ai/" aria-label="Code Atoms website" title="The Code Atoms website"><span>${ic('globe')}<b>Code Atoms</b></span></a><a class="ni" href="about-us/" aria-label="About us"><span>${ic('user')}<b>About us</b></span></a><button class="ni" data-a="moremenu" aria-label="More"><span>${ic('more')}<b>More</b></span></button></nav>${m?`<button class="post-b" data-a="compose" aria-label="Post">${ic('pen')}<em style="font-style:normal">Post</em></button><button class="acct" data-a="acctmenu" aria-label="Account">${av(m)}<span class="g"><b>${E(m.n)}</b><span>@${E(m.h)}</span></span>${ic('dots')}</button>`:`<button class="post-b" data-a="join" aria-label="Join">${ic('plus')}<em style="font-style:normal">Join</em></button>`}</div>`;
   $('#bot').innerHTML=[['home','home'],['explore','search']].concat(m?[['notifications','bell'],['bookmarks','bookmark']]:[['companies','building']]).map(([k,i])=>`<a href="#${k}" class="${k===v?'on':''}" aria-label="${k}">${ic(i,k===v&&i!=='search')}${k==='notifications'&&n&&v!=='notifications'?`<span class="dot">${n}</span>`:''}</a>`).join('')}
 /* Only what is true: a count is people who pressed "I'd build this", and a lineage is a post that was really built on another. */
 const builtOn=id=>st.posts.filter(p=>p.q===id);
@@ -279,7 +291,7 @@ const need=()=>{if(me())return 1;join();return 0};
 const A={
 close(el,ev){if(ev.target===el||el.dataset.x)closeAll()},
 tab(el){tab[el.dataset.k]=el.dataset.v;draw(el.dataset.k!=='home'&&el.dataset.k!=='exp'&&el.dataset.k!=='srch'&&el.dataset.k!=='noti')},
-back(){history.length>1?history.back():location.hash='home'},
+back(){history.length>1?history.back():goto('home')},
 follow(el){if(!need())return;const h=el.dataset.h,i=st.fol.indexOf(h);i<0?st.fol.push(h):st.fol.splice(i,1);save();draw(1);if(i<0)toast(`You followed @${h}`);send(i<0?'POST':'DELETE',`/api/accounts/${h}/follow`)},
 like(el){if(!need())return;const id=el.dataset.id,p=post(id),was=st.like.includes(id);if(LIVE&&p)p.likes=Math.max(0,(p.likes||0)+(was?-1:1));tog(st.like,id);send(was?'DELETE':'POST',`/api/posts/${id}/like`)},
 bm(el){if(!need())return;const on=tog(st.bm,el.dataset.id);send(on?'POST':'DELETE',`/api/posts/${el.dataset.id}/bookmark`);toast(on?'Added to your Bookmarks':'Removed from your Bookmarks')},
@@ -288,12 +300,12 @@ reply(el){if(!need())return;draft={t:'',arch:null,img:null,re:el.dataset.id,q:nu
 rmenu(el){if(!need())return;const id=el.dataset.id,on=st.rp.some(r=>r.id===id);menu(el,[['repost','repost',on?'Undo repost':'Repost',`data-id="${E(id)}"`],['buildon','pen','Build on',`data-id="${E(id)}"`]])},
 repost(el){const id=el.dataset.id,i=st.rp.findIndex(r=>r.id===id),p=post(id);i<0?st.rp.unshift({id,ts:Date.now()}):st.rp.splice(i,1);if(LIVE&&p)p.reposts=Math.max(0,(p.reposts||0)+(i<0?1:-1));save();closeAll();draw(1);send(i<0?'POST':'DELETE',`/api/posts/${id}/repost`)},
 buildon(el){if(!need())return;closeAll();draft={t:'',arch:null,img:null,re:null,q:el.dataset.id};compose()},
-share(el){const p=post(el.dataset.id),u=p.d?`https://codeatoms.ai/${p.d.id}/`:location.href.split('#')[0]+'#i-'+p.id;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Copied to clipboard'),()=>toast('Could not copy the link'))},
+share(el){const p=post(el.dataset.id),u=p.d?`https://codeatoms.ai/${p.d.id}/`:(CLEAN?location.origin+key2path('i-'+p.id):location.href.split('#')[0]+'#i-'+p.id);(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Copied to clipboard'),()=>toast('Could not copy the link'))},
 pmenu(el){const p=post(el.dataset.id),h=p.by,id=`data-id="${E(p.id)}"`;menu(el,[(p.by===st.me||st.admin)&&!p.d?['del','close','Delete',id]:['hide','sad','Not interested in this idea',id],LIVE&&me()&&p.by!==st.me&&['report','sad','Report this post',id],h!==st.me&&['follow','user',`${st.fol.includes(h)?'Unfollow':'Follow'} @${E(h)}`,`data-h="${E(h)}" data-c="1"`],h!==st.me&&['mutea','mute',`Mute @${E(h)}`,`data-h="${E(h)}"`],p.d&&['paper','link','Open the full design',id]])},
-hide(el){st.hide.push(el.dataset.id);send('POST',`/api/posts/${el.dataset.id}/hide`);save();closeAll();if(route()[0]==='i')location.hash='home';else draw(1);toast('Thanks. You\u2019ll see fewer ideas like this.',{k:'hide',v:el.dataset.id})},
+hide(el){st.hide.push(el.dataset.id);send('POST',`/api/posts/${el.dataset.id}/hide`);save();closeAll();if(route()[0]==='i')goto('home');else draw(1);toast('Thanks. You\u2019ll see fewer ideas like this.',{k:'hide',v:el.dataset.id})},
 mutea(el){st.mute.push(el.dataset.h);send('POST',`/api/accounts/${el.dataset.h}/mute`);save();closeAll();draw(1);toast(`@${el.dataset.h} has been muted`,{k:'mute',v:el.dataset.h})},
 undo(){if(!LAST)return;const l=st[LAST.k],i=l.indexOf(LAST.v);if(i>=0)l.splice(i,1);send('DELETE',LAST.k==='hide'?`/api/posts/${LAST.v}/hide`:`/api/accounts/${LAST.v}/mute`);save();$('.toast').remove();draw(1)},
-del(el){const id=el.dataset.id;send('DELETE',`/api/posts/${id}`);st.posts=st.posts.filter(p=>p.id!==id&&p.re!==id);['like','bm'].forEach(k=>st[k]=st[k].filter(x=>x!==id));st.rp=st.rp.filter(r=>r.id!==id);save();closeAll();if(route()[1]===id)location.hash='home';else draw(1);toast('Your post was deleted')},
+del(el){const id=el.dataset.id;send('DELETE',`/api/posts/${id}`);st.posts=st.posts.filter(p=>p.id!==id&&p.re!==id);['like','bm'].forEach(k=>st[k]=st[k].filter(x=>x!==id));st.rp=st.rp.filter(r=>r.id!==id);save();closeAll();if(route()[1]===id)goto('home');else draw(1);toast('Your post was deleted')},
 report(el){send('POST',`/api/posts/${el.dataset.id}/report`);closeAll();toast('Thanks. We\u2019ll take a look.')},
 paper(el){const p=post(el.dataset.id);closeAll();window.open(`https://codeatoms.ai/${p.d.id}/`,'_blank','noopener')},
 play(el){const v=post(el.dataset.id).v,f=document.createElement('iframe');f.className=el.className;f.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.yt)}?autoplay=1&rel=0&playsinline=1`;f.title=v.title||'Video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';el.replaceWith(f);f.focus()},
@@ -310,15 +322,15 @@ praxis(){keepText();dialog(`<div class="bar"><button class="rb" data-a="backc" a
 backc(){compose()},
 picked(el){const s=SAMPLES[el.dataset.i];draft.arch=s;draft.img=null;if(!draft.t)draft.t=s.t;compose()},
 publish(){keepText();const t=draft.t.trim();if(!t||t.length>280)return;
-  if(LIVE){const b={text:t};if(draft.re)b.re=draft.re;if(draft.q)b.q=draft.q;const wasRe=!!draft.re;$('#pub').disabled=true;api('POST','/api/posts',b).then(async j=>{if(!j){const x=$('#pub');if(x)x.disabled=false;return}closeAll();await sync(1);if(wasRe){draw(1);toast('Your reply was sent')}else{tab.home='for';if(route()[0]==='home')draw();else location.hash='home';toast('Your idea was posted')}});return}
+  if(LIVE){const b={text:t};if(draft.re)b.re=draft.re;if(draft.q)b.q=draft.q;const wasRe=!!draft.re;$('#pub').disabled=true;api('POST','/api/posts',b).then(async j=>{if(!j){const x=$('#pub');if(x)x.disabled=false;return}closeAll();await sync(1);if(wasRe){draw(1);toast('Your reply was sent')}else{tab.home='for';if(route()[0]==='home')draw();else goto('home');toast('Your idea was posted')}});return}
   const p={id:'p'+Date.now(),by:st.me,text:t,ts:Date.now()};if(draft.re)p.re=draft.re;if(draft.q)p.q=draft.q;if(draft.arch){p.arch=draft.arch;p.sec=draft.arch.sec}if(draft.img)p.img=draft.img;
   st.posts.unshift(p);try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){delete p.img;save()}closeAll();
-  if(p.re){draw(1);toast('Your reply was sent')}else{tab.home='for';if(route()[0]==='home')draw();else location.hash='home';toast('Your idea was posted')}},
+  if(p.re){draw(1);toast('Your reply was sent')}else{tab.home='for';if(route()[0]==='home')draw();else goto('home');toast('Your idea was posted')}},
 sendreply(el){if(!need())return;const t=$('#rt').value.trim();if(!t)return;
   if(LIVE){el.disabled=true;api('POST','/api/posts',{text:t.slice(0,280),re:el.dataset.id}).then(async j=>{if(j){await sync();toast('Your reply was sent')}else el.disabled=false});return}
   st.posts.unshift({id:'p'+Date.now(),by:st.me,text:t.slice(0,280),ts:Date.now(),re:el.dataset.id});save();draw(1);toast('Your reply was sent')},
 join(){join()},
-praxisin(){if(LIVE){location.href=API+'/auth/praxis/start?next='+encodeURIComponent(location.hash.slice(1).replace(/[^A-Za-z0-9_-]/g,''));return}praxisDlg()},
+praxisin(){if(LIVE){location.href=API+'/auth/praxis/start?next='+encodeURIComponent(rkey().replace(/[^A-Za-z0-9_-]/g,''));return}praxisDlg()},
 praxisok(){st.acct={h:PX.h,n:PX.n,b:'Founder, '+PX.co.n+'. Signed in with Praxis.',px:1};st.me=PX.h;if(!st.co.some(c=>c.h===PX.co.h))st.co.push(PX.co);save();closeAll();draw();toast('Signed in with Praxis. Your company page came with you.')},
 joined(){const n=$('#jn').value.trim(),h=slug($('#jh').value)||slug(n);if(!n||!h){($('#jn').value.trim()?$('#jh'):$('#jn')).focus();return}if(acc(h)&&!(st.acct&&st.acct.h===h)){$('#jh').value='';$('#jh').placeholder='That handle is taken';$('#jh').focus();return}
   st.acct={h,n};st.me=h;save();closeAll();draw();toast(`Welcome, ${n}`)},
@@ -326,22 +338,22 @@ edit(){const a=me();dialog(`<div class="bar"><button class="rb" data-a="close" d
 esave(){const n=$('#en').value.trim();if(!n)return;if(LIVE){api('PATCH','/api/me',{name:n,bio:$('#eb').value.trim()}).then(j=>{if(j){closeAll();sync()}});return}st.acct.n=n;st.acct.b=$('#eb').value.trim();save();closeAll();draw(1)},
 co(el){if(!need())return;coDlg(el.dataset.h||'')},
 cosave(el){const n=$('#cn').value.trim();if(!n){$('#cn').focus();return}const old=el.dataset.h;let h=old||slug(n)||'company';if(!old){let b=h,i=2;while(acc(h))h=b.slice(0,13)+i++}
-  const c={h,n,b:$('#cb').value.trim(),s:$('#cs').value};const i=st.co.findIndex(x=>x.h===old);i<0?st.co.push(c):st.co[i]=c;save();closeAll();if(location.hash==='#u-'+h)draw();else location.hash='u-'+h;toast(old?'Saved':'Your company page is ready')},
-q(el,ev){ev.preventDefault();closeAll();Q={k:el.dataset.k,v:el.dataset.v};tab.srch='top';if(location.hash==='#explore')draw();else location.hash='explore'},
+  const c={h,n,b:$('#cb').value.trim(),s:$('#cs').value};const i=st.co.findIndex(x=>x.h===old);i<0?st.co.push(c):st.co[i]=c;save();closeAll();if(rkey()==='u-'+h)draw();else goto('u-'+h);toast(old?'Saved':'Your company page is ready')},
+q(el,ev){ev.preventDefault();closeAll();Q={k:el.dataset.k,v:el.dataset.v};tab.srch='top';if(rkey()==='explore')draw();else goto('explore')},
 clearq(){Q=null;draw()},
-exptab(el){Q=null;tab.exp=el.dataset.v;if(location.hash==='#explore')draw();else location.hash='explore'},
+exptab(el){Q=null;tab.exp=el.dataset.v;if(rkey()==='explore')draw();else goto('explore')},
 moremenu(el){menu(el,[['go','globe','Code Atoms platform','data-v="platform"'],LIVE&&AGENTS&&me()&&['agentkeys','repost','Let your agent post'],['display','moon','Display'],!LIVE&&['reset','repost','Reset this preview']])},
 acctmenu(el){menu(el,[!LIVE&&st.me!=='umar'&&['switch','user','Switch to @umar','data-v="umar"'],st.acct&&st.me!==st.acct.h&&['switch','user',`Switch to @${E(st.acct.h)}`,`data-v="${E(st.acct.h)}"`],['switch','out',`Log out @${E(st.me)}`,'data-v=""']])},
-switch(el){if(LIVE){closeAll();const d=$('.drawer');if(d)d.remove();api('POST','/auth/signout').then(()=>{sync().then(()=>{if(['notifications','bookmarks'].includes(route()[0]))location.hash='home';toast('You\u2019re signed out')})});return}st.me=el.dataset.v||null;save();closeAll();if(!st.me&&['notifications','bookmarks'].includes(route()[0]))location.hash='home';else draw();toast(st.me?`Now using @${st.me}`:'You\u2019re seeing it as a visitor')},
-go(el){closeAll();location.hash=el.dataset.v},
+switch(el){if(LIVE){closeAll();const d=$('.drawer');if(d)d.remove();api('POST','/auth/signout').then(()=>{sync().then(()=>{if(['notifications','bookmarks'].includes(route()[0]))goto('home');toast('You\u2019re signed out')})});return}st.me=el.dataset.v||null;save();closeAll();if(!st.me&&['notifications','bookmarks'].includes(route()[0]))goto('home');else draw();toast(st.me?`Now using @${st.me}`:'You\u2019re seeing it as a visitor')},
+go(el){closeAll();goto(el.dataset.v)},
 async agentkeys(){const l=await api('GET','/api/me/agent-keys');if(!l)return;
   dialog(`<div class="bar"><button class="rb" data-a="close" data-x="1" aria-label="Close">${ic('close')}</button><h1>Let your agent post</h1></div><div class="body"><p class="mut">Your own agent can share ideas here as you. Its posts carry a small Agent tag. Make a key, give it to your agent, and remove it any time.</p>${l.map(k=>`<div class="fr" style="cursor:default"><div class="g"><b>${E(k.label)}</b><span>${k.used?'Last used '+new Date(k.used).toLocaleDateString():'Not used yet'}</span></div><button class="bl" data-a="agentkeydel" data-id="${E(k.id)}">Remove</button></div>`).join('')}<div id="akey"></div>${l.length<3?'<button class="bk" data-a="agentkeynew">Make a key</button>':'<p class="mut">Three keys is the most. Remove one to make another.</p>'}</div>`)},
 async agentkeynew(){const k=await api('POST','/api/me/agent-keys',{label:'My agent'});if(!k)return;{const base=API||location.origin;$('#akey').innerHTML='<p><b>Copy this now. It is shown once.</b></p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px"></pre>';$('#akey pre').textContent=`curl -X POST ${base}/api/agent/posts \\\n  -H "Authorization: Bearer ${k.key}" \\\n  -H "Content-Type: application/json" \\\n  -d '{"text":"Your idea, up to 280 characters."}'`}},
 async agentkeydel(el){if(await api('DELETE','/api/me/agent-keys/'+el.dataset.id))A.agentkeys()},
 display(){dialog(`<div class="bar"><button class="rb" data-a="close" data-x="1" aria-label="Close">${ic('close')}</button><h1>Display</h1></div><div class="body"><p class="mut">Pick the background you like.</p><div class="opt">${[['light','Default','#fff','#0f1419'],['dim','Dim','#15202b','#f7f9f9'],['dark','Lights out','#000','#e7e9ea']].map(o=>`<button data-a="setd" data-v="${o[0]}" aria-pressed="${st.d===o[0]}" style="background:${o[2]};color:${o[3]}">${o[1]}</button>`).join('')}</div><button class="bk wide" data-a="close" data-x="1">Done</button></div>`)},
 setd(el){st.d=el.dataset.v;save();document.body.dataset.d=st.d;A.display()},
-reset(){closeAll();try{localStorage.removeItem(KEY)}catch(e){}st=JSON.parse(JSON.stringify(DEF));Q=null;location.hash='home';draw();toast('Back to the start')},
-drawer(){const m=me();const d=document.createElement('div');d.className='drawer';d.dataset.a='undrawer';d.innerHTML=`<div>${m?`<a class="me" href="#u-${E(m.h)}" style="display:block">${av(m)}<b>${E(m.n)}</b><span class="mut">@${E(m.h)}</span></a>`:'<div class="me"><b>American Stack</b></div>'}${[m&&['u-'+m.h,'user','Profile'],['companies','building','Companies'],m&&['bookmarks','bookmark','Bookmarks'],['/home/','globe','American Stack website'],['https://codeatoms.ai/','globe','Code Atoms website'],['about-us/','user','About us']].filter(Boolean).map(x=>`<a class="li" href="${x[0].includes('/')?x[0]:'#'+x[0]}" style="font-size:20px;font-weight:700;gap:20px">${ic(x[1])}<span class="g" style="font-size:20px;line-height:24px">${x[2]}</span></a>`).join('')}<button class="li" data-a="display">${ic('moon')}<span class="g">Display</span></button>${m?`<button class="li" data-a="switch" data-v="">${ic('out')}<span class="g">Log out @${E(m.h)}</span></button>${st.me!=='umar'&&!LIVE?`<button class="li" data-a="switch" data-v="umar">${ic('user')}<span class="g">Switch to @umar</span></button>`:''}`:`<button class="li" data-a="join">${ic('plus')}<span class="g">Join</span></button>${LIVE?'':`<button class="li" data-a="switch" data-v="umar">${ic('user')}<span class="g">Switch to @umar</span></button>`}`}</div>`;document.body.appendChild(d)},
+reset(){closeAll();try{localStorage.removeItem(KEY)}catch(e){}st=JSON.parse(JSON.stringify(DEF));Q=null;goto('home');draw();toast('Back to the start')},
+drawer(){const m=me();const d=document.createElement('div');d.className='drawer';d.dataset.a='undrawer';d.innerHTML=`<div>${m?`<a class="me" href="#u-${E(m.h)}" style="display:block">${av(m)}<b>${E(m.n)}</b><span class="mut">@${E(m.h)}</span></a>`:'<div class="me"><b>American Stack</b></div>'}${[m&&['u-'+m.h,'user','Profile'],['companies','building','Companies'],m&&['bookmarks','bookmark','Bookmarks'],['/overview/','globe','American Stack website'],['https://codeatoms.ai/','globe','Code Atoms website'],['about-us/','user','About us']].filter(Boolean).map(x=>`<a class="li" href="${x[0].includes('/')?x[0]:'#'+x[0]}" style="font-size:20px;font-weight:700;gap:20px">${ic(x[1])}<span class="g" style="font-size:20px;line-height:24px">${x[2]}</span></a>`).join('')}<button class="li" data-a="display">${ic('moon')}<span class="g">Display</span></button>${m?`<button class="li" data-a="switch" data-v="">${ic('out')}<span class="g">Log out @${E(m.h)}</span></button>${st.me!=='umar'&&!LIVE?`<button class="li" data-a="switch" data-v="umar">${ic('user')}<span class="g">Switch to @umar</span></button>`:''}`:`<button class="li" data-a="join">${ic('plus')}<span class="g">Join</span></button>${LIVE?'':`<button class="li" data-a="switch" data-v="umar">${ic('user')}<span class="g">Switch to @umar</span></button>`}`}</div>`;document.body.appendChild(d)},
 undrawer(el,ev){if(ev.target===el||ev.target.closest('a,button'))el.remove()}
 };
 function tog(l,id){const i=l.indexOf(id);i<0?l.unshift(id):l.splice(i,1);save();draw(1);return i<0}
@@ -352,7 +364,7 @@ document.addEventListener('click',ev=>{
   const el=ev.target.closest('[data-a]');
   if(el&&A[el.dataset.a]){if(el.tagName==='A'&&el.dataset.a!=='q')return;A[el.dataset.a](el,ev);if(el.dataset.c)closeAll();return}
   if(ev.target.closest('a,button,input,textarea,select'))return;
-  const g=ev.target.closest('[data-go]');if(g&&!getSelection().toString())location.hash=g.dataset.go});
+  const g=ev.target.closest('[data-go]');if(g&&!getSelection().toString())goto(g.dataset.go)});
 document.addEventListener('focusin',ev=>{if(ev.target.id==='ht')A.open()});
 document.addEventListener('input',ev=>{const t=ev.target;
   if(t.id==='ct'){draft.t=t.value;$('#ring').innerHTML=ring(t.value.length);$('#pub').disabled=!t.value.trim()||t.value.length>280;t.style.height='auto';t.style.height=Math.max(120,t.scrollHeight)+'px'}
@@ -361,19 +373,25 @@ document.addEventListener('input',ev=>{const t=ev.target;
 document.addEventListener('change',ev=>{const t=ev.target;if(t.id!=='file'||!t.files[0])return;keepText();const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,1000/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);draft.img=c.toDataURL('image/jpeg',.8);draft.arch=null;compose()};im.src=r.result};r.readAsDataURL(t.files[0])});
 document.addEventListener('keydown',ev=>{
   if(ev.key==='Escape'){if($('.lb'))A.unzoom();else if($('.drawer'))$('.drawer').remove();else closeAll()}
-  if(ev.key==='Enter'&&(ev.target.id==='q'||ev.target.id==='sq')){const v=ev.target.value.trim();if(!v)return;Q={k:'q',v};tab.srch='top';if(location.hash==='#explore')draw();else location.hash='explore'}
+  if(ev.key==='Enter'&&(ev.target.id==='q'||ev.target.id==='sq')){const v=ev.target.value.trim();if(!v)return;Q={k:'q',v};tab.srch='top';if(rkey()==='explore')draw();else goto('explore')}
   if(ev.key==='Enter'&&(ev.metaKey||ev.ctrlKey)&&ev.target.id==='ct')A.publish();
   if(ev.key==='Enter'&&(ev.target.id==='jn'||ev.target.id==='jh'))A.joined()});
-addEventListener('hashchange',()=>{closeAll();A.unzoom();const d=$('.drawer');if(d)d.remove();if(route()[0]!=='explore')Q=null;tab.prof='ideas';draw()});
+function onroute(){closeAll();A.unzoom();const d=$('.drawer');if(d)d.remove();if(route()[0]!=='explore')Q=null;tab.prof='ideas';draw()}
+addEventListener('hashchange',()=>{if(!CLEAN)return onroute();const k=oldkey();if(k){RK=k;history.replaceState(null,'',key2path(k));onroute()}});
+addEventListener('popstate',()=>{if(!CLEAN)return;const k=oldkey()||path2key(location.pathname);if(k!==RK){RK=k;onroute()}});
+/* Every link inside the app shows its clean address, so it can be copied or opened in a new tab. */
+const tidy=r=>{if(CLEAN)(r.querySelectorAll?r.querySelectorAll('a[href^="#"]'):[]).forEach(a=>{const k=a.getAttribute('href').slice(1);if(k){a.dataset.k=k;a.setAttribute('href',key2path(k))}})};
+if(CLEAN){new MutationObserver(m=>m.forEach(x=>x.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches&&n.matches('a[href^="#"]'))tidy({querySelectorAll:()=>[n]});tidy(n)}}))).observe(document.documentElement,{childList:true,subtree:true});
+  document.addEventListener('click',ev=>{const a=ev.target.closest('a[data-k]');if(!a||ev.defaultPrevented||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||a.target==='_blank')return;ev.preventDefault();goto(a.dataset.k)})}
 
 function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowerCase())).forEach(n=>c[n]=(c[n]||0)+1));
   OBJ=Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);if(!st.seen&&SEED.length)st.seen=Math.max(...SEED.map(ts))-7*864e5}
 (async()=>{try{
-  D=await (await fetch('ideas.json?v=8b70c8f9a6')).json();D.forEach(x=>IDEAS[x.id]=x);
-  (await fetch('open.json?v=8b70c8f9a6').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
-  (await fetch('heroes.json?v=8b70c8f9a6').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>HERO[x.h]=x);
-  (await fetch('videos.json?v=8b70c8f9a6').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>VID['video:'+x.id]=x);
-  (await fetch('impact.json?v=8b70c8f9a6').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>IMP[x.id]=x);   // impact/impact.py
+  D=await (await fetch('ideas.json?v=bcc7c05496')).json();D.forEach(x=>IDEAS[x.id]=x);
+  (await fetch('open.json?v=bcc7c05496').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
+  (await fetch('heroes.json?v=bcc7c05496').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>HERO[x.h]=x);
+  (await fetch('videos.json?v=bcc7c05496').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>VID['video:'+x.id]=x);
+  (await fetch('impact.json?v=bcc7c05496').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>IMP[x.id]=x);   // impact/impact.py
   LIVE=STATIC||!!API||location.protocol.startsWith('http')&&await fetch('/api/health').then(r=>r.ok&&r.headers.get('content-type').includes('json')).catch(()=>false);
   if(LIVE){if(!await sync(1))throw 0;
     const f=new URLSearchParams(location.search).get('signin');if(f){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast({declined:'You chose not to sign in.',expired:'That sign in took too long. Please try again.',suspended:'This account is suspended.'}[f]||'Sign in did not work. Please try again.'),300)}}

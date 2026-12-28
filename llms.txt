@@ -32,7 +32,7 @@ America does not need to export its sovereignty. It needs to export the ability 
 
 ## Pages
 
-- [American Stack](https://americanstack.ai/home/index.md): American Stack is built to put American open weight models to work inside American industry and allied institutions, on an ontology and agents you own.
+- [American Stack](https://americanstack.ai/overview/index.md): American Stack is built to put American open weight models to work inside American industry and allied institutions, on an ontology and agents you own.
 - [About American Stack](https://americanstack.ai/about/index.md): About American Stack, built to help American Sovereign AI win: in American industry at home and with America's allies around the world.
 - [Agents](https://americanstack.ai/agents/index.md): Hyper Pragma runs AI agents on your ontology with a named person approving each action. Hyper Engram remembers what they learn, inside your own walls.
 - [A Stack America's Allies Can Own](https://americanstack.ai/ai-for-allies/index.md): A stack for America's allies to build their own AI on American open weight models: their walls, their law, their engineers, their ownership.

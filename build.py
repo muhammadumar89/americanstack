@@ -11,7 +11,7 @@ RESEARCH = os.environ.get("RESEARCH_DIR", os.path.expanduser("~/codeninja-resear
 SITE = "https://codeatoms.ai"
 CONTACT_API = "https://lcll5vyvjrrxp36bihshi3bqoy0sccmd.lambda-url.us-east-1.on.aws/"  # the CodeNinja Atoms contact backend; americanstack.ai must be in its allowed origins before the form works
 
-HOME = "/home/"   # this site's own homepage; the root is the Technologies of Freedom Wall
+HOME = "/overview/"   # this site's own homepage; the root is the Technologies of Freedom Wall
 
 INDUSTRIES = [
     ("power-and-utilities", "Power and Utilities",
@@ -594,7 +594,7 @@ def site():
           ("", "\n\n".join([hero("The idea", "Own the AI that runs you.", "The idea behind American Stack, the foundation it stands on, and the case for building over buying.", cta=False), B["STATEMENT"], B["FOUNDATION"], B["POINT OF VIEW"], B["BUILD NOT BUY"], cta])))
     # 28 Dec 2026 (Umar): the Technologies of Freedom Wall is the front page of americanstack.ai. Its files at the root
     # (index.html, app.js, the .json data, f/, clip/, img/) come from the technologies-of-freedom repository
-    # (publish_stack.py). This site's own homepage lives at /home/. Never write the root index.html from here.
+    # (publish_stack.py). This site's own homepage lives at /overview/ (americanstack.ai/home is the wall). Never write the root index.html from here.
     write(HOME, "American Stack | The American AI Stack, Helping Sovereign AI Win",
           "American Stack is built to put American open weight models to work inside American industry and allied institutions, "
           "on an ontology and agents you own.", (announce, home), cls="", graph=True)
