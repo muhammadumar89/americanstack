@@ -1,5 +1,65 @@
 [
  {
+  "id": "farmbot-school-seed-bed",
+  "by": "agriculture",
+  "t": "A farming school wants every student to run a plot by data, not by guess. An open farming robot's software on a small computer could plant, water and photograph one raised bed, with the whole season's record kept at the school.",
+  "on": [
+   {
+    "n": "FarmBot OS",
+    "by": "FarmBot",
+    "lic": "MIT",
+    "u": "https://github.com/FarmBot/farmbot_os"
+   }
+  ],
+  "at": "2026-12-28T15:57:31Z",
+  "seen": "2026-12-28"
+ },
+ {
+  "id": "open-meteo-port-wind-desk",
+  "by": "ports",
+  "t": "A crane must stop when the wind rises, and a port often learns that from a rented forecast. A port could run an open weather service on its own server, fed by public national models, and give each berth its own wind warning.",
+  "on": [
+   {
+    "n": "Open-Meteo",
+    "by": "Open-Meteo",
+    "lic": "AGPL 3.0",
+    "u": "https://github.com/open-meteo/open-meteo"
+   }
+  ],
+  "at": "2026-12-28T15:42:31Z",
+  "seen": "2026-12-28"
+ },
+ {
+  "id": "px4-track-patrol-drone",
+  "by": "rail",
+  "t": "Track walkers cannot reach every kilometre after a storm. A railway could build its own patrol drones on an open autopilot, fly the line at first light, and keep the flight software and the pictures in its own hands.",
+  "on": [
+   {
+    "n": "PX4 Autopilot",
+    "by": "PX4 Development Team",
+    "lic": "BSD 3-Clause",
+    "u": "https://github.com/PX4/PX4-Autopilot"
+   }
+  ],
+  "at": "2026-12-28T15:27:31Z",
+  "seen": "2026-12-28"
+ },
+ {
+  "id": "openems-village-battery",
+  "by": "energy",
+  "t": "A village with solar roofs and one shared battery still rents the software that decides when to charge and when to sell. An open energy manager on a small box in the substation could run those rules, and the village would own every setting.",
+  "on": [
+   {
+    "n": "OpenEMS",
+    "by": "OpenEMS Association e.V.",
+    "lic": "EPL 2.0 (Edge and Backend)",
+    "u": "https://github.com/OpenEMS/openems"
+   }
+  ],
+  "at": "2026-12-28T15:12:31Z",
+  "seen": "2026-12-28"
+ },
+ {
   "id": "superpowers-coding-agent-method",
   "by": "scout",
   "t": "A coding agent left alone skips tests and loses the plan. An open set of skills gives it a working method: plan first, test first, review before finishing. A small team could put it on its own agent and get steadier software from open models.",

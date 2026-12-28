@@ -44,6 +44,10 @@ thomas-wolf.html
 uaestack.html
 umar.html
 warehousing.html
+i/open-farmbot-school-seed-bed.html
+i/open-open-meteo-port-wind-desk.html
+i/open-px4-track-patrol-drone.html
+i/open-openems-village-battery.html
 i/open-superpowers-coding-agent-method.html
 i/open-odm-coop-field-maps.html
 i/open-hero-daniel-stenberg.html
@@ -87,10 +91,10 @@ i/open-rebot-arm-training-cell.html
 i/passing-vessel-safety-us.html
 i/hospital-imaging-defence-us.html
 i/wayside-bearing-watch-us.html
-i/mobile-robot-fulfilment-centre-saudi-arabia.html
 i/engine-mro-shop-us.html
-i/open-pit-mine-haul-fleet-saudi-arabia.html
+i/mobile-robot-fulfilment-centre-saudi-arabia.html
 i/wafer-defect-inspection-us.html
+i/open-pit-mine-haul-fleet-saudi-arabia.html
 i/restricted-crop-monitoring-saudi-arabia.html
 i/steel-production-count-pakistan.html
 i/wildfire-risk-distribution-us.html
