@@ -45,7 +45,16 @@ let REVIEW=null,OUT=[],RAW=null,SHOWN=0,NEWN=0,OFF=0,BUILT=0,SINCE=0;const KEYV=
 /* One clock for everyone: the time comes from the site's own answer, not from the visitor's device, so a device set
    ahead does not bring a post out early, and refreshing never does. Without that answer the device clock is used. */
 const nowT=()=>Date.now()+OFF;
-async function clock(){try{const r=await fetch('?clock='+Date.now(),{method:'HEAD',cache:'no-store'}),d=Date.parse(r.headers.get('date')||'');if(d){const o=d-Date.now();OFF=Math.abs(o)>90000?o:0}}catch(e){}}
+const KEYO='tof.off';
+const within=(p,ms)=>Promise.race([p,new Promise((y,n)=>setTimeout(()=>n(new Error('slow')),ms))]);
+async function clock(){try{const r=await within(fetch('?clock='+Date.now(),{method:'HEAD',cache:'no-store'}),2500),d=Date.parse(r.headers.get('date')||'');if(d){const o=d-Date.now();OFF=Math.abs(o)>90000?o:0;try{localStorage.setItem(KEYO,OFF)}catch(e){}}}catch(e){}}
+/* The first time check runs beside the files, not before them. A returning visitor starts from the difference measured
+   last time, so the feed does not wait for it; if it turns out to have changed, the page is drawn again at once. */
+let CLOCK=null;
+function firstclock(){let o=null;try{o=localStorage.getItem(KEYO)}catch(e){}const c=clock();if(o===null||!isFinite(+o)){CLOCK=c;return}
+  OFF=+o;CLOCK=Promise.resolve();c.then(()=>{if(RAW&&OFF!==+o){build(RAW);draw(1)}})}
+/* A file that fails or hangs is asked for once more. */
+const getj=async f=>{const one=async()=>{const r=await within(f(),12000);if(!r.ok)throw new Error(r.status);return r.json()};try{return await one()}catch(e){return one()}};
 const dueN=()=>RAW?RAW.posts.filter(p=>Date.parse(p.at)<=nowT()).length:0;
 function build(s0){RAW=s0;const now=nowT(),s=Object.assign({},s0,{posts:s0.posts.filter(p=>Date.parse(p.at)<=now)});SHOWN=s.posts.length;BUILT=now;
   if(!build.once){build.once=1;/* A visit lasts until half an hour passes without the page: a refresh inside a visit must not wipe the count
@@ -60,7 +69,8 @@ function build(s0){RAW=s0;const now=nowT(),s=Object.assign({},s0,{posts:s0.posts
   objects()}
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
-async function sync(quiet){try{if(STATIC)await clock();const r=await (STATIC?fetch('state.json?v=1f9f3abd5f'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
+const getstate=()=>getj(()=>STATIC?fetch('state.json?v=3d23a2c9a1'):fetch(API+'/api/state',{credentials:'include'}));
+async function sync(quiet,got){try{const c=STATIC?(CLOCK||clock()):0;CLOCK=null;const s=await (got||getstate());await c;build(s);if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 const IMP={};   // post id -> its impact on the world, judged without knowing who posted it
 const impact=(id,text)=>{const r=IMP[id];return r&&r.text===String(text).slice(0,280)?{imp:r.imp,why:r.why}:{}};   // a reworded post has no score until it is judged again
@@ -94,7 +104,7 @@ const MONL=['January','February','March','April','May','June','July','August','S
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const ts=p=>p.ts||Date.parse(p.date+'T12:00:00Z');
 function when(p,long){if(p.date){const[y,m,d]=p.date.split('-');return long?`${MON[m-1]} ${+d}, ${y}`:`${MON[m-1]} ${+d}`}
-  const s=(Date.now()-p.ts)/1000,dt=new Date(p.ts);
+  const s=(nowT()-p.ts)/1000,dt=new Date(p.ts);
   if(long)return dt.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+' · '+`${MON[dt.getMonth()]} ${dt.getDate()}, ${dt.getFullYear()}`;
   return s<60?'now':s<3600?Math.floor(s/60)+'m':s<86400?Math.floor(s/3600)+'h':`${MON[dt.getMonth()]} ${dt.getDate()}`}
 const posts=()=>st.posts.concat(SEED);
@@ -120,10 +130,13 @@ function following(){const f=new Set(st.fol.concat(st.me||[]));
   const a=posts().filter(p=>!p.re&&f.has(p.by)&&visible(p)).map(p=>({p,t:ts(p)}));
   const b=st.rp.map(r=>({p:post(r.id),t:r.ts,rp:st.me})).filter(x=>x.p);
   return a.concat(b).sort((x,y)=>y.t-x.t)}
-function match(p,q){q=q.toLowerCase();const d=p.d,a=acc(p.by)||{};
-  return [p.text,a.n,'@'+p.by,d&&d.country,d&&CH[d.sec][0],d&&d.src.join(' '),d&&d.objs.map(o=>o.n).join(' '),d&&d.who,d&&d.mod].join(' ').toLowerCase().includes(q)}
+/* Every word must be there, in any order: "clinic doctor" finds the rural clinic. */
+const has=(t,q)=>{t=t.toLowerCase();return q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>t.includes(w))};
+const secOf=p=>p.d?p.d.sec:p.sec||(CH[p.by]?p.by:'');
+function match(p,q){const d=p.d,a=acc(p.by)||{},o=p.o,h=o&&HERO[o.hero];
+  return has([p.text,a.n,'@'+p.by,d&&d.country,d&&CH[d.sec][0],d&&d.src.join(' '),d&&d.objs.map(o=>o.n).join(' '),d&&d.who,d&&d.mod,o&&o.on.map(x=>x.n+' '+x.by).join(' '),o&&o.src&&o.src.n,h&&h.n,p.v&&p.v.title].filter(Boolean).join(' '),q)}
 function results(){if(!Q)return[];const l=posts().filter(p=>!p.re&&visible(p));
-  if(Q.k==='sec')return l.filter(p=>p.d&&p.d.sec===Q.v||p.sec===Q.v);
+  if(Q.k==='sec')return l.filter(p=>secOf(p)===Q.v);
   if(Q.k==='country')return l.filter(p=>p.d&&p.d.country===Q.v);
   if(Q.k==='obj')return l.filter(p=>p.d&&p.d.objs.some(o=>o.n.toLowerCase()===Q.v));
   return l.filter(p=>match(p,Q.v))}
@@ -145,12 +158,12 @@ function vid(p){const v=p.v,s=`<img src="${E(vpic(v))}" alt="" loading="lazy"><s
   return v.yt?`<button class="md vid${v.tall?' tall':''}" data-a="play" data-id="${E(p.id)}" aria-label="Play the video: ${n}">${s}</button>`:`<a class="md vid" href="${E(v.x)}" target="_blank" rel="noopener" aria-label="Watch on X: ${n}">${s}</a>`}
 function media(p){if(p.v)return vid(p);const s=pic(p);if(!s)return'';const id=E(p.id);
   if(!p.d)return`<button class="md${p.img?' up':''}" data-a="zoom" data-id="${id}" aria-label="Open the picture"><img src="${s}" alt="${p.arch?'Reference architecture':'Picture'}" loading="lazy"></button>`;
-  return`<div class="md" data-a="zoom" data-id="${id}" role="button" tabindex="0" aria-label="Open">${p.clip?`<video src="clip/${p.fig}.mp4" poster="${s}" muted loop playsinline preload="none" aria-label="Simulation of ${E(p.d.t)}"></video><span class="dur">0:12</span>`:`<img src="${s}" alt="${E(p.d.t)}" loading="lazy">`}</div>`}
+  return`<div class="md" data-a="zoom" data-id="${id}" role="button" tabindex="0" aria-label="Open">${p.clip?`<video src="clip/${p.fig}.mp4" data-poster="${s}" muted loop playsinline preload="none" aria-label="Simulation of ${E(p.d.t)}"></video><span class="dur">0:12</span>`:`<img src="${s}" alt="${E(p.d.t)}" loading="lazy">`}</div>`}
 function head(p,a){return`<div class="hd"><a class="nm" href="#u-${E(a.h)}">${E(a.n)}</a>${affb(a)}${a.hero?'':`<a class="h" href="#u-${E(a.h)}">@${E(a.h)}</a>`}<span class="t">· ${when(p)}</span>${p.ag?'<span class="tag" title="Shared by this person\u2019s own agent">Agent</span>':BOT[a.h]?'<span class="tag" title="Shared by an AI agent run by American Stack">Agent</span>':''}${p.o&&!a.hero&&!STACK[a.h]&&!BOT[a.h]?'<span class="tag" title="Shared by an American Stack community channel">Community</span>':''}${p.pg?'<span class="tag" title="An update from someone building this idea">Progress</span>':''}${p.held?'<span class="tag" title="Only you and the team can see this post until it has been looked at">Waiting for review</span>':''}<button class="mo" data-a="pmenu" data-id="${E(p.id)}" aria-label="More">${ic('dots')}</button></div>`}
 function quote(id){const p=post(id);if(!p)return'';const a=acc(p.by);return`<a class="q" href="#i-${E(p.id)}"><div class="in"><div class="hd">${av(a,'s20')}<span class="nm">${E(a.n)}</span>${affb(a)}<span class="h">@${E(a.h)}</span><span class="t">· ${when(p)}</span></div><div class="tx">${E(p.text)}</div></div>${pic(p)?`<div class="md"><img src="${pic(p)}" alt="" loading="lazy"></div>`:''}</a>`}
 const num=n=>n?`<span>${n}</span>`:'<span></span>';
 function acts(p){const id=E(p.id),lk=st.like.includes(p.id),bm=st.bm.includes(p.id),rp=st.rp.some(r=>r.id===p.id);
-  return`<div class="acts"><button class="ac" data-a="reply" data-id="${id}" aria-label="Reply"><i>${ic('reply')}</i>${num(nRe(p.id))}</button><button class="ac rp${rp?' on':''}" data-a="rmenu" data-id="${id}" aria-label="Repost or build on"><i>${ic('repost')}</i>${num(nRp(p.id))}</button><button class="ac lk2${lk?' on':''}" data-a="like" data-id="${id}" aria-label="I\u2019d build this" title="I\u2019d build this" aria-pressed="${lk}"><i>${ic('build',lk)}</i>${num(nLk(p.id))}</button><button class="ac" data-a="viewsinfo" aria-label="Views"><i>${ic('views')}</i><span></span></button><span class="acr"><button class="ac bm${bm?' on':''}" data-a="bm" data-id="${id}" aria-label="Bookmark" aria-pressed="${bm}"><i>${ic('bookmark',bm)}</i></button><button class="ac" data-a="share" data-id="${id}" aria-label="Share"><i>${ic('share')}</i></button></span></div>`}
+  return`<div class="acts"><button class="ac" data-a="reply" data-id="${id}" aria-label="Reply"><i>${ic('reply')}</i>${num(nRe(p.id))}</button><button class="ac rp${rp?' on':''}" data-a="rmenu" data-id="${id}" aria-label="Repost or build on"><i>${ic('repost')}</i>${num(nRp(p.id))}</button><button class="ac lk2${lk?' on':''}" data-a="like" data-id="${id}" aria-label="I\u2019d build this" title="I\u2019d build this" aria-pressed="${lk}"><i>${ic('build',lk)}</i>${num(nLk(p.id))}</button><span class="acr"><button class="ac bm${bm?' on':''}" data-a="bm" data-id="${id}" aria-label="Bookmark" aria-pressed="${bm}"><i>${ic('bookmark',bm)}</i></button><button class="ac" data-a="share" data-id="${id}" aria-label="Share"><i>${ic('share')}</i></button></span></div>`}
 /* A celebration shows the person it celebrates, like a member's post, with a small tag: the wall wrote it, not they (Umar, 28 Dec 2026). */
 const shownBy=p=>p.o&&p.o.hero&&HERO[p.o.hero]?acc(p.o.hero):acc(p.by);
 function cell(x){const p=x.p,a=shownBy(p);if(!a)return'';const par=p.re&&post(p.re);
@@ -162,17 +175,17 @@ const from=o=>{const s=o.src||{n:o.on[0].by,u:o.on[0].u};return`\n<small class="
 const olnk=o=>`\n\nBuilt on open work:\n${o.on.map(x=>`<a href="${E(x.u)}" target="_blank" rel="noopener">${E(x.n)}</a> by ${E(x.by)}${x.lic?' \u00b7 '+E(x.lic):''}`).join('\n')}${o.who&&o.who.length?'\nPeople behind it: '+o.who.map(x=>`<a href="${E(x.u)}" target="_blank" rel="noopener">${E(x.n)}</a>`).join(', '):''}${from(o)}`;
 const vlnk=v=>(v.title?`\n<small class="via">Video: ${E(v.title)}</small>`:'')+(v.link?`\n\n<a href="${E(v.link)}" target="_blank" rel="noopener">${E(v.link.replace(/^https:\/\/|\/$/g,''))}</a>`:'');
 const lnk=p=>p.v?vlnk(p.v):p.o?olnk(p.o):p.d?`\n\nThe end-to-end architecture is open. Own it and build on top of it:\n<a href="https://codeatoms.ai/${E(p.d.id)}/" target="_blank" rel="noopener">codeatoms.ai/${E(p.d.id)}</a>`:'';
-const feed=(l,empty)=>l.length?l.map(cell).join(''):empty;
+const feed=(l,empty)=>{if(!l.length)return empty;const k=lkey(),n=MO?LEN[k]||PAGE:l.length;REST=l.length>n?{k,l,n}:null;return l.slice(0,n).map(cell).join('')+(REST?'<div id="more" aria-hidden="true"></div>':'')};
 const empty=(h,t,b)=>`<div class="empty"><h2>${h}</h2><p>${t}</p>${b||''}</div>`;
 function tabsH(k,items){return`<div class="tabs" role="tablist">${items.map(([v,l])=>`<button role="tab" aria-selected="${tab[k]===v}" data-a="tab" data-k="${k}" data-v="${v}"><span>${l}</span></button>`).join('')}</div>`}
 const fbtn=(h,sm=1)=>h===st.me?'':st.fol.includes(h)?`<button class="bl${sm?' sm':''}" data-a="follow" data-h="${E(h)}">Following</button>`:`<button class="bk${sm?' sm':''}" data-a="follow" data-h="${E(h)}">Follow</button>`;
-function person(h,bio){const a=acc(h);return`<div class="fr" data-go="u-${E(h)}">${av(a)}<div class="g"><div class="hd"><b class="nm">${E(a.n)}</b>${affb(a)}</div><span>@${E(h)}</span>${bio?`<p>${E(a.bio)}</p>`:''}</div>${fbtn(h)}</div>`}
+function person(h,bio){const a=acc(h);return`<div class="fr" data-go="u-${E(h)}">${av(a)}<div class="g"><div class="hd"><b class="nm">${E(a.n)}</b>${affb(a)}</div><span>${a.hero?'Open Source Hero':'@'+E(h)}</span>${bio?`<p>${E(a.bio)}</p>`:''}</div>${a.hero?'':fbtn(h)}</div>`}
 function composer(){const a=me();if(!a)return'';return`<div class="comp home-comp">${av(a)}<div class="c"><textarea id="ht" rows="1" placeholder="What\u2019s your sovereign idea?" aria-label="Your idea" data-a="open">${E('')}</textarea><div class="tools">${LIVE?'':`<button class="tb" data-a="compose" data-v="img" aria-label="Add a picture">${ic('image')}</button><button class="tb" data-a="compose" data-v="praxis" aria-label="Attach a design from Praxis">${ic('design')}</button>`}<span class="sp"></span><button class="bk" disabled>Post</button></div></div></div>`}
 
 /* trends */
-function trends(){const last=Math.max(...SEED.map(ts)),rec=SEED.filter(p=>last-ts(p)<30*864e5),o=[];
-  const c={};rec.forEach(p=>c[p.d.sec]=(c[p.d.sec]||0)+1);
-  Object.keys(c).sort((a,b)=>c[b]-c[a]).forEach(k=>o.push({k:'sec',v:k,m:'Sector · Trending',t:CH[k][0],n:SEED.filter(p=>p.d.sec===k).length}));
+function trends(){const all=posts().filter(p=>!p.re&&visible(p)&&secOf(p)),last=Math.max(...all.map(ts)),rec=all.filter(p=>last-ts(p)<30*864e5),o=[];
+  const c={};rec.forEach(p=>c[secOf(p)]=(c[secOf(p)]||0)+1);
+  Object.keys(c).sort((a,b)=>c[b]-c[a]).forEach(k=>o.push({k:'sec',v:k,m:'Sector · Trending',t:CH[k][0],n:all.filter(p=>secOf(p)===k).length}));
   return o}
 const countries=()=>{const c={};SEED.forEach(p=>c[p.d.country]=(c[p.d.country]||0)+1);return Object.keys(c).sort((a,b)=>c[b]-c[a]).map(k=>({k:'country',v:k,m:'Country',t:k,n:c[k]}))};
 const trendCell=(x,i)=>`<button class="tr" data-a="q" data-k="${x.k}" data-v="${E(x.v)}"><small>${i!=null?(i+1)+' · ':''}${x.m}</small><b>${E(x.t)}</b><small>${x.n} ${x.n===1?'idea':'ideas'}</small></button>`;
@@ -194,7 +207,7 @@ i(id){const p=post(id);if(!p)return bar('Idea')+empty('This idea is not here','I
   const lk=nLk(p.id),rp=nRp(p.id),bm=st.bm.includes(p.id)?1:0;
   let h=bar(p.re?'Reply':'Idea');
   if(par){const pa=acc(par.by);h+=`<article class="cell th ln up"><div class="p" data-go="i-${E(par.id)}"><div class="row"><a href="#u-${E(pa.h)}">${av(pa)}</a><div class="col">${head(par,pa)}<div class="tx">${E(par.text)}</div>${media(par)}${acts(par)}</div></div></div></article>`}
-  h+=`<article class="fp"><div class="hd2"><a href="#u-${E(a.h)}">${av(a)}</a><a class="g" href="#u-${E(a.h)}"><span class="hd"><b class="nm">${E(a.n)}</b>${affb(a)}</span><span>@${E(a.h)}</span></a>${fbtn(a.h)}<button class="rb mut" data-a="pmenu" data-id="${E(p.id)}" aria-label="More">${ic('dots')}</button></div>${par?`<div class="re" style="margin-bottom:8px">Replying to <a class="blue" href="#u-${E(par.by)}">@${E(par.by)}</a></div>`:''}<div class="tx">${E(p.text)}${lnk(p)}</div>${media(p)}${p.q?quote(p.q):''}<div class="when">${when(p,1)}${d?' · '+E(d.country):''}</div>${lk+rp+bm?`<div class="st">${rp?`<span><b>${rp}</b> ${rp===1?'Repost':'Reposts'}</span>`:''}${lk?`<span><b>${lk}</b> would build this</span>`:''}${bm?`<span><b>${bm}</b> Bookmark</span>`:''}</div>`:''}${acts(p)}</article>${building(p)}${lineage(p)}`;
+  h+=`<article class="fp"><div class="hd2"><a href="#u-${E(a.h)}">${av(a)}</a><a class="g" href="#u-${E(a.h)}"><span class="hd"><b class="nm">${E(a.n)}</b>${affb(a)}</span><span>${a.hero?'Open Source Hero':'@'+E(a.h)}</span></a>${a.hero?'':fbtn(a.h)}<button class="rb mut" data-a="pmenu" data-id="${E(p.id)}" aria-label="More">${ic('dots')}</button></div>${par?`<div class="re" style="margin-bottom:8px">Replying to <a class="blue" href="#u-${E(par.by)}">@${E(par.by)}</a></div>`:''}<div class="tx">${E(p.text)}${lnk(p)}</div>${media(p)}${p.q?quote(p.q):''}<div class="when">${when(p,1)}${d?' · '+E(d.country):''}</div>${lk+rp+bm?`<div class="st">${rp?`<span><b>${rp}</b> ${rp===1?'Repost':'Reposts'}</span>`:''}${lk?`<span><b>${lk}</b> would build this</span>`:''}${bm?`<span><b>${bm}</b> Bookmark</span>`:''}</div>`:''}${acts(p)}</article>${building(p)}${lineage(p)}`;
   if(d){const part=(t,last)=>`<article class="cell th${last?'':' ln'}" style="border-bottom:${last?'':'0'}"><div class="p" style="cursor:default"><div class="row">${av(a)}<div class="col"><div class="hd"><span class="nm">${E(a.n)}</span>${affb(a)}<span class="h">@${E(a.h)}</span><span class="t">· ${when(p)}</span></div>${t}</div></div></div></article>`;
     h+=`<div style="border-top:1px solid var(--line)"></div>`+part(`<div class="tx">It reads what the operation already runs: ${E(d.src.join(', '))}.\n\nWho decides: ${E(d.who)}.</div>`)
       +part(`<div class="tx">Three years cost ${E(d.cost)}. It runs on open models: ${E(d.mod)}.\n\nBuilt on ${d.objs.length} objects: ${d.objs.slice(0,8).map(o=>`<a href="#search" data-a="q" data-k="obj" data-v="${E(o.n.toLowerCase())}">#${E(tag(o.n))}</a>`).join(' ')}</div>`)
@@ -218,7 +231,7 @@ u(h){const a=acc(h);if(!a)return bar('Profile')+empty('This account doesn\u2019t
   else body=(h==='codeatoms'?['umar',...live()]:[st.me].filter(Boolean)).map(x=>person(x,1)).join('');
   return bar(a.n,`${ideas.length} ${ideas.length===1?'idea':'ideas'}`)+(a.cover?`<img class="cover" src="${a.cover}" alt="">`:'<div class="cover"></div>')+`<div class="pf"><div class="r1">${av(a,'big')}${isMe||a.mine?`<button class="bl" data-a="${a.mine?'co':'edit'}" data-h="${E(h)}">Edit profile</button>`:fbtn(h,0)}</div><h2>${E(a.n)}${affb(a)}</h2><div class="mut">@${E(h)}</div><div class="bio">${E(a.bio)}</div><div class="meta">${a.ch?`<span>${ic('building')}Sector channel</span>`:a.co?`<span>${ic('building')}Company</span>`:a.org?`<span>${ic('building')}${E(a.org)}</span>`:''}${a.link?`<span>${ic('link')}<a class="blue lk" href="https://${a.link}/" target="_blank" rel="noopener">${a.link}</a></span>`:''}<span>${ic('cal')}Joined ${MONL[first.getMonth()]} ${first.getFullYear()}</span></div><div class="ff">${fing?`<span><b>${fing}</b> Following</span>`:''}${fers?`<span><b>${fers}</b> ${fers===1?'Follower':'Followers'}</span>`:''}</div></div>${tabsH('prof',tabsL)}${body}`},
 explore(){const sb=`<div class="top"><div class="bar"><label class="srb" style="flex:1">${ic('search')}<input id="q" type="search" placeholder="Search" aria-label="Search" value="${Q&&Q.k==='q'?E(Q.v):''}"></label></div>`;
-  if(Q){const l=results();const ppl=Q.k==='q'?allAcc().filter(h=>{const a=acc(h);return(a.n+' @'+h+' '+a.bio).toLowerCase().includes(Q.v.toLowerCase())}):Q.k==='sec'?[Q.v]:[];
+  if(Q){const l=results();const ppl=Q.k==='q'?[...new Set(allAcc().concat(Object.keys(HERO)))].filter(h=>{const a=acc(h);return has(a.n+(a.hero?' ':' @'+h+' ')+a.bio,Q.v)}):Q.k==='sec'?[Q.v]:[];
     let b;if(tab.srch==='top')b=(ppl.length?`<div class="sec">People</div>${ppl.slice(0,3).map(h=>person(h,1)).join('')}<div class="cell"></div>`:'')+feed(l.map(p=>({p})),ppl.length?'':empty(`No results for \u201c${E(qLabel())}\u201d`,'Try another word, like water, rail or work order.'));
     else if(tab.srch==='latest')b=feed(l.slice().sort((x,y)=>ts(y)-ts(x)).map(p=>({p})),empty('No ideas yet','Yours could be the first.'));
     else if(tab.srch==='people')b=ppl.map(h=>person(h,1)).join('')||empty('No people found','Try a sector, like rail.');
@@ -272,7 +285,7 @@ const CLEAN=location.protocol.startsWith('http');   // a file opened from disk k
 let RK=CLEAN?(oldkey()||path2key(location.pathname)):(location.hash.slice(1)||'home');
 if(CLEAN&&location.pathname+location.hash!==key2path(RK))history.replaceState(null,'',key2path(RK)+location.search);
 const rkey=()=>CLEAN?RK:(location.hash.slice(1)||'home');
-function goto(k){if(!CLEAN){location.hash=k;return}if(k===RK)return;RK=k;history.pushState(null,'',key2path(k));scrollTo(0,0);onroute()}
+function goto(k){if(k===rkey())return;for(const x in LEN)if(x.startsWith(k+'|'))delete LEN[x];if(!CLEAN){location.hash=k;return}RK=k;history.pushState(null,'',key2path(k));scrollTo(0,0);onroute()}
 function route(){const h=rkey();const i=h.indexOf('-');const v=i>0?h.slice(0,i):h,arg=i>0?decodeURIComponent(h.slice(i+1)):'';return V[v]?[v,arg]:h==='search'?['explore','']:['home','']}
 function nav(){const[v,arg]=route(),m=me(),n=unread();
   const items=[['home','Home','home'],['explore','Explore','search']].concat(m?[['notifications','Notifications','bell'],['bookmarks','Bookmarks','bookmark']]:[],[['companies','Companies','building'],['marketplace','Freedom Marketplace','store']],m?[['u-'+st.me,'Profile','user']]:[],st.admin?[['review','Review','sad']]:[]);
@@ -303,13 +316,27 @@ function side(){const[v]=route(),m=me();
 function playing(html){if(!$('#main iframe.vid'))return false;const t=document.createElement('div');t.innerHTML=html;
   const a=[...document.querySelectorAll('#main .acts')],b=[...t.querySelectorAll('.acts')],id=x=>x.querySelector('[data-id]').dataset.id;
   if(a.length!==b.length||a.some((x,i)=>id(x)!==id(b[i])))return false;a.forEach((x,i)=>x.replaceWith(b[i]));return true}
-function draw(keep){const[v,arg]=route(),y=scrollY;document.body.dataset.d=st.d;
+/* The tab says where you are, in the same words as each address's own page (build_static.py). */
+const NAMES={explore:'Explore',companies:'Companies',platform:'Platform',marketplace:'Freedom Marketplace',notifications:'Notifications',bookmarks:'Bookmarks',review:'Review'};
+function title(v,arg){const p=v==='i'&&post(arg),a=v==='u'?acc(arg):p&&acc(p.by);
+  return v==='u'&&a?`${a.n} (@${arg}) / American Stack`:a?`${a.n} on American Stack`:NAMES[v]?NAMES[v]+' / American Stack':'American Stack'}
+function draw(keep){const[v,arg]=route(),y=scrollY;document.body.dataset.d=st.d;REST=null;document.title=title(v,arg);
   nav();side();if(!(keep&&playing(V[v](arg))))$('#main').innerHTML=V[v](arg);
   let j=$('#joinbar');if(!me()&&!j){j=document.createElement('div');j.id='joinbar';j.className='join';j.innerHTML='<div><div class="g"><b>Open-source your sovereign ideas</b><span>People on American Stack see new ideas first.</span></div>'+(LIVE?'':'<button data-a="praxisin" style="background:none;color:#fff;border:1px solid rgba(255,255,255,.6)">Sign in with Praxis</button>')+'<button data-a="join">'+(LIVE?(SIGNIN||EMAILIN||Object.values(WAYS).some(Boolean)?'Join':'Opens soon'):'Join')+'</button></div>';document.body.appendChild(j)}else if(me()&&j)j.remove();
   let f=$('.fab');if(!f){f=document.createElement('button');f.className='fab';f.setAttribute('aria-label','Post');f.innerHTML=ic('pen');document.body.appendChild(f)}f.dataset.a=me()?'compose':'join';
   scrollTo(0,keep?y:0);watch()}
 const IO='IntersectionObserver'in window?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.intersectionRatio>=.6){if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const pr=v.play();if(pr)pr.catch(()=>{})}}else v.pause()}),{threshold:[0,.6]}):null;
-function watch(){if(IO){IO.disconnect();document.querySelectorAll('main video').forEach(v=>{IO.observe(v);v.addEventListener('loadedmetadata',()=>{const d=v.parentNode.querySelector('.dur');if(d&&isFinite(v.duration))d.textContent='0:'+String(Math.round(v.duration)).padStart(2,'0')},{once:true})})}}
+/* A video's picture is fetched when the video comes near the screen: browsers have no lazy loading for it. */
+const near=v=>{if(v.dataset.poster){v.poster=v.dataset.poster;delete v.dataset.poster}};
+const PO='IntersectionObserver'in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){near(e.target);PO.unobserve(e.target)}}),{rootMargin:'900px 0px'}):null;
+/* Long lists are drawn a screenful at a time, and grow as the reader comes near the end. Back finds the same length again. */
+const PAGE=16,LEN={};let REST=null;
+const lkey=()=>[rkey(),tab.home,tab.prof,tab.srch,Q?Q.k+Q.v:''].join('|');
+const MO='IntersectionObserver'in window?new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))more()},{rootMargin:'1500px 0px'}):null;
+function more(){const e=$('#more');if(!e||!REST)return;const add=REST.l.slice(REST.n,REST.n+PAGE);REST.n+=add.length;LEN[REST.k]=REST.n;e.insertAdjacentHTML('beforebegin',add.map(cell).join(''));if(REST.n>=REST.l.length){e.remove();REST=null}watch()}
+function watch(){if(MO){MO.disconnect();const e=$('#more');if(e)MO.observe(e)}
+  if(PO){PO.disconnect();document.querySelectorAll('main video[data-poster]').forEach(v=>PO.observe(v))}else document.querySelectorAll('main video').forEach(near);
+  if(IO){IO.disconnect();document.querySelectorAll('main video').forEach(v=>{IO.observe(v);v.addEventListener('loadedmetadata',()=>{const d=v.parentNode.querySelector('.dur');if(d&&isFinite(v.duration))d.textContent='0:'+String(Math.round(v.duration)).padStart(2,'0')},{once:true})})}}
 let tt;function toast(t,undo){clearTimeout(tt);let e=$('.toast');if(!e){e=document.createElement('div');e.className='toast';e.setAttribute('role','status');document.body.appendChild(e)}e.innerHTML=`<span>${E(t)}</span>${undo?'<button data-a="undo">Undo</button>':''}`;LAST=undo||null;tt=setTimeout(()=>e.remove(),4000)}
 const layer=$('#layer');
 function closeAll(){layer.innerHTML='';document.body.style.overflow=''}
@@ -348,12 +375,12 @@ const slug=s=>s.toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,15);
 const need=()=>{if(me())return 1;join();return 0};
 const A={
 close(el,ev){if(ev.target===el||el.dataset.x)closeAll()},
+reload(){location.reload()},
 tab(el){tab[el.dataset.k]=el.dataset.v;draw(el.dataset.k!=='home'&&el.dataset.k!=='exp'&&el.dataset.k!=='srch'&&el.dataset.k!=='noti')},
 back(){history.length>1?history.back():goto('home')},
 follow(el){if(!need())return;const h=el.dataset.h,i=st.fol.indexOf(h);i<0?st.fol.push(h):st.fol.splice(i,1);save();draw(1);if(i<0)toast(`You followed @${h}`);send(i<0?'POST':'DELETE',`/api/accounts/${h}/follow`)},
 like(el){if(!need())return;const id=el.dataset.id,p=post(id),was=st.like.includes(id);if(LIVE&&p)p.likes=Math.max(0,(p.likes||0)+(was?-1:1));tog(st.like,id);send(was?'DELETE':'POST',`/api/posts/${id}/like`)},
 bm(el){if(!need())return;const on=tog(st.bm,el.dataset.id);send(on?'POST':'DELETE',`/api/posts/${el.dataset.id}/bookmark`);toast(on?'Added to your Bookmarks':'Removed from your Bookmarks')},
-viewsinfo(){toast('View counts come with the live network')},
 reply(el){if(!need())return;draft={t:'',arch:null,img:null,re:el.dataset.id,q:null};compose()},
 rmenu(el){if(!need())return;const id=el.dataset.id,on=st.rp.some(r=>r.id===id);menu(el,[['repost','repost',on?'Undo repost':'Repost',`data-id="${E(id)}"`],['buildon','pen','Build on',`data-id="${E(id)}"`]])},
 repost(el){const id=el.dataset.id,i=st.rp.findIndex(r=>r.id===id),p=post(id);i<0?st.rp.unshift({id,ts:Date.now()}):st.rp.splice(i,1);if(LIVE&&p)p.reposts=Math.max(0,(p.reposts||0)+(i<0?1:-1));save();closeAll();draw(1);send(i<0?'POST':'DELETE',`/api/posts/${id}/repost`)},
@@ -379,7 +406,7 @@ play(el){const v=post(el.dataset.id).v,f=document.createElement('iframe');f.clas
 zoom(el,ev,arc){const p=post(el.dataset.id);A.unzoom();const d=document.createElement('div');d.className='lb';d.dataset.a='unzoom';const two=p.d&&1;
   d.innerHTML=`<button data-a="unzoom" aria-label="Close">${ic('close')}</button>${arc||!p.clip?`<img src="${arc?fig(p):pic(p)}" alt="${arc?'Reference architecture':''}">`:`<video src="clip/${p.fig}.mp4" poster="${pic(p)}" controls autoplay muted loop playsinline></video>`}${two?`<button class="sw" data-a="${arc?'zoom':'zoomarch'}" data-id="${E(p.id)}">${arc?(p.clip?'Simulation':'Picture'):'Architecture'}</button>`:''}`;document.body.appendChild(d);$('button',d).focus()},
 zoomarch(el,ev){A.zoom(el,ev,1)},
-fresh(){NEWN=0;try{localStorage.setItem(KEYV,nowT())}catch(e){}build(RAW);scrollTo(0,0);draw()},
+fresh(){NEWN=0;try{localStorage.setItem(KEYV,nowT())}catch(e){}build(RAW);for(const x in LEN)delete LEN[x];scrollTo(0,0);draw()},
 unzoom(el,ev){if(ev&&ev.target.closest('video,img'))return;const l=$('.lb');if(l)l.remove()},
 open(){if(innerWidth>=500&&me()){draft={t:'',arch:null,img:null,re:null,q:null};compose()}},
 compose(el){if(!need())return;draft={t:'',arch:null,img:null,re:null,q:null};compose();if(el.dataset.v==='praxis')A.praxis();if(el.dataset.v==='img')$('#file').click()},
@@ -468,13 +495,14 @@ if(CLEAN){new MutationObserver(m=>m.forEach(x=>x.addedNodes.forEach(n=>{if(n.nod
 function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowerCase())).forEach(n=>c[n]=(c[n]||0)+1));
   OBJ=Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);if(!st.seen&&SEED.length)st.seen=Math.max(...SEED.map(ts))-7*864e5}
 (async()=>{try{
-  D=await (await fetch('ideas.json?v=1f9f3abd5f')).json();D.forEach(x=>IDEAS[x.id]=x);
-  (await fetch('open.json?v=1f9f3abd5f').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
-  (await fetch('heroes.json?v=1f9f3abd5f').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>HERO[x.h]=x);
-  (await fetch('videos.json?v=1f9f3abd5f').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>VID['video:'+x.id]=x);
-  (await fetch('impact.json?v=1f9f3abd5f').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>IMP[x.id]=x);   // impact/impact.py
+  /* Everything is asked for at the same time: one after another took seven trips to the server before the first idea. */
+  if(STATIC)firstclock();
+  const opt=f=>getj(f).catch(()=>[]),fill=(o,k)=>l=>l.forEach(x=>o[k(x)]=x),state=STATIC||API?getstate():null;if(state)state.catch(()=>0);
+  await Promise.all([getj(()=>fetch('ideas.json?v=3d23a2c9a1')).then(l=>{D=l;fill(IDEAS,x=>x.id)(l)}),
+    opt(()=>fetch('open.json?v=3d23a2c9a1')).then(fill(OPEN,x=>'open:'+x.id)),opt(()=>fetch('heroes.json?v=3d23a2c9a1')).then(fill(HERO,x=>x.h)),
+    opt(()=>fetch('videos.json?v=3d23a2c9a1')).then(fill(VID,x=>'video:'+x.id)),opt(()=>fetch('impact.json?v=3d23a2c9a1')).then(fill(IMP,x=>x.id))]);   // impact/impact.py
   LIVE=STATIC||!!API||location.protocol.startsWith('http')&&await fetch('/api/health').then(r=>r.ok&&r.headers.get('content-type').includes('json')).catch(()=>false);
-  if(LIVE){if(!await sync(1))throw 0;
+  if(LIVE){if(!await sync(1,state))throw 0;
     const f=new URLSearchParams(location.search).get('signin');if(f){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast({declined:'You chose not to sign in.',expired:'That sign in took too long. Please try again.',suspended:'This account is suspended.'}[f]||'Sign in did not work. Please try again.'),300)}}
   else{SEED=D.filter(x=>x.clip).map(x=>({id:x.id,by:x.by,text:x.t+' '+x.s,date:x.date,fig:x.fig,clip:x.clip,d:x,...impact(x.id,x.t+' '+x.s)}));objects();if(st.me&&!acc(st.me))st.me='umar'}
-  draw()}catch(e){$('#main').innerHTML=empty('The ideas did not load','Reload the page to try again.')}})();
+  draw()}catch(e){$('#main').innerHTML=empty('The ideas did not load','Check your connection, then try again.','<button class="bk" data-a="reload">Try again</button>')}})();
