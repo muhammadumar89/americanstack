@@ -1,0 +1,36 @@
+# Goes into the site's repository (americanstack) as .github/workflows/aws.yml once deploy/aws/pages.tf is applied.
+# It puts the same built files in the pages bucket on AWS that pages.yml gives to GitHub Pages, so both copies stay
+# level until, and for two weeks after, the address is switched. The distribution id below is the one in
+# `terraform output pages_publish` (it is an address, not a secret).
+name: aws
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: aws-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make the folder for the bucket
+        run: |
+          mkdir /tmp/out
+          rsync -a --exclude .git --exclude .github --exclude .gitignore --exclude .claude --exclude __pycache__ --exclude _site --exclude src --exclude build.py --exclude CNAME --exclude .nojekyll ./ /tmp/out/
+          cd /tmp/out
+          # /about (a folder, no slash) is sent on to /about/, as GitHub Pages does; a real page of that name is kept
+          find . -mindepth 2 -name index.html | while read -r f; do d="${f%/index.html}"; d="${d#./}"; [ -e "$d.html" ] || printf '<!doctype html><meta charset="utf-8"><title>American Stack</title><link rel="canonical" href="/%s/"><meta http-equiv="refresh" content="0; url=/%s/"><a href="/%s/">Continue</a>\n' "$d" "$d" "$d" > "$d.html"; done
+          test -f index.html && test -f home.html && test -f 404.html && test -f app.js && test -f state.json && test -f overview/index.html
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::455200060866:role/tof-github-pages
+          aws-region: us-east-1
+      - name: Publish
+        run: |
+          aws s3 sync /tmp/out "s3://tof-pages-455200060866" --delete --cache-control "max-age=600" --no-progress
+          aws cloudfront create-invalidation --distribution-id "E4H3I6ZVF1B8A" --paths "/*" --query Invalidation.Id --output text
