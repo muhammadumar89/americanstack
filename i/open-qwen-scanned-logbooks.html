@@ -44,7 +44,7 @@ h1,h2,h3,p{margin:0}
 .ni{display:flex;padding:4px 0;width:100%}
 .ni>span{display:flex;align-items:center;padding:12px;border-radius:9999px;font-size:20px;line-height:24px;position:relative}
 .ni .ic{width:26.25px;height:26.25px}
-.ni b{font-weight:400;margin:0 16px 0 20px}
+.ni b{font-weight:400;margin:0 4px 0 20px;white-space:nowrap}.ni b.long{font-size:18px}
 .ni.on b{font-weight:700}
 .ni.on .ic{stroke-width:2.4}
 .dot{position:absolute;left:26px;top:8px;min-width:17px;height:17px;border-radius:9px;background:var(--blue);color:#fff;font:400 11px/17px inherit;text-align:center;padding:0 4px;border:1px solid var(--bg);box-sizing:content-box}
@@ -222,6 +222,17 @@ main{width:600px;max-width:100%;flex:none;border:solid var(--line);border-width:
 .li .g{flex:1;min-width:0}
 .li>.ic{color:var(--mut);width:18.75px;height:18.75px}
 .sec{font-size:20px;line-height:24px;font-weight:800;padding:12px 16px}
+/* Freedom Marketplace */
+.mk-in{padding:4px 16px 14px}
+.mk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 16px 16px}
+.mkc{border:1px solid var(--line2);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.mkp{display:block;width:100%;background:#0f1419;font-size:11px;font-weight:600}.mkp text{fill:#f7f9f9}
+.mkb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.mkb h2{font-size:18px;line-height:22px;font-weight:800}
+.mkb .mut{font-size:14px;line-height:19px}
+.mks{margin-top:auto;padding-top:4px;font-size:13px;line-height:18px;color:var(--mut)}.mks .tag{display:table;margin:0 0 4px;color:var(--tx);font-weight:700}
+.mka{display:flex;flex-wrap:wrap;gap:8px}.mka a{margin:0}
+@media(max-width:560px){.mk{grid-template-columns:minmax(0,1fr)}}
 /* overlay */
 .ov{position:fixed;inset:0;z-index:20;background:var(--mask);display:flex;justify-content:center;align-items:flex-start;overflow-y:auto}
 .dlg{background:var(--bg);border-radius:16px;width:600px;max-width:100%;margin-top:5vh;margin-bottom:5vh;min-height:0}
@@ -281,6 +292,6 @@ a.tr{color:inherit;text-decoration:none}a.tr:hover{background:var(--hov)}
 <div class="wrap"><header class="nav" id="nav"></header><main id="main"></main><aside class="side" id="side"></aside></div>
 <nav class="bot" id="bot" aria-label="Main"></nav>
 <div id="layer"></div>
-<script src="app.js?v=b33e698ca4"></script>
+<script src="app.js?v=74ca6ae629"></script>
 <noscript><h1>American Stack</h1><p>A community for open sovereign AI ideas for the physical world. Each post states a real problem and shares its end to end architecture for anyone to own and build on.</p><ul><li><a href="https://codeatoms.ai/passing-vessel-safety-us/">A river port that sees a passing ship before the wharf feels it.</a></li><li><a href="https://codeatoms.ai/hospital-imaging-defence-us/">Imaging centers that keep reading scans through a cyber attack.</a></li><li><a href="https://codeatoms.ai/wayside-bearing-watch-us/">Catch the hot bearing two detectors early.</a></li><li><a href="https://codeatoms.ai/engine-mro-shop-us/">An engine shop that always knows its critical path.</a></li><li><a href="https://codeatoms.ai/mobile-robot-fulfilment-centre-saudi-arabia/">A warehouse where robots and people share the floor safely.</a></li><li><a href="https://codeatoms.ai/open-pit-mine-haul-fleet-saudi-arabia/">A haul fleet that says which truck will stop next.</a></li><li><a href="https://codeatoms.ai/wafer-defect-inspection-us/">A chip fab that names the defect and finds the tool behind it.</a></li><li><a href="https://codeatoms.ai/restricted-crop-monitoring-saudi-arabia/">Protect the groundwater from space.</a></li><li><a href="https://codeatoms.ai/steel-production-count-pakistan/">Count every billet where it is made.</a></li><li><a href="https://codeatoms.ai/wildfire-risk-distribution-us/">See the power line that could start a fire, 48 hours early.</a></li></ul><p><a href="https://americanstack.ai/overview/">About American Stack</a> · <a href="https://codeatoms.ai/">Code Atoms</a></p></noscript></body>
 </html>

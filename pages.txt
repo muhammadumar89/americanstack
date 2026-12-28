@@ -2,6 +2,7 @@ home.html
 explore.html
 companies.html
 platform.html
+marketplace.html
 agriculture.html
 americanstack.html
 amir-husain.html
