@@ -59,7 +59,7 @@ function build(s0){RAW=s0;const now=nowT(),s=Object.assign({},s0,{posts:s0.posts
   objects()}
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
-async function sync(quiet){try{if(STATIC)await clock();const r=await (STATIC?fetch('state.json?v=a03750ce21'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
+async function sync(quiet){try{if(STATIC)await clock();const r=await (STATIC?fetch('state.json?v=eff5bcc327'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 const IMP={};   // post id -> its impact on the world, judged without knowing who posted it
 const impact=(id,text)=>{const r=IMP[id];return r&&r.text===String(text).slice(0,280)?{imp:r.imp,why:r.why}:{}};   // a reworded post has no score until it is judged again
@@ -456,17 +456,22 @@ addEventListener('hashchange',()=>{if(!CLEAN)return onroute();const k=oldkey();i
 addEventListener('popstate',()=>{if(!CLEAN)return;const k=oldkey()||path2key(location.pathname);if(k!==RK){RK=k;onroute()}});
 /* Every link inside the app shows its clean address, so it can be copied or opened in a new tab. */
 const tidy=r=>{if(CLEAN)(r.querySelectorAll?r.querySelectorAll('a[href^="#"]'):[]).forEach(a=>{const k=a.getAttribute('href').slice(1);if(k){a.dataset.k=k;a.setAttribute('href',key2path(k))}})};
+/* Home pressed while already on the feed does what X does: back to the top, with the new posts in (Umar, 28 Dec 2026:
+   he clicked Home and nothing happened). The logo and the phone menu's Home are the same link. */
+document.addEventListener('click',ev=>{const a=ev.target.closest('a[data-k="home"],a[href="#home"]');
+  if(!a||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||route()[0]!=='home'||(typeof Q!=='undefined'&&Q))return;
+  ev.preventDefault();scrollTo(0,0);sync(1).then(()=>A.fresh())});
 if(CLEAN){new MutationObserver(m=>m.forEach(x=>x.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches&&n.matches('a[href^="#"]'))tidy({querySelectorAll:()=>[n]});tidy(n)}}))).observe(document.documentElement,{childList:true,subtree:true});
   document.addEventListener('click',ev=>{const a=ev.target.closest('a[data-k]');if(!a||ev.defaultPrevented||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||a.target==='_blank')return;ev.preventDefault();goto(a.dataset.k)})}
 
 function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowerCase())).forEach(n=>c[n]=(c[n]||0)+1));
   OBJ=Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);if(!st.seen&&SEED.length)st.seen=Math.max(...SEED.map(ts))-7*864e5}
 (async()=>{try{
-  D=await (await fetch('ideas.json?v=a03750ce21')).json();D.forEach(x=>IDEAS[x.id]=x);
-  (await fetch('open.json?v=a03750ce21').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
-  (await fetch('heroes.json?v=a03750ce21').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>HERO[x.h]=x);
-  (await fetch('videos.json?v=a03750ce21').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>VID['video:'+x.id]=x);
-  (await fetch('impact.json?v=a03750ce21').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>IMP[x.id]=x);   // impact/impact.py
+  D=await (await fetch('ideas.json?v=eff5bcc327')).json();D.forEach(x=>IDEAS[x.id]=x);
+  (await fetch('open.json?v=eff5bcc327').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
+  (await fetch('heroes.json?v=eff5bcc327').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>HERO[x.h]=x);
+  (await fetch('videos.json?v=eff5bcc327').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>VID['video:'+x.id]=x);
+  (await fetch('impact.json?v=eff5bcc327').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>IMP[x.id]=x);   // impact/impact.py
   LIVE=STATIC||!!API||location.protocol.startsWith('http')&&await fetch('/api/health').then(r=>r.ok&&r.headers.get('content-type').includes('json')).catch(()=>false);
   if(LIVE){if(!await sync(1))throw 0;
     const f=new URLSearchParams(location.search).get('signin');if(f){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast({declined:'You chose not to sign in.',expired:'That sign in took too long. Please try again.',suspended:'This account is suspended.'}[f]||'Sign in did not work. Please try again.'),300)}}
