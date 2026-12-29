@@ -27,6 +27,7 @@ One assistant for a ministry, inside its own data room: each department signs in
 - If a version, a sha256 or a result is not what the step says, stop and tell your person.
 - Where a step says "Ask first", wait for a clear yes. The same goes for spending money, using real people's data, opening anything to a network and accepting a licence.
 - Keep keys, passwords and private papers out of the repository and out of your messages.
+- When every line of "It is finished when" that can be proven here is true, say "Building is done" and stop. The selling path starts only after your person's yes.
 - After each step say what you saw. If you did not run something, say so.
 
 ## Ask your person first
@@ -215,6 +216,101 @@ What no online computer can replace: The ministry's own data room. Its papers an
   You should see: The numbers did not drop. If they did, go back to the last model.
 
   Source: Our design, not from the project.
+
+## Selling path: when the building is done
+
+The idea and the project stay free for everyone. What you sell is your work: setting it up at one customer, teaching the people, and looking after it.
+
+Who buys it: The IT head of a public office, a university or a regulated company that may not send its files abroad.
+
+Rules for selling:
+
+- No email, message, post, call or payment without a yes to that exact one. A yes to one is not a yes to the next.
+- Every account is your person's own: email, LinkedIn, Apollo. They sign in themselves. Never ask for a password.
+- Say only what you saw work. No customers, numbers or praise that are not real. If it was only tried with sample files, say so.
+- Names and addresses of possible buyers stay in one file on your person's computer, never in the repository.
+- Few and personal. If you cannot say in one sentence why this person needs it, leave them out.
+
+- [ ] **S1.** Go through "It is finished when" line by line and show the proof of each. Some lines need a real customer, real files or real equipment: put those on a list called "to prove in the trial". When all the others are true with sample files, tell your person: "Building is done. Here it is working, and this is what we can prove only at a customer. Shall we start selling it?"
+
+  **Ask first:** Selling starts only after a clear yes. If your person built it for themselves, stop here: that is a good end too.
+
+  You should see: Your person has seen it work and says yes. If a line that sample files can prove is not true, go back to building.
+
+- [ ] **S2.** Check that you may sell it, and write the offer on one page. Offer: You install it on one server of theirs, bring in two departments, measure, and hand it to their own IT team. Take care: Public offices often must buy through a tender: ask how they buy before you offer. Read the licence of the model you serve as well as the engine's. Secret papers need their security service's rules.
+
+  **Ask first:** Your person decides the offer and the price.
+
+  You should see: One page your person agrees with: what the customer gets, what it does not do, what it needs from them, and a price. For the price, ask three possible buyers what the work costs them today, and stay under it. We have no price that is proven yet.
+
+- [ ] **S3.** Make a pitch video of about 30 seconds from your screen recording. This one is for buyers, so no code and no agents in it. First 8 seconds, the problem: "Do your departments want an assistant that you are not allowed to send files to?" Next 15 seconds, the result: Two invented departments ask at the same time, and the monthly page shows how much each used without showing what they asked. Last 7 seconds, the offer: "I can try it with one department and papers that are public." Your person speaks it in their own voice. Write the words for them in their own way of talking.
+
+  **Ask first:** Your person watches the final video and says yes before anyone else sees it.
+
+  You should see: A short video with sample files only, that your person likes. Keep the longer recording of the building too: it is for other builders.
+
+- [ ] **S4.** Find the first buyers in your person's own Apollo account. It connects to Claude and ChatGPT, on the free plan too if they join with a work email. Look for: The IT head of a public office, a university or a regulated company that may not send its files abroad. Job titles: Head of IT, CIO, Director of Digital Services, Information Security Manager. Words for the company: government administration, public sector, university, regulated industry. Company size: 200 to 5000 people. Choose the country your person can serve. Searching for people costs no credits; opening an email address does. Without Apollo, use the companies' own websites and people your person already knows.
+
+  **Ask first:** Show the list first. Your person strikes out names, and says yes to the credits it will cost, before you open any email address.
+
+  You should see: A list of 10 to 20 people in buyers.csv, each with one sentence that says why this person has this problem.
+
+  Read first: [Apollo in Claude and ChatGPT](https://docs.apollo.io/docs/apollo-mcp), [Apollo's terms](https://www.apollo.io/terms)
+
+- [ ] **S5.** Write one short email for each person on the list, starting from the draft below. Change the first sentence so that it is about them.
+
+  **Ask first:** Your person reads and changes every email, and sends it from their own mailbox. Start with 5, wait for answers, then the next 5. Write once more after a week, then stop. Anyone who says no is never written to again. Rules differ by country: in the United States they cover business email too; in the United Kingdom you need a yes first to write to a person who trades under their own name. Look up the customer's country.
+
+  You should see: A draft for each person, under 120 words, with your person's real name, their postal address and an easy way to say no.
+
+  Read first: [United States rules for business email](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business), [United Kingdom rules for business email](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/business-to-business-marketing/)
+
+- [ ] **S6.** Write the LinkedIn post from the draft below, with the pitch video. It goes on your person's own profile, or their company's page.
+
+  **Ask first:** Your person presses Post themselves. LinkedIn does not allow software that posts, connects or sends messages on its own, and can close the account. Drafting is fine.
+
+  You should see: A post that sounds like your person.
+
+  Read first: [LinkedIn on software that is not allowed](https://www.linkedin.com/help/linkedin/answer/a1341387)
+
+- [ ] **S7.** Win the first customer. For everyone who answers, prepare a call of 15 minutes: their problem, a look at it working, and the trial: one department and papers that are public. Prove the lines on the "to prove in the trial" list there, and tell the customer the true result. After a good trial, agree in writing what they get, the price, who may see their files and how either side can stop.
+
+  **Ask first:** Real files of a customer need the customer's yes in writing. Your person signs, never the agent. Before the first contract ask someone who knows the law and the tax of your country.
+
+  You should see: One customer who uses it with their own work and pays for it.
+
+- [ ] **S8.** Every Friday count, from what really happened: emails sent, answers, trials, paying customers, money in and money spent. Change one thing at a time: the list, the first sentence or the offer.
+
+  You should see: Five true numbers. If 20 good emails bring no answer, the problem or the buyer is wrong: talk to three people before you write more.
+
+Draft of the email:
+
+```text
+Subject: a question about your work
+
+Hello NAME,
+
+Do your departments want an assistant that you are not allowed to send files to?
+
+I have built a tool that gives every department its own key and fair share of one open model in your own data room. Here it is in 30 seconds: LINK
+
+May I try it with one department and papers that are public? This is an offer from my own small business. If it is not for you, answer "no" and I will not write again.
+
+YOUR NAME
+YOUR BUSINESS, YOUR POSTAL ADDRESS
+```
+
+Draft of the LinkedIn post:
+
+```text
+Do your departments want an assistant that you are not allowed to send files to?
+
+I built something for that: it gives every department its own key and fair share of one open model in your own data room. It started from an idea about vLLM on American Stack.
+
+In the video you see it working with sample files. If this is your work, write to me: I would like to try it with one department and papers that are public.
+
+The idea and the steps are free on americanstack.ai.
+```
 
 ## Limits
 
