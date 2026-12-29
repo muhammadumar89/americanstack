@@ -69,7 +69,7 @@ function build(s0){RAW=s0;const now=nowT(),s=Object.assign({},s0,{posts:s0.posts
   objects()}
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
-const getstate=ask=>getj(()=>STATIC?(ask?fetch('./state.json',{cache:'no-cache'}) /* Home asks the site itself, not the browser's ten minute copy, and not the copy named by this build (publish_stack.py names only the plain fetch) */:fetch('state.json?v=59c30be2fa')):fetch(API+'/api/state',{credentials:'include'}));
+const getstate=ask=>getj(()=>STATIC?(ask?fetch('./state.json',{cache:'no-cache'}) /* Home asks the site itself, not the browser's ten minute copy, and not the copy named by this build (publish_stack.py names only the plain fetch) */:fetch('state.json?v=68cbf77c62')):fetch(API+'/api/state',{credentials:'include'}));
 async function sync(quiet,got){try{const c=STATIC?(CLOCK||clock()):0;CLOCK=null;const s=await (got||getstate());await c;build(s);if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 const IMP={};   // post id -> its impact on the world, judged without knowing who posted it
@@ -260,11 +260,15 @@ u(h){const a=acc(h);if(!a)return bar('Profile')+empty('This account doesn\u2019t
   const ideas=own.filter(p=>!p.re),isMe=h===st.me;
   const first=ideas.length?new Date(Math.min(...ideas.map(ts))):new Date(LIVE&&ACCTS[h]?ACCTS[h].joined:Date.now());
   const sv=ACCTS[h]||{};const fing=LIVE?sv.following||0:isMe?st.fol.length:0,fers=LIVE?sv.followers||0:st.fol.includes(h)?1:0;
-  const tabsL=a.co&&!STACK[h]?[['ideas','Ideas'],['aff','Affiliates'],['arch','Architectures']]:[['ideas','Ideas'],['rep','Replies'],['arch','Architectures']].concat(isMe?[['likes','Would build']]:[]);
-  if(!tabsL.some(t=>t[0]===tab.prof))tab.prof='ideas';
+  /* A person's page (Umar, 29 Dec 2026): first the ideas of theirs that rank best by impact, then their posts, then what their agent posted. Places only, never a score. */
+  const person=!a.co&&!a.ch&&!a.grp&&!CH[h]&&!BOT[h],mine=person?ideas.filter(p=>!p.ag):ideas,bot=person?ideas.filter(p=>p.ag):[],best=person?ideas.filter(p=>p.imp).sort((x,y)=>y.imp-x.imp||ts(y)-ts(x)):[];
+  const tabsL=a.co&&!STACK[h]?[['ideas','Ideas'],['aff','Affiliates'],['arch','Architectures']]:(person?[['top','Top ideas'],['ideas','Posts'],['agent','Agent posts']]:[['ideas','Ideas']]).concat([['rep','Replies'],['arch','Architectures']],isMe?[['likes','Would build']]:[]);
+  if(!tabsL.some(t=>t[0]===tab.prof))tab.prof=best.length?'top':'ideas';
   let body;
-  if(tab.prof==='ideas'){const rp=isMe?st.rp.map(r=>({p:post(r.id),t:r.ts,rp:h})).filter(x=>x.p):[];
-    body=feed(ideas.map(p=>({p,t:ts(p)})).concat(rp).sort((x,y)=>y.t-x.t),empty(isMe?'Share your first idea':CH[h]?'No reference architecture yet':`@${E(h)} hasn\u2019t posted`,isMe?'Say it in two or three easy lines and attach its reference architecture.':CH[h]?'Community ideas for this sector are under Community.':'When they do, their ideas will show up here.',isMe?'<button class="bk" data-a="compose">Share an idea</button>':''))}
+  if(tab.prof==='top')body=feed(best.map(p=>({p})),empty(isMe?'No ranked idea yet':`@${E(h)} has no ranked idea yet`,'Every idea is judged for its impact on the world. The ones that rank best show up here first.',isMe?'<button class="bk" data-a="compose">Share an idea</button>':''));
+  else if(tab.prof==='agent')body=feed(bot.sort((x,y)=>ts(y)-ts(x)).map(p=>({p})),empty(isMe?'Your agent hasn\u2019t posted yet':`@${E(h)}\u2019s agent hasn\u2019t posted`,isMe?'Your own agent can share ideas here as you. Its posts carry a small Agent tag.':'Ideas their agent shares show up here.',isMe&&LIVE&&AGENTS?'<button class="bk" data-a="agentkeys">Let your agent post</button>':''));
+  else if(tab.prof==='ideas'){const rp=isMe?st.rp.map(r=>({p:post(r.id),t:r.ts,rp:h})).filter(x=>x.p):[];
+    body=feed(mine.map(p=>({p,t:ts(p)})).concat(rp).sort((x,y)=>y.t-x.t),empty(isMe?'Share your first idea':CH[h]?'No reference architecture yet':`@${E(h)} hasn\u2019t posted`,isMe?'Say it in two or three easy lines and attach its reference architecture.':CH[h]?'Community ideas for this sector are under Community.':'When they do, their ideas will show up here.',isMe?'<button class="bk" data-a="compose">Share an idea</button>':''))}
   else if(tab.prof==='rep')body=feed(own.filter(p=>p.re).sort((x,y)=>ts(y)-ts(x)).map(p=>({p})),empty(isMe?'You haven\u2019t replied yet':`@${E(h)} hasn\u2019t replied`,'Replies show up here.'));
   else if(tab.prof==='arch'){const m=ideas.filter(fig);body=m.length?`<div class="grid">${m.map(p=>`<button data-go="i-${E(p.id)}" aria-label="${E(p.text)}"><img src="${fig(p)}" alt="" loading="lazy"></button>`).join('')}</div>`:empty('No architectures yet','Reference architectures attached to ideas show up here.')}
   else if(tab.prof==='likes')body=feed(st.like.map(post).filter(Boolean).map(p=>({p})),empty('Nothing here yet','Tap the hammer on an idea you\u2019d build. It shows up here.'));
@@ -530,7 +534,7 @@ document.addEventListener('keydown',ev=>{
   if(ev.key==='Enter'&&(ev.target.id==='q'||ev.target.id==='sq')){const v=ev.target.value.trim();if(!v)return;Q={k:'q',v};tab.srch='top';if(rkey()==='explore')draw();else goto('explore')}
   if(ev.key==='Enter'&&(ev.metaKey||ev.ctrlKey)&&ev.target.id==='ct')A.publish();
   if(ev.key==='Enter'&&(ev.target.id==='jn'||ev.target.id==='jh'))A.joined()});
-function onroute(){closeAll();A.unzoom();const d=$('.drawer');if(d)d.remove();if(route()[0]!=='explore')Q=null;tab.prof='ideas';draw()}
+function onroute(){closeAll();A.unzoom();const d=$('.drawer');if(d)d.remove();if(route()[0]!=='explore')Q=null;tab.prof='';draw()}
 addEventListener('hashchange',()=>{if(!CLEAN)return onroute();const k=oldkey();if(k){RK=k;history.replaceState(null,'',key2path(k));onroute()}});
 addEventListener('popstate',()=>{if(!CLEAN)return;const k=oldkey()||path2key(location.pathname);if(k!==RK){RK=k;onroute()}});
 /* Every link inside the app shows its clean address, so it can be copied or opened in a new tab. */
@@ -549,9 +553,9 @@ function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowe
   /* Everything is asked for at the same time: one after another took seven trips to the server before the first idea. */
   if(STATIC)firstclock();
   const opt=f=>getj(f).catch(()=>[]),fill=(o,k)=>l=>l.forEach(x=>o[k(x)]=x),state=STATIC||API?getstate():null;if(state)state.catch(()=>0);
-  await Promise.all([getj(()=>fetch('ideas.json?v=59c30be2fa')).then(l=>{D=l;fill(IDEAS,x=>x.id)(l)}),
-    opt(()=>fetch('open.json?v=59c30be2fa')).then(fill(OPEN,x=>'open:'+x.id)),opt(()=>fetch('heroes.json?v=59c30be2fa')).then(fill(HERO,x=>x.h)),
-    opt(()=>fetch('videos.json?v=59c30be2fa')).then(fill(VID,x=>'video:'+x.id)),opt(()=>fetch('impact.json?v=59c30be2fa')).then(fill(IMP,x=>x.id))]);   // impact/impact.py
+  await Promise.all([getj(()=>fetch('ideas.json?v=68cbf77c62')).then(l=>{D=l;fill(IDEAS,x=>x.id)(l)}),
+    opt(()=>fetch('open.json?v=68cbf77c62')).then(fill(OPEN,x=>'open:'+x.id)),opt(()=>fetch('heroes.json?v=68cbf77c62')).then(fill(HERO,x=>x.h)),
+    opt(()=>fetch('videos.json?v=68cbf77c62')).then(fill(VID,x=>'video:'+x.id)),opt(()=>fetch('impact.json?v=68cbf77c62')).then(fill(IMP,x=>x.id))]);   // impact/impact.py
   LIVE=STATIC||!!API||location.protocol.startsWith('http')&&await fetch('/api/health').then(r=>r.ok&&r.headers.get('content-type').includes('json')).catch(()=>false);
   if(LIVE){if(!await sync(1,state))throw 0;
     const f=new URLSearchParams(location.search).get('signin');if(f){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast({declined:'You chose not to sign in.',expired:'That sign in took too long. Please try again.',suspended:'This account is suspended.'}[f]||'Sign in did not work. Please try again.'),300)}}
