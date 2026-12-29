@@ -46,6 +46,7 @@ thomas-wolf.html
 uaestack.html
 umar.html
 warehousing.html
+i/video-founder-journey.html
 i/grid-control-room-saudi-arabia.html
 i/passenger-rail-fleet-saudi-arabia.html
 i/tailings-monitoring-us.html
@@ -53,11 +54,11 @@ i/cold-chain-ontology-us.html
 i/canal-irrigation-pakistan.html
 i/open-pvlib-farm-solar-pump-sizing.html
 i/open-wntr-town-pipe-break-plan.html
+i/warehouse-digital-twin-us.html
+i/tank-gauge-integrity-pakistan.html
+i/drone-detection-dispatch-port-germany.html
 i/weld-assembly-quality-vehicle-plant-pakistan.html
 i/structure-phase-construction-saudi-arabia.html
-i/warehouse-digital-twin-us.html
-i/drone-detection-dispatch-port-germany.html
-i/tank-gauge-integrity-pakistan.html
 i/open-obspy-quarry-blast-vibration-record.html
 i/open-pandapower-town-feeder-solar-check.html
 i/open-ortools-small-port-berth-plan.html
