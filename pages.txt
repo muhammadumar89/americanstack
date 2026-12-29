@@ -1,4 +1,5 @@
 home.html
+join.html
 explore.html
 companies.html
 platform.html
