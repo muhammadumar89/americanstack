@@ -67,12 +67,12 @@ function build(s0){RAW=s0;CLOSED=!!s0.closed&&!s0.me;if(s0.data){filld(IDEAS,x=>
   st=Object.assign({},DEF,{d:st.d,me:m?m.h:null,admin:!!(m&&m.admin),fol:m?m.fol:[],like:m?m.like:[],build:m&&m.build?m.build:[],bm:m?m.bm:[],hide:m?m.hide:[],mute:m?m.mute:[],rp:m?m.rp.map(r=>({id:r.id,ts:Date.parse(r.at)})):[],posts:[],co:[],acct:null});
   SEED=[];s.posts.forEach(p=>{const x=p.design&&IDEAS[p.design];
     if(x){if(x.clip)SEED.push({id:p.id,sl:sl(p.design),by:p.by,text:p.text,...(x.at?{ts:Date.parse(p.at)}:{date:p.at.slice(0,10)}),fig:x.fig,clip:x.clip,d:x,...impact(p.design,p.text),likes:p.likes,reposts:p.reposts,bl:p.builders})}
-    else if(!p.design||OPEN[p.design]||VID[p.design])st.posts.push({id:p.id,sl:sl(p.design),by:p.by,text:p.text,ts:Date.parse(p.at),re:p.re||undefined,q:p.q||undefined,likes:p.likes,reposts:p.reposts,ag:p.agent||undefined,held:p.held||undefined,bl:p.builders,pg:p.progress||undefined,o:p.design?OPEN[p.design]:undefined,v:p.design?VID[p.design]:undefined,...(p.design?impact(p.design,p.text):p.imp?{imp:p.imp,why:p.why}:{})})});
+    else if(!p.design||OPEN[p.design]||VID[p.design])st.posts.push({id:p.id,sl:sl(p.design),k:p.k,by:p.by,text:p.text,ts:Date.parse(p.at),re:p.re||undefined,q:p.q||undefined,likes:p.likes,reposts:p.reposts,ag:p.agent||undefined,held:p.held||undefined,bl:p.builders,pg:p.progress||undefined,o:p.design?OPEN[p.design]:undefined,v:p.design?VID[p.design]:undefined,...(p.design?impact(p.design,p.text):p.imp?{imp:p.imp,why:p.why}:{})})});
   objects()}
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
 const PATHAT=STATIC||document.querySelector('link[rel=canonical]')?'':'https://americanstack.ai';   /* path pages are built for the site, never held by the join site's server: a path button there opened "This account doesn't exist" (seen live 29 Dec 2026). tests/e2e_join.js checks. */
-const getstate=ask=>getj(()=>STATIC?(ask?fetch('./state.json',{cache:'no-cache'}) /* Home asks the site itself, not the browser's ten minute copy, and not the copy named by this build (publish_stack.py names only the plain fetch) */:fetch('state.json?v=c4bf0d4ffb')):fetch(API+'/api/state'+(/^i-./.test(rkey())?'?i='+encodeURIComponent(rkey().slice(2)):''),{credentials:'include'}));
+const getstate=ask=>getj(()=>STATIC?(ask?fetch('./state.json',{cache:'no-cache'}) /* Home asks the site itself, not the browser's ten minute copy, and not the copy named by this build (publish_stack.py names only the plain fetch) */:fetch('state.json?v=666459c9be')):fetch(API+'/api/state'+(/^i-./.test(rkey())?'?i='+encodeURIComponent(rkey().slice(2)):''),{credentials:'include'}));
 async function sync(quiet,got){try{const c=STATIC?(CLOCK||clock()):0;CLOCK=null;const s=await (got||getstate());await c;build(s);if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 const IMP={};   // post id -> its impact on the world, judged without knowing who posted it
@@ -115,8 +115,8 @@ function when(p,long){if(p.date){const[y,m,d]=p.date.split('-');return long?`${M
 const posts=()=>st.posts.concat(SEED);
 /* An address made by the read only site names a post by what it shares (/i/open-...): it still lands here, where posts have numbers. */
 const sl=d=>d?String(d).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''):undefined;
-const pa=p=>p.sl||p.id; /* a post's address comes from what it shares, never a row number, here as on the read only site (CLAUDE.md); a member's own post has only its number */
-const post=id=>posts().find(p=>p.id===id)||(/[^0-9]/.test(String(id))?posts().find(p=>p.sl===id):undefined);
+const pa=p=>p.sl||(p.k?p.id+'-'+p.k:p.id); /* a post's address comes from what it shares, never a row number, here as on the read only site (CLAUDE.md); a member's own post has only its number */
+const post=id=>posts().find(p=>p.id===id)||(/[^0-9]/.test(String(id))?posts().find(p=>p.sl===id||p.k&&p.id+'-'+p.k===id):undefined);
 const kids=id=>st.posts.filter(p=>p.re===id).sort((a,b)=>a.ts-b.ts);
 const nRe=id=>kids(id).length,nRp=id=>LIVE?(post(id)||{}).reposts||0:st.rp.filter(r=>r.id===id).length+st.posts.filter(p=>p.q===id).length,nLk=id=>LIVE?(post(id)||{}).likes||0:st.like.includes(id)?1:0;
 const visible=p=>!st.hide.includes(p.id)&&!st.mute.includes(p.by);
@@ -581,9 +581,9 @@ function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowe
   OBJ=Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);if(!st.seen&&SEED.length)st.seen=Math.max(...SEED.map(ts))-7*864e5}
 /* The files the wall is drawn from. Behind sign-up the server gives a visitor empty ones, so they are read again once someone is in. */
 const filld=(o,k)=>l=>l.forEach(x=>o[k(x)]=x);
-function files(){const opt=f=>getj(f).catch(()=>[]);return Promise.all([getj(()=>fetch('ideas.json?v=c4bf0d4ffb')).then(l=>{D=l;filld(IDEAS,x=>x.id)(l)}),
-    opt(()=>fetch('open.json?v=c4bf0d4ffb')).then(filld(OPEN,x=>'open:'+x.id)),opt(()=>fetch('heroes.json?v=c4bf0d4ffb')).then(filld(HERO,x=>x.h)),
-    opt(()=>fetch('videos.json?v=c4bf0d4ffb')).then(filld(VID,x=>'video:'+x.id)),opt(()=>fetch('impact.json?v=c4bf0d4ffb')).then(filld(IMP,x=>x.id))])}   // impact/impact.py
+function files(){const opt=f=>getj(f).catch(()=>[]);return Promise.all([getj(()=>fetch('ideas.json?v=666459c9be')).then(l=>{D=l;filld(IDEAS,x=>x.id)(l)}),
+    opt(()=>fetch('open.json?v=666459c9be')).then(filld(OPEN,x=>'open:'+x.id)),opt(()=>fetch('heroes.json?v=666459c9be')).then(filld(HERO,x=>x.h)),
+    opt(()=>fetch('videos.json?v=666459c9be')).then(filld(VID,x=>'video:'+x.id)),opt(()=>fetch('impact.json?v=666459c9be')).then(filld(IMP,x=>x.id))])}   // impact/impact.py
 (async()=>{try{
   /* Everything is asked for at the same time: one after another took seven trips to the server before the first idea. */
   if(STATIC)firstclock();
