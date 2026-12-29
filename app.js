@@ -69,7 +69,7 @@ function build(s0){RAW=s0;const now=nowT(),s=Object.assign({},s0,{posts:s0.posts
   objects()}
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
-const getstate=ask=>getj(()=>STATIC?(ask?fetch('./state.json',{cache:'no-cache'}) /* Home asks the site itself, not the browser's ten minute copy, and not the copy named by this build (publish_stack.py names only the plain fetch) */:fetch('state.json?v=9faffcc647')):fetch(API+'/api/state',{credentials:'include'}));
+const getstate=ask=>getj(()=>STATIC?(ask?fetch('./state.json',{cache:'no-cache'}) /* Home asks the site itself, not the browser's ten minute copy, and not the copy named by this build (publish_stack.py names only the plain fetch) */:fetch('state.json?v=9b3ca62dbb')):fetch(API+'/api/state',{credentials:'include'}));
 async function sync(quiet,got){try{const c=STATIC?(CLOCK||clock()):0;CLOCK=null;const s=await (got||getstate());await c;build(s);if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 const IMP={};   // post id -> its impact on the world, judged without knowing who posted it
@@ -523,9 +523,9 @@ function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowe
   /* Everything is asked for at the same time: one after another took seven trips to the server before the first idea. */
   if(STATIC)firstclock();
   const opt=f=>getj(f).catch(()=>[]),fill=(o,k)=>l=>l.forEach(x=>o[k(x)]=x),state=STATIC||API?getstate():null;if(state)state.catch(()=>0);
-  await Promise.all([getj(()=>fetch('ideas.json?v=9faffcc647')).then(l=>{D=l;fill(IDEAS,x=>x.id)(l)}),
-    opt(()=>fetch('open.json?v=9faffcc647')).then(fill(OPEN,x=>'open:'+x.id)),opt(()=>fetch('heroes.json?v=9faffcc647')).then(fill(HERO,x=>x.h)),
-    opt(()=>fetch('videos.json?v=9faffcc647')).then(fill(VID,x=>'video:'+x.id)),opt(()=>fetch('impact.json?v=9faffcc647')).then(fill(IMP,x=>x.id))]);   // impact/impact.py
+  await Promise.all([getj(()=>fetch('ideas.json?v=9b3ca62dbb')).then(l=>{D=l;fill(IDEAS,x=>x.id)(l)}),
+    opt(()=>fetch('open.json?v=9b3ca62dbb')).then(fill(OPEN,x=>'open:'+x.id)),opt(()=>fetch('heroes.json?v=9b3ca62dbb')).then(fill(HERO,x=>x.h)),
+    opt(()=>fetch('videos.json?v=9b3ca62dbb')).then(fill(VID,x=>'video:'+x.id)),opt(()=>fetch('impact.json?v=9b3ca62dbb')).then(fill(IMP,x=>x.id))]);   // impact/impact.py
   LIVE=STATIC||!!API||location.protocol.startsWith('http')&&await fetch('/api/health').then(r=>r.ok&&r.headers.get('content-type').includes('json')).catch(()=>false);
   if(LIVE){if(!await sync(1,state))throw 0;
     const f=new URLSearchParams(location.search).get('signin');if(f){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast({declined:'You chose not to sign in.',expired:'That sign in took too long. Please try again.',suspended:'This account is suspended.'}[f]||'Sign in did not work. Please try again.'),300)}}

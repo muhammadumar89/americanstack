@@ -44,6 +44,9 @@ thomas-wolf.html
 uaestack.html
 umar.html
 warehousing.html
+i/open-farmos-coop-field-records.html
+i/open-openstef-town-grid-forecast.html
+i/open-openflexure-clinic-lab-microscope.html
 i/open-erpnext-machine-shop-own-books.html
 i/open-kiwix-village-school-library.html
 i/open-openroad-university-chip-flow.html
