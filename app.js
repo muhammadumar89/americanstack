@@ -72,7 +72,7 @@ function build(s0){RAW=s0;CLOSED=!!s0.closed&&!s0.me;if(s0.data){filld(IDEAS,x=>
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
 const PATHAT=STATIC||location.hostname==='americanstack.ai'?'':'https://americanstack.ai';   /* path pages are built for the site, never held by the join site's server: a path button there opened "This account doesn't exist" (seen live 29 Dec 2026). tests/e2e_join.js checks. */
-const getstate=ask=>getj(()=>STATIC?(ask?fetch('./state.json',{cache:'no-cache'}) /* Home asks the site itself, not the browser's ten minute copy, and not the copy named by this build (publish_stack.py names only the plain fetch) */:fetch('state.json?v=bcedd79e91')):fetch(API+'/api/state'+(/^i-./.test(rkey())?'?i='+encodeURIComponent(rkey().slice(2)):''),{credentials:'include'}));
+const getstate=ask=>getj(()=>STATIC?(ask?fetch('./state.json',{cache:'no-cache'}) /* Home asks the site itself, not the browser's ten minute copy, and not the copy named by this build (publish_stack.py names only the plain fetch) */:fetch('state.json?v=e145aebccc')):fetch(API+'/api/state'+(/^i-./.test(rkey())?'?i='+encodeURIComponent(rkey().slice(2)):''),{credentials:'include'}));
 async function sync(quiet,got){try{const c=STATIC?(CLOCK||clock()):0;CLOCK=null;const s=await (got||getstate());await c;build(s);if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 const IMP={};   // post id -> its impact on the world, judged without knowing who posted it
@@ -119,45 +119,68 @@ const post=id=>posts().find(p=>p.id===id)||(/[^0-9]/.test(String(id))?posts().fi
 const kids=id=>st.posts.filter(p=>p.re===id).sort((a,b)=>a.ts-b.ts);
 const nRe=id=>kids(id).length,nRp=id=>LIVE?(post(id)||{}).reposts||0:st.rp.filter(r=>r.id===id).length+st.posts.filter(p=>p.q===id).length,nLk=id=>LIVE?(post(id)||{}).likes||0:st.like.includes(id)?1:0;
 const visible=p=>!st.hide.includes(p.id)&&!st.mute.includes(p.by);
-/* How the wall opens (Umar, 28 Dec 2026). 21:21 PKT: "every time I refresh, it shares me the same post". 21:45 PKT: pressing Home
-   made "every ideas just circulating". So, like X: ideas that came out since the last look lead, then the ones this visitor has not
-   opened with yet, each by impact. Once all have led, a refresh draws from the rest, higher impact more often, never one of the last six,
-   so it is not a fixed round. Between refreshes nothing moves: Home brings new posts in on top, or says there are none.
-   What was shown is kept in this browser only. */
-const KEYO3='tof.open';let TURN=null;
+/* How the feed is ordered. Impact is the base (Umar, 28 Dec 2026), and nobody meets the same top ideas again and again
+   (Umar, 29 Dec 2026, 14:06 PKT: "that should be the part of ranking algorithm"). Four rules on top of impact:
+   1. an idea fades with its age, and only with its age: likes and followers never count;
+   2. an idea this person has seen goes below the ones they have not;
+   3. one place in five goes to an idea that is new, whatever its rank;
+   4. no neighbours from the same sector or maker while there is a choice.
+   The box "Highest impact ideas" keeps the true order. The order is worked out once a visit, so nothing moves under the reader:
+   Home brings new posts in on top, or says there are none (28 Dec, 21:45 PKT: "every ideas are just circulating").
+   What was seen is kept in this browser only, for each account, and never sent anywhere. */
+const FADE=14,FRESH=2,TURNS=5; /* days until an idea counts half; days an idea is new; one place in this many is for a new one */
+let TURN=null;
+const memkey=()=>'tof.open'+(LIVE&&st.me?'.'+st.me:'');
 const ranked=()=>seeking().filter(p=>p.imp&&visible(p));
-const opened=(had,ids,n)=>{try{localStorage.setItem(KEYO3,JSON.stringify({n,at:nowT(),had:had.filter(i=>!ids.includes(i)).concat(ids)}))}catch(e){}};
-function turn(){if(TURN)return TURN;let m={};try{m=JSON.parse(localStorage.getItem(KEYO3))||{}}catch(e){}
-  const top=ranked(),n=Number.isInteger(m.n)&&m.n>=0?m.n:0,since=+m.at||0,had=(Array.isArray(m.had)?m.had:[]).filter(i=>top.some(p=>p.id===i));
-  const left=top.filter(p=>!had.includes(p.id)),lead=left.filter(p=>ts(p)>since).concat(left.filter(p=>ts(p)<=since)).slice(0,3);
-  const last=had.slice(had.length-Math.max(0,Math.min(6,top.length-3,had.length))),more=top.map((p,i)=>({p,k:Math.random()**(1/(top.length-i))}))
-    .filter(x=>!lead.includes(x.p)&&!last.includes(x.p.id)).sort((a,b)=>b.k-a.k).slice(0,3-lead.length).map(x=>x.p).sort((a,b)=>b.imp-a.imp);
-  const ids=lead.concat(more).map(p=>p.id);opened(had,ids,n+1);
-  /* heroes with a real picture first (Umar, 28 Dec 2026), and designs, take turns; one that came out since the last look goes before the rest */
-  const hs=posts().filter(p=>p.o&&p.o.hero),he=from0(hs.filter(p=>shownBy(p).img),n).concat(from0(hs.filter(p=>!shownBy(p).img),n)).sort((a,b)=>(ts(b)>since)-(ts(a)>since));
-  return TURN={n,ids,he:he.map(p=>p.id),de:from0(posts().filter(p=>p.d).sort((a,b)=>ts(b)-ts(a)),n).map(p=>p.id),on:new Set(posts().map(p=>p.id))}}
+function memory(){let m={};try{m=JSON.parse(localStorage.getItem(memkey()))||{}}catch(e){}
+  const seen={};if(m.seen&&typeof m.seen==='object')for(const i in m.seen){if(m.seen[i]>0&&post(i))seen[i]=+m.seen[i]}else if(Array.isArray(m.had))m.had.forEach(i=>{if(post(i))seen[i]=1});
+  return{n:Number.isInteger(m.n)&&m.n>=0?m.n:0,at:+m.at||0,seen}}
+/* Counted once a visit for each idea; it changes the next visit's order, never this one's. */
+function sawnow(ids,look){const m=memory();ids.forEach(i=>{if(!TURN.saw.has(i)){TURN.saw.add(i);m.seen[i]=(m.seen[i]||0)+1}});
+  try{localStorage.setItem(memkey(),JSON.stringify({n:TURN.n+1,at:look?nowT():m.at,seen:m.seen}))}catch(e){}}
+const makerOf=p=>p.o&&p.o.on&&p.o.on[0]?(p.o.src?p.o.src.n:p.o.on[0].by):'';
+const near2=(a,b)=>!!(a&&b)&&(!!secOf(a)&&secOf(a)===secOf(b)||!!makerOf(a)&&makerOf(a)===makerOf(b)||shownBy(a).h===shownBy(b).h);
+/* The same order, with neighbours from one sector or maker moved apart where that is possible. */
+function spread(l,last){const left=l.slice(),out=[];while(left.length){const i=left.findIndex(p=>!near2(out[out.length-1]||last,p));out.push(left.splice(Math.max(0,i),1)[0])}return out}
+function order(l,since,seen,t){
+  const best=Math.max(1,...l.map(p=>p.imp||0)),w=new Map(l.map(p=>[p,(p.imp||0)/best*.5**(Math.max(0,t-ts(p))/864e5/FADE)-(seen[p.id]||0)])),byw=(a,b)=>w.get(b)-w.get(a)||ts(b)-ts(a);
+  const out=[],used=new Set(),take=(c,apart)=>{const last=out[out.length-1],p=c.find(p=>!used.has(p)&&!(apart&&near2(last,p)));if(p){used.add(p);out.push(p)}return p};
+  /* the first three are ideas from people and the community, never a company's; ones that came out since the last look lead */
+  const top=ranked().filter(p=>w.has(p)).sort(byw),late=top.filter(p=>since&&ts(p)>since&&!seen[p.id]);
+  const any=(...ls)=>ls.some(c=>take(c,1))||ls.some(c=>take(c)); /* a neighbour from the same sector or maker only when no list has another */
+  while(out.length<3&&any(late,top));
+  const op=l.filter(p=>!p.d).sort(byw),de=l.filter(p=>p.d).sort(byw),nw=op.filter(p=>!seen[p.id]&&t-ts(p)<FRESH*864e5).sort((a,b)=>ts(b)-ts(a));
+  /* ideas built on open work have no picture of their own: one design with its scene, then two of them, and so on */
+  for(let k=0,given=0;out.length<l.length;){if(Math.floor((out.length+1)/TURNS)>given&&take(nw,1)){given++;continue}if(!(k++%3?any(op,de):any(de,op)))break}
+  return out}
+function turn(){if(TURN&&TURN.key===memkey())return TURN /* someone else signed in: their own order */;const m=memory(),since=m.at,all=posts().filter(p=>!p.re),
+    seq=order(all.filter(p=>visible(p)&&!p.v&&!(p.o&&p.o.hero)),since,m.seen,nowT()).map(p=>p.id);
+  /* heroes with a real picture first (Umar, 28 Dec 2026), taking turns; one that came out since the last look goes before the rest */
+  const hs=all.filter(p=>p.o&&p.o.hero),he=from0(hs.filter(p=>shownBy(p).img),m.n).concat(from0(hs.filter(p=>!shownBy(p).img),m.n)).sort((a,b)=>(ts(b)>since)-(ts(a)>since));
+  TURN={key:memkey(),n:m.n,seq,he:he.map(p=>p.id),on:new Set(posts().map(p=>p.id)),saw:new Set()};
+  sawnow(seq.slice(0,1),1);return TURN} /* the first is on the screen for sure; the rest count when they are really seen */
 /* The order this visit started with; one that came in since goes first, so the others keep their order. */
 const inturn=(l,ids)=>l.filter(p=>!ids.includes(p.id)).concat(ids.map(i=>l.find(p=>p.id===i)).filter(Boolean));
 /* Home or the pill pressed: the new ideas go on top, by impact, and what was on the page stays below them in its order. */
-function comein(){const t=turn(),isnew=p=>!t.on.has(p.id)||(NEWN>0&&ts(p)>SINCE) /* by id, not by time: a post let through after review is new too */,any=posts().some(p=>!p.re&&isnew(p)),ids=ranked().filter(isnew).slice(0,6).map(p=>p.id);
-  if(any){t.ids=ids.concat(t.ids.filter(i=>!ids.includes(i)));posts().forEach(p=>t.on.add(p.id));let m={};try{m=JSON.parse(localStorage.getItem(KEYO3))||{}}catch(e){}opened(Array.isArray(m.had)?m.had:[],ids,t.n+1)}
+function comein(){const t=turn(),isnew=p=>!t.on.has(p.id)||(NEWN>0&&ts(p)>SINCE) /* by id, not by time: a post let through after review is new too */,any=posts().some(p=>!p.re&&isnew(p)),ids=spread(ranked().filter(isnew).slice(0,6)).map(p=>p.id);
+  if(any){t.seq=ids.concat(t.seq.filter(i=>!ids.includes(i)));posts().forEach(p=>t.on.add(p.id));sawnow(ids.slice(0,1),1)}
   return any}
 const from0=(l,n)=>l.length?l.slice(n%l.length).concat(l.slice(0,n%l.length)):l;
-function forYou(){ /* the wall opens with the highest impact ideas from people and the community, the box's own order
-  (Umar, 28 Dec 2026: it starts from maximum impact, not from his video). Then newest first, no author twice in a row. */
-  const now=turn(),best=ranked(),kept=now.ids.map(post).filter(p=>best.includes(p)),
-    first=kept.concat(best.filter(p=>!kept.includes(p)).slice(0,Math.max(0,3-kept.length))) /* one was hidden or muted: the next best takes its place */,fid=new Set(first.map(p=>p.id));
-  const all=posts().filter(p=>!p.re&&visible(p)&&!fid.has(p.id)).sort((a,b)=>(b.ts?1:0)-(a.ts?1:0)||(b.clip?1:0)-(a.clip?1:0)||ts(b)-ts(a)),o=[];
-  /* ideas built on open work are many and have no picture: one design with its scene, then two of them, and so on */
-  const hs=all.filter(p=>p.o&&p.o.hero),he=inturn(hs,now.he),op=all.filter(p=>p.o&&!p.o.hero),de=inturn(all.filter(p=>p.d),now.de),l=all.filter(p=>!p.o&&!p.d&&!p.v),vi=all.filter(p=>p.v);
-  while(op.length||de.length){if(de.length)l.push(de.shift());l.push(...op.splice(0,2))}
-  while(l.length){let i=l.findIndex(p=>!o.length||p.by!==o[o.length-1].by);if(i<0)i=0;o.push(l.splice(i,1)[0])}
-  o.unshift(...first);
+function forYou(){const now=turn(),all=posts().filter(p=>!p.re&&visible(p)),l=all.filter(p=>!p.v&&!(p.o&&p.o.hero)),
+    known=now.seq.map(i=>l.find(p=>p.id===i)).filter(Boolean),late=l.filter(p=>!now.seq.includes(p.id)).sort((a,b)=>ts(b)-ts(a)),top=new Set(ranked()),
+    o=known.filter(p=>top.has(p)).slice(0,3) /* one was hidden or muted: the next idea takes its place, never a company's */;
+  o.push(...spread(late,o[o.length-1]),...known.filter(p=>!o.includes(p)));
+  const he=inturn(all.filter(p=>p.o&&p.o.hero),now.he),vi=all.filter(p=>p.v).sort((a,b)=>ts(b)-ts(a));
   /* a person's own videos take their place in the feed, one in six, never first */
-  for(let i=first.length?5:0;vi.length&&i<=o.length;i+=6){while(i<o.length&&i&&[o[i-1],o[i]].some(p=>p.by===vi[0].by))i++;o.splice(i,0,vi.shift())}
+  for(let i=o.length>2?5:0;vi.length&&i<=o.length;i+=6){while(i<o.length&&i&&[o[i-1],o[i]].some(p=>p.by===vi[0].by))i++;o.splice(i,0,vi.shift())}
   /* after every three posts, one that celebrates an open source hero (Umar, 28 Dec 2026) */
   for(let i=3;he.length&&i<=o.length;i+=4)o.splice(i,0,he.shift());
   return o.map(p=>({p}))}
+/* Seen means at least half of it, or half the screen, was in view for a second in this feed. */
+const SEENT=new Map(),SO='IntersectionObserver'in window?new IntersectionObserver(es=>es.forEach(e=>{const id=e.target.dataset.go.slice(2),off=()=>{clearTimeout(SEENT.get(id));SEENT.delete(id)};off();
+  if(e.intersectionRatio>=.5||e.intersectionRect.height>=innerHeight/2)SEENT.set(id,setTimeout(()=>{off();if(TURN&&TURN.key===memkey()&&e.target.isConnected&&!document.hidden){SO.unobserve(e.target);sawnow([id])}},1000))}),{threshold:[0,.25,.5]}):null;
+const seewatch=()=>{if(!SO)return;SO.disconnect();SEENT.forEach(clearTimeout);SEENT.clear();if(TURN&&route()[0]==='home'&&tab.home==='for')document.querySelectorAll('#main .cell .p[data-go^="i-"]').forEach(e=>{if(!TURN.saw.has(e.dataset.go.slice(2)))SO.observe(e)})};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)seewatch()}); /* back from another tab: start counting again */
 function following(){const f=new Set(st.fol.concat(st.me||[]));
   const a=posts().filter(p=>!p.re&&f.has(p.by)&&visible(p)).map(p=>({p,t:ts(p)}));
   const b=st.rp.map(r=>({p:post(r.id),t:r.ts,rp:st.me})).filter(x=>x.p);
@@ -383,7 +406,7 @@ const PAGE=16,LEN={};let REST=null;
 const lkey=()=>[rkey(),tab.home,tab.prof,tab.srch,Q?Q.k+Q.v:''].join('|');
 const MO='IntersectionObserver'in window?new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))more()},{rootMargin:'1500px 0px'}):null;
 function more(){const e=$('#more');if(!e||!REST)return;const add=REST.l.slice(REST.n,REST.n+PAGE);REST.n+=add.length;LEN[REST.k]=REST.n;e.insertAdjacentHTML('beforebegin',add.map(cell).join(''));if(REST.n>=REST.l.length){e.remove();REST=null}watch()}
-function watch(){if(MO){MO.disconnect();const e=$('#more');if(e)MO.observe(e)}
+function watch(){seewatch();if(MO){MO.disconnect();const e=$('#more');if(e)MO.observe(e)}
   if(PO){PO.disconnect();document.querySelectorAll('main video[data-poster]').forEach(v=>PO.observe(v))}else document.querySelectorAll('main video').forEach(near);
   if(IO){IO.disconnect();document.querySelectorAll('main video').forEach(v=>{IO.observe(v);v.addEventListener('loadedmetadata',()=>{const d=v.parentNode.querySelector('.dur');if(d&&isFinite(v.duration))d.textContent='0:'+String(Math.round(v.duration)).padStart(2,'0')},{once:true})})}}
 let tt;function toast(t,undo){clearTimeout(tt);let e=$('.toast');if(!e){e=document.createElement('div');e.className='toast';e.setAttribute('role','status');document.body.appendChild(e)}e.innerHTML=`<span>${E(t)}</span>${undo?'<button data-a="undo">Undo</button>':''}`;LAST=undo||null;tt=setTimeout(()=>e.remove(),4000)}
@@ -556,9 +579,9 @@ function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowe
   OBJ=Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);if(!st.seen&&SEED.length)st.seen=Math.max(...SEED.map(ts))-7*864e5}
 /* The files the wall is drawn from. Behind sign-up the server gives a visitor empty ones, so they are read again once someone is in. */
 const filld=(o,k)=>l=>l.forEach(x=>o[k(x)]=x);
-function files(){const opt=f=>getj(f).catch(()=>[]);return Promise.all([getj(()=>fetch('ideas.json?v=bcedd79e91')).then(l=>{D=l;filld(IDEAS,x=>x.id)(l)}),
-    opt(()=>fetch('open.json?v=bcedd79e91')).then(filld(OPEN,x=>'open:'+x.id)),opt(()=>fetch('heroes.json?v=bcedd79e91')).then(filld(HERO,x=>x.h)),
-    opt(()=>fetch('videos.json?v=bcedd79e91')).then(filld(VID,x=>'video:'+x.id)),opt(()=>fetch('impact.json?v=bcedd79e91')).then(filld(IMP,x=>x.id))])}   // impact/impact.py
+function files(){const opt=f=>getj(f).catch(()=>[]);return Promise.all([getj(()=>fetch('ideas.json?v=e145aebccc')).then(l=>{D=l;filld(IDEAS,x=>x.id)(l)}),
+    opt(()=>fetch('open.json?v=e145aebccc')).then(filld(OPEN,x=>'open:'+x.id)),opt(()=>fetch('heroes.json?v=e145aebccc')).then(filld(HERO,x=>x.h)),
+    opt(()=>fetch('videos.json?v=e145aebccc')).then(filld(VID,x=>'video:'+x.id)),opt(()=>fetch('impact.json?v=e145aebccc')).then(filld(IMP,x=>x.id))])}   // impact/impact.py
 (async()=>{try{
   /* Everything is asked for at the same time: one after another took seven trips to the server before the first idea. */
   if(STATIC)firstclock();
