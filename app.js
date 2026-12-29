@@ -71,7 +71,8 @@ function build(s0){RAW=s0;CLOSED=!!s0.closed&&!s0.me;if(s0.data){filld(IDEAS,x=>
   objects()}
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
-const getstate=ask=>getj(()=>STATIC?(ask?fetch('./state.json',{cache:'no-cache'}) /* Home asks the site itself, not the browser's ten minute copy, and not the copy named by this build (publish_stack.py names only the plain fetch) */:fetch('state.json?v=405c3c7691')):fetch(API+'/api/state'+(/^i-./.test(rkey())?'?i='+encodeURIComponent(rkey().slice(2)):''),{credentials:'include'}));
+const PATHAT=STATIC||location.hostname==='americanstack.ai'?'':'https://americanstack.ai';   /* path pages are built for the site, never held by the join site's server: a path button there opened "This account doesn't exist" (seen live 29 Dec 2026). tests/e2e_join.js checks. */
+const getstate=ask=>getj(()=>STATIC?(ask?fetch('./state.json',{cache:'no-cache'}) /* Home asks the site itself, not the browser's ten minute copy, and not the copy named by this build (publish_stack.py names only the plain fetch) */:fetch('state.json?v=bcedd79e91')):fetch(API+'/api/state'+(/^i-./.test(rkey())?'?i='+encodeURIComponent(rkey().slice(2)):''),{credentials:'include'}));
 async function sync(quiet,got){try{const c=STATIC?(CLOCK||clock()):0;CLOCK=null;const s=await (got||getstate());await c;build(s);if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 const IMP={};   // post id -> its impact on the world, judged without knowing who posted it
@@ -215,9 +216,9 @@ const SITE={'huggingface.co':'Hugging Face','github.com':'GitHub','gitlab.com':'
 const host=u=>{try{return SITE[new URL(u).hostname]||''}catch(e){return''}};
 // Other people's work goes out under their own name, with a link to where they shared it. They have no account here.
 const from=o=>{const s=o.src||{n:o.on[0].by,u:o.on[0].u};if(MK&&!o.hero&&!STACK[o.by]&&!BOT[o.by])return'';if(LOOK&&!o.hero&&!STACK[o.by]&&!BOT[o.by]){const m=maker(o);return`\n<span class="mkr">${m.h?`<a href="#u-${E(m.h)}">${m.pic}</a>`:m.pic}<span class="mt"><small>${o.src?'As shared by':'Open work by'}</small><a href="${E(m.u)}" target="_blank" rel="noopener"><b>${E(m.n)}</b></a>${host(m.u)?' <small class="on">on '+host(m.u)+'</small>':''}</span></span>`}return`\n<small class="via">${o.hero?'<span class="cel">Shared by the community</span> \u00b7 ':''}${o.src?'As shared by':'Open work by'} <a href="${E(s.u)}" target="_blank" rel="noopener">${E(s.n)}</a>${host(s.u)?' on '+host(s.u):''}</small>`};
-const olnk=o=>`\n\nBuilt on open work:\n${o.on.map(x=>`<a href="${E(x.u)}" target="_blank" rel="noopener">${E(x.n)}</a> by ${E(x.by)}${x.lic?' \u00b7 '+E(x.lic):''}`).join('\n')}${o.who&&o.who.length?'\nPeople behind it: '+o.who.map(x=>`<a href="${E(x.u)}" target="_blank" rel="noopener">${E(x.n)}</a>`).join(', '):''}${o.path?`\n<a class="ap" href="/path/${E(o.id)}" target="_blank" title="Steps your own agent can follow to build this idea">Agent path</a>`:''}${from(o)}`;
+const olnk=o=>`\n\nBuilt on open work:\n${o.on.map(x=>`<a href="${E(x.u)}" target="_blank" rel="noopener">${E(x.n)}</a> by ${E(x.by)}${x.lic?' \u00b7 '+E(x.lic):''}`).join('\n')}${o.who&&o.who.length?'\nPeople behind it: '+o.who.map(x=>`<a href="${E(x.u)}" target="_blank" rel="noopener">${E(x.n)}</a>`).join(', '):''}${o.path?`\n<a class="ap" href="${PATHAT}/path/${E(o.id)}" target="_blank" title="Steps your own agent can follow to build this idea">Agent path</a>`:''}${from(o)}`;
 const vlnk=v=>(v.title?`\n<small class="via">Video: ${E(v.title)}</small>`:'')+(v.link?`\n\n<a href="${E(v.link)}" target="_blank" rel="noopener">${E(v.link.replace(/^https:\/\/|\/$/g,''))}</a>`:'');
-const lnk=p=>p.v?vlnk(p.v):p.o?olnk(p.o):p.d?`\n\nThe end-to-end architecture is open. Own it and build on top of it:\n<a href="https://codeatoms.ai/${E(p.d.id)}/" target="_blank" rel="noopener">codeatoms.ai/${E(p.d.id)}</a>${p.d.path?`\n<a class="ap" href="/path/${E(p.d.id)}" target="_blank" title="Steps to build a company around this design with Praxis">Praxis path</a>`:''}`:'';
+const lnk=p=>p.v?vlnk(p.v):p.o?olnk(p.o):p.d?`\n\nThe end-to-end architecture is open. Own it and build on top of it:\n<a href="https://codeatoms.ai/${E(p.d.id)}/" target="_blank" rel="noopener">codeatoms.ai/${E(p.d.id)}</a>${p.d.path?`\n<a class="ap" href="${PATHAT}/path/${E(p.d.id)}" target="_blank" title="Steps to build a company around this design with Praxis">Praxis path</a>`:''}`:'';
 const feed=(l,empty)=>{if(!l.length)return empty;const k=lkey(),n=MO?LEN[k]||PAGE:l.length;REST=l.length>n?{k,l,n}:null;return l.slice(0,n).map(cell).join('')+(REST?'<div id="more" aria-hidden="true"></div>':'')};
 const empty=(h,t,b)=>`<div class="empty"><h2>${h}</h2><p>${t}</p>${b||''}</div>`;
 function tabsH(k,items){return`<div class="tabs" role="tablist">${items.map(([v,l])=>`<button role="tab" aria-selected="${tab[k]===v}" data-a="tab" data-k="${k}" data-v="${v}"><span>${l}</span></button>`).join('')}</div>`}
@@ -555,9 +556,9 @@ function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowe
   OBJ=Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);if(!st.seen&&SEED.length)st.seen=Math.max(...SEED.map(ts))-7*864e5}
 /* The files the wall is drawn from. Behind sign-up the server gives a visitor empty ones, so they are read again once someone is in. */
 const filld=(o,k)=>l=>l.forEach(x=>o[k(x)]=x);
-function files(){const opt=f=>getj(f).catch(()=>[]);return Promise.all([getj(()=>fetch('ideas.json?v=405c3c7691')).then(l=>{D=l;filld(IDEAS,x=>x.id)(l)}),
-    opt(()=>fetch('open.json?v=405c3c7691')).then(filld(OPEN,x=>'open:'+x.id)),opt(()=>fetch('heroes.json?v=405c3c7691')).then(filld(HERO,x=>x.h)),
-    opt(()=>fetch('videos.json?v=405c3c7691')).then(filld(VID,x=>'video:'+x.id)),opt(()=>fetch('impact.json?v=405c3c7691')).then(filld(IMP,x=>x.id))])}   // impact/impact.py
+function files(){const opt=f=>getj(f).catch(()=>[]);return Promise.all([getj(()=>fetch('ideas.json?v=bcedd79e91')).then(l=>{D=l;filld(IDEAS,x=>x.id)(l)}),
+    opt(()=>fetch('open.json?v=bcedd79e91')).then(filld(OPEN,x=>'open:'+x.id)),opt(()=>fetch('heroes.json?v=bcedd79e91')).then(filld(HERO,x=>x.h)),
+    opt(()=>fetch('videos.json?v=bcedd79e91')).then(filld(VID,x=>'video:'+x.id)),opt(()=>fetch('impact.json?v=bcedd79e91')).then(filld(IMP,x=>x.id))])}   // impact/impact.py
 (async()=>{try{
   /* Everything is asked for at the same time: one after another took seven trips to the server before the first idea. */
   if(STATIC)firstclock();
