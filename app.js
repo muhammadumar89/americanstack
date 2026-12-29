@@ -69,7 +69,7 @@ function build(s0){RAW=s0;const now=nowT(),s=Object.assign({},s0,{posts:s0.posts
   objects()}
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
-const getstate=ask=>getj(()=>STATIC?(ask?fetch('./state.json',{cache:'no-cache'}) /* Home asks the site itself, not the browser's ten minute copy, and not the copy named by this build (publish_stack.py names only the plain fetch) */:fetch('state.json?v=68cbf77c62')):fetch(API+'/api/state',{credentials:'include'}));
+const getstate=ask=>getj(()=>STATIC?(ask?fetch('./state.json',{cache:'no-cache'}) /* Home asks the site itself, not the browser's ten minute copy, and not the copy named by this build (publish_stack.py names only the plain fetch) */:fetch('state.json?v=72e15afa0f')):fetch(API+'/api/state',{credentials:'include'}));
 async function sync(quiet,got){try{const c=STATIC?(CLOCK||clock()):0;CLOCK=null;const s=await (got||getstate());await c;build(s);if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 const IMP={};   // post id -> its impact on the world, judged without knowing who posted it
@@ -400,7 +400,7 @@ const jerr=m=>{const e=$('#je');if(e){e.textContent=m||'';e.hidden=!m}};
 const legal='<p class="mut" style="margin-top:16px;font-size:13px">By joining you agree to the <a class="blue" href="/rules/" target="_blank">rules</a>, <a class="blue" href="/terms/" target="_blank">terms</a> and <a class="blue" href="/privacy/" target="_blank">privacy</a> page.</p>';
 /* The join page (Umar, 29 Dec 2026): a page of its own, pictures and a welcome on one side, the way in on the other. The pictures are
    the wall's own: three reference architectures and the true number of community ideas. On the read only site the way in opens on the server. */
-const JOINAT='https://community.americanstack.ai';
+const JOINAT='https://community.americanstack.ai',JOINPG=0;   /* 0 until the join site's server has the join page (image 6bf99e5 or newer): until then its /join says "This account doesn't exist" (seen live 29 Dec 2026). tests/e2e_joinlink.js checks the live answer. */
 /* The welcome when someone has just joined (Umar, 29 Dec 2026): confetti in the platform's own colours for three seconds. Nothing for people who asked for less motion. */
 function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||$('#confetti'))return;const c=document.createElement('canvas');c.id='confetti';c.setAttribute('aria-hidden','true');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40';document.body.appendChild(c);
   const W=c.width=innerWidth,H=c.height=innerHeight,g=c.getContext('2d'),col=['#1d9bf0','#2f5fd0','#e0393e','#0f1419','#ffd400','#00ba7c'],t0=performance.now();
@@ -412,7 +412,7 @@ function join(step,keep){if(LIVE){const ways=Object.keys(WAYN).filter(w=>WAYS[w]
   const sso=ways.map(w=>`<button class="bw wide jw" data-a="wayin" data-v="${w}">Continue with ${WAYN[w]}</button>`).join('')+(SIGNIN?'<button class="bw wide jw" data-a="praxisin">Sign in with Praxis</button>':'');
   const or=sso&&EMAILIN?'<div class="or"><span>or</span></div>':'',err='<p id="je" class="jerr" role="alert" hidden></p>';
   let body;
-  if(!any&&STATIC)body=`<h2>Join American Stack</h2><p class="mut">Share open ideas for sovereign AI and build on what others share.</p><a class="bk wide jgo" href="${JOINAT}/join">Create your account</a><a class="bw wide jgo" href="${JOINAT}/join?in=1">Sign in</a><p class="mut" style="margin-top:16px;font-size:13px">Join with your email and a password, or with your Praxis account.</p>${legal}`;
+  if(!any&&STATIC)body=`<h2>Join American Stack</h2><p class="mut">Share open ideas for sovereign AI and build on what others share.</p><a class="bk wide jgo" href="${JOINAT}/${JOINPG?'join':''}">Create your account</a><a class="bw wide jgo" href="${JOINAT}/${JOINPG?'join?in=1':''}">Sign in</a><p class="mut" style="margin-top:16px;font-size:13px">Join with your email and a password, or with your Praxis account.</p>${legal}`;
   else if(!any)body='<h2>Join American Stack</h2><p class="mut">Share open ideas for sovereign AI, follow the sectors you care about and build on what others share.</p><p style="margin-top:24px"><b>Joining opens soon.</b></p>';
   else if(step==='code')body=`<h2>We sent you a code</h2><p class="mut">Enter the six numbers we sent to ${E(k.email)}.</p><label>Code<input class="f" id="jc" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>${err}<button class="bk wide" data-a="jverify" data-v="${E(k.email)}">Next</button>`;
   else if(step==='in')body=`<h2>Sign in to American Stack</h2>${sso}${or}${EMAILIN?`<label>Email<input class="f" id="je1" type="email" autocomplete="email"></label><label>Password<input class="f" id="jp" type="password" autocomplete="current-password"></label>${err}<button class="bk wide" data-a="jsignin">Sign in</button><p class="mut" style="margin-top:12px"><button class="blue" data-a="jstep" data-v="forgot">Forgot password?</button></p>`:''}<p class="mut" style="margin-top:12px">No account yet? <button class="blue" data-a="jstep" data-v="up">Sign up</button></p>`;
@@ -553,9 +553,9 @@ function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowe
   /* Everything is asked for at the same time: one after another took seven trips to the server before the first idea. */
   if(STATIC)firstclock();
   const opt=f=>getj(f).catch(()=>[]),fill=(o,k)=>l=>l.forEach(x=>o[k(x)]=x),state=STATIC||API?getstate():null;if(state)state.catch(()=>0);
-  await Promise.all([getj(()=>fetch('ideas.json?v=68cbf77c62')).then(l=>{D=l;fill(IDEAS,x=>x.id)(l)}),
-    opt(()=>fetch('open.json?v=68cbf77c62')).then(fill(OPEN,x=>'open:'+x.id)),opt(()=>fetch('heroes.json?v=68cbf77c62')).then(fill(HERO,x=>x.h)),
-    opt(()=>fetch('videos.json?v=68cbf77c62')).then(fill(VID,x=>'video:'+x.id)),opt(()=>fetch('impact.json?v=68cbf77c62')).then(fill(IMP,x=>x.id))]);   // impact/impact.py
+  await Promise.all([getj(()=>fetch('ideas.json?v=72e15afa0f')).then(l=>{D=l;fill(IDEAS,x=>x.id)(l)}),
+    opt(()=>fetch('open.json?v=72e15afa0f')).then(fill(OPEN,x=>'open:'+x.id)),opt(()=>fetch('heroes.json?v=72e15afa0f')).then(fill(HERO,x=>x.h)),
+    opt(()=>fetch('videos.json?v=72e15afa0f')).then(fill(VID,x=>'video:'+x.id)),opt(()=>fetch('impact.json?v=72e15afa0f')).then(fill(IMP,x=>x.id))]);   // impact/impact.py
   LIVE=STATIC||!!API||location.protocol.startsWith('http')&&await fetch('/api/health').then(r=>r.ok&&r.headers.get('content-type').includes('json')).catch(()=>false);
   if(LIVE){if(!await sync(1,state))throw 0;
     const f=new URLSearchParams(location.search).get('signin');if(f){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast({declined:'You chose not to sign in.',expired:'That sign in took too long. Please try again.',suspended:'This account is suspended.'}[f]||'Sign in did not work. Please try again.'),300)}}
