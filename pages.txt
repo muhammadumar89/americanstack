@@ -46,6 +46,8 @@ thomas-wolf.html
 uaestack.html
 umar.html
 warehousing.html
+i/open-networkx-small-maker-supplier-map.html
+i/open-pyomo-feed-mill-least-cost-mix.html
 i/open-simpy-warehouse-dock-door-plan.html
 i/open-inventree-rail-depot-spare-parts.html
 i/video-founder-journey.html
