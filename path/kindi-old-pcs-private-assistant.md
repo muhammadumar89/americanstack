@@ -182,7 +182,7 @@ What no online computer can replace: The office's own PC and its papers. The ide
 
   ```sh
   mkdir -p office-assistant/papers
-  cd office-assistant && git init && printf 'papers/\nindex.db\nkey.txt\n' > .gitignore
+  cd office-assistant && git init && printf 'papers/\nindex.db\n*.csv\nunread.txt\nkey.txt\n' > .gitignore
   ```
 
   You should see: A folder with papers/ inside it, and .gitignore keeps papers/ out of the repository.

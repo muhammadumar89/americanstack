@@ -170,10 +170,10 @@ What no online computer can replace: The PC in the records room, a scanner, and 
 
   ```sh
   mkdir -p paper-search/scans paper-search/tests
-  cd paper-search && git init && printf 'scans/\nindex.db\nkey.txt\n' > .gitignore
+  cd paper-search && git init && printf 'scans/\nindex.db\n*.csv\nunread.txt\nkey.txt\n' > .gitignore
   ```
 
-  You should see: A folder with scans/ and tests/ inside, and .gitignore keeps scans/ and the index out of the repository.
+  You should see: A folder with scans/ and tests/ inside, and .gitignore keeps the scans, the index and the lists of names and searches out of the repository.
 
   Source: Our design, not from the project.
 

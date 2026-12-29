@@ -73,7 +73,7 @@ nproc &amp;&amp; free -h &amp;&amp; df -h ~ &amp;&amp; docker version</pre><p><b
 <h2>The steps</h2>
 <h3>Get</h3><ol class="st">
 <li><label><input type="checkbox"><span><b>1.</b> Make one folder for the work, with places for scans, text and tests. Keep scans out of version control.</span></label><div class="b"><pre>mkdir -p paper-search/scans paper-search/tests
-cd paper-search &amp;&amp; git init &amp;&amp; printf &#x27;scans/\nindex.db\nkey.txt\n&#x27; &gt; .gitignore</pre><p><b>You should see:</b> A folder with scans/ and tests/ inside, and .gitignore keeps scans/ and the index out of the repository.</p><p class="src">Our design, not from the project.</p></div></li>
+cd paper-search &amp;&amp; git init &amp;&amp; printf &#x27;scans/\nindex.db\n*.csv\nunread.txt\nkey.txt\n&#x27; &gt; .gitignore</pre><p><b>You should see:</b> A folder with scans/ and tests/ inside, and .gitignore keeps the scans, the index and the lists of names and searches out of the repository.</p><p class="src">Our design, not from the project.</p></div></li>
 </ol>
 <h3>Install</h3><ol class="st">
 <li><label><input type="checkbox"><span><b>2.</b> Install the text reader from the Linux distribution, with the language packs for the languages the papers are printed in. The pack names are tesseract-ocr- and the three letter language code.</span></label><div class="b"><p class="stop"><b>Ask first:</b> This installs software as the administrator of the PC. Ask the person who looks after the PC first.</p><pre>sudo apt install tesseract-ocr
