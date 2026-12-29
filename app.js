@@ -72,7 +72,7 @@ function build(s0){RAW=s0;CLOSED=!!s0.closed&&!s0.me;if(s0.data){filld(IDEAS,x=>
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
 const PATHAT=STATIC||document.querySelector('link[rel=canonical]')?'':'https://americanstack.ai';   /* path pages are built for the site, never held by the join site's server: a path button there opened "This account doesn't exist" (seen live 29 Dec 2026). tests/e2e_join.js checks. */
-const getstate=ask=>getj(()=>STATIC?(ask?fetch('./state.json',{cache:'no-cache'}) /* Home asks the site itself, not the browser's ten minute copy, and not the copy named by this build (publish_stack.py names only the plain fetch) */:fetch('state.json?v=82dcf6f2e4')):fetch(API+'/api/state'+(/^i-./.test(rkey())?'?i='+encodeURIComponent(rkey().slice(2)):''),{credentials:'include'}));
+const getstate=ask=>getj(()=>STATIC?(ask?fetch('./state.json',{cache:'no-cache'}) /* Home asks the site itself, not the browser's ten minute copy, and not the copy named by this build (publish_stack.py names only the plain fetch) */:fetch('state.json?v=8587c81631')):fetch(API+'/api/state'+(/^i-./.test(rkey())?'?i='+encodeURIComponent(rkey().slice(2)):''),{credentials:'include'}));
 async function sync(quiet,got){try{const c=STATIC?(CLOCK||clock()):0;CLOCK=null;const s=await (got||getstate());await c;build(s);if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 const IMP={};   // post id -> its impact on the world, judged without knowing who posted it
@@ -611,9 +611,9 @@ function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowe
   OBJ=Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);if(!st.seen&&SEED.length)st.seen=Math.max(...SEED.map(ts))-7*864e5}
 /* The files the wall is drawn from. Behind sign-up the server gives a visitor empty ones, so they are read again once someone is in. */
 const filld=(o,k)=>l=>l.forEach(x=>o[k(x)]=x);
-function files(){const opt=f=>getj(f).catch(()=>[]);return Promise.all([getj(()=>fetch('ideas.json?v=82dcf6f2e4')).then(l=>{D=l;filld(IDEAS,x=>x.id)(l)}),
-    opt(()=>fetch('open.json?v=82dcf6f2e4')).then(filld(OPEN,x=>'open:'+x.id)),opt(()=>fetch('heroes.json?v=82dcf6f2e4')).then(filld(HERO,x=>x.h)),
-    opt(()=>fetch('videos.json?v=82dcf6f2e4')).then(filld(VID,x=>'video:'+x.id)),opt(()=>fetch('impact.json?v=82dcf6f2e4')).then(filld(IMP,x=>x.id))])}   // impact/impact.py
+function files(){const opt=f=>getj(f).catch(()=>[]);return Promise.all([getj(()=>fetch('ideas.json?v=8587c81631')).then(l=>{D=l;filld(IDEAS,x=>x.id)(l)}),
+    opt(()=>fetch('open.json?v=8587c81631')).then(filld(OPEN,x=>'open:'+x.id)),opt(()=>fetch('heroes.json?v=8587c81631')).then(filld(HERO,x=>x.h)),
+    opt(()=>fetch('videos.json?v=8587c81631')).then(filld(VID,x=>'video:'+x.id)),opt(()=>fetch('impact.json?v=8587c81631')).then(filld(IMP,x=>x.id))])}   // impact/impact.py
 (async()=>{try{
   /* Everything is asked for at the same time: one after another took seven trips to the server before the first idea. */
   if(STATIC)firstclock();
