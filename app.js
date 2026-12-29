@@ -67,12 +67,12 @@ function build(s0){RAW=s0;CLOSED=!!s0.closed&&!s0.me;if(s0.data){filld(IDEAS,x=>
   st=Object.assign({},DEF,{d:st.d,me:m?m.h:null,admin:!!(m&&m.admin),news:m&&m.news||[],seen:m?told(m.h):0,fol:m?m.fol:[],like:m?m.like:[],build:m&&m.build?m.build:[],bm:m?m.bm:[],hide:m?m.hide:[],mute:m?m.mute:[],rp:m?m.rp.map(r=>({id:r.id,ts:Date.parse(r.at)})):[],posts:[],co:[],acct:null});
   SEED=[];s.posts.forEach(p=>{const x=p.design&&IDEAS[p.design];
     if(x){if(x.clip)SEED.push({id:p.id,sl:sl(p.design),by:p.by,text:p.text,...(x.at?{ts:Date.parse(p.at)}:{date:p.at.slice(0,10)}),fig:x.fig,clip:x.clip,d:x,...impact(p.design,p.text),likes:p.likes,reposts:p.reposts,bl:p.builders})}
-    else if(!p.design||OPEN[p.design]||VID[p.design])st.posts.push({id:p.id,sl:sl(p.design),k:p.k,by:p.by,text:p.text,ts:Date.parse(p.at),re:p.re||undefined,q:p.q||undefined,likes:p.likes,reposts:p.reposts,ag:p.agent||undefined,bf:p.from||undefined,held:p.held||undefined,bl:p.builders,pg:p.progress||undefined,o:p.design?OPEN[p.design]:undefined,v:p.design?VID[p.design]:undefined,...(p.design?impact(p.design,p.text):p.imp?{imp:p.imp,why:p.why}:{})})});
+    else if(!p.design||OPEN[p.design]||VID[p.design])st.posts.push({id:p.id,sl:sl(p.design),k:p.k,by:p.by,text:p.text,ts:Date.parse(p.at),re:p.re||undefined,q:p.q||undefined,likes:p.likes,reposts:p.reposts,ag:p.agent||undefined,bf:p.from||undefined,bo:p.own||undefined,held:p.held||undefined,bl:p.builders,pg:p.progress||undefined,o:p.design?OPEN[p.design]:undefined,v:p.design?VID[p.design]:undefined,...(p.design?impact(p.design,p.text):p.imp?{imp:p.imp,why:p.why}:{})})});
   objects()}
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
 const PATHAT=STATIC||document.querySelector('link[rel=canonical]')?'':'https://americanstack.ai';   /* path pages are built for the site, never held by the join site's server: a path button there opened "This account doesn't exist" (seen live 29 Dec 2026). tests/e2e_join.js checks. */
-const getstate=ask=>getj(()=>STATIC?(ask?fetch('./state.json',{cache:'no-cache'}) /* Home asks the site itself, not the browser's ten minute copy, and not the copy named by this build (publish_stack.py names only the plain fetch) */:fetch('state.json?v=5bf2e669cb')):fetch(API+'/api/state'+(/^i-./.test(rkey())?'?i='+encodeURIComponent(rkey().slice(2)):''),{credentials:'include'}));
+const getstate=ask=>getj(()=>STATIC?(ask?fetch('./state.json',{cache:'no-cache'}) /* Home asks the site itself, not the browser's ten minute copy, and not the copy named by this build (publish_stack.py names only the plain fetch) */:fetch('state.json?v=12166284c3')):fetch(API+'/api/state'+(/^i-./.test(rkey())?'?i='+encodeURIComponent(rkey().slice(2)):''),{credentials:'include'}));
 async function sync(quiet,got){try{const c=STATIC?(CLOCK||clock()):0;CLOCK=null;const s=await (got||getstate());await c;build(s);if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 const IMP={};   // post id -> its impact on the world, judged without knowing who posted it
@@ -385,11 +385,12 @@ function nav(){const[v,arg]=route(),m=me(),n=unread();
 /* Only what is true: a count is people who pressed "I'd build this", and a lineage is a post that was really built on another. */
 const builtOn=id=>st.posts.filter(p=>p.q===id);
 // Ordered by impact on the world (p.imp, from the ranking work), never by likes or by who follows whom (Umar, 28 Dec 2026). Newest first until scores exist.
-/* Every idea is judged, but only ideas from people and the community compete in the box: no company page, no agent (Umar, 28 Dec 2026). */
-const seeking=()=>posts().filter(p=>!p.re&&!(p.o&&p.o.hero)&&!acc(p.by).co&&!BOT[p.by]&&!p.ag&&!p.v&&!p.d /* the ten designs are a company's own ideas: scored and on the wall, not in the competition (Umar, 28 Dec 2026) */ &&(p.o||!acc(p.by).ch)).sort((a,b)=>(b.imp||0)-(a.imp||0)||ts(b)-ts(a));
+/* Every idea is judged, but only ideas from people and the community compete in the box: no company page, no agent (Umar, 28 Dec 2026).
+   One exception (Umar, 29 Dec 2026): an idea built from what a member wrote themselves (p.bo) competes, because the idea is theirs. Built from their agent's post, it does not. The box says so. */
+const seeking=()=>posts().filter(p=>!p.re&&!(p.o&&p.o.hero)&&!acc(p.by).co&&!BOT[p.by]&&(!p.ag||p.bo)&&!p.v&&!p.d /* the ten designs are a company's own ideas: scored and on the wall, not in the competition (Umar, 28 Dec 2026) */ &&(p.o||!acc(p.by).ch)).sort((a,b)=>(b.imp||0)-(a.imp||0)||ts(b)-ts(a));
 const first=t=>{const m=String(t).match(/^.{20,110}?[.?!](?=\s|$)/);return m?m[0]:String(t).slice(0,110)};
 const BOXT='Highest impact ideas';   /* the wall's answer to trends: ideas in order of impact on the world, never likes (Umar, 28 Dec 2026) */
-const problemCell=(p,i)=>{const n=nLk(p.id),a=acc(p.by);return`<a class="tr" href="#i-${E(adr(p))}"><small class="rk">${i+1}</small><b>${E(p.d?p.d.t:first(p.text))}</b>${p.why?`<small>${E(p.why)}</small>`:''}<small class="by">${comm(p)?`Shared by Community \u00b7 ${E(a.n)}`:isArch(p)?'Shared by CodeAtoms <span class="h">@codeatoms</span>':`Shared by ${E(a.n)} <span class="h">@${E(a.h)}</span>`}${p.o?' \u00b7 work by '+E((p.o.src||p.o.on[0]).n&&p.o.src?p.o.src.n:p.o.on[0].by):''}</small><small>${n?n+(n===1?' person would build this':' people would build this'):'Be the first to build this'}</small></a>`};
+const problemCell=(p,i)=>{const n=nLk(p.id),a=acc(p.by);return`<a class="tr" href="#i-${E(adr(p))}"><small class="rk">${i+1}</small><b>${E(p.d?p.d.t:first(p.text))}</b>${p.why?`<small>${E(p.why)}</small>`:''}<small class="by">${comm(p)?`Shared by Community \u00b7 ${E(a.n)}`:isArch(p)?'Shared by CodeAtoms <span class="h">@codeatoms</span>':`Shared by ${E(a.n)} <span class="h">@${E(a.h)}</span>`}${p.bf?' \u00b7 built from their post':''}${p.o?' \u00b7 work by '+E((p.o.src||p.o.on[0]).n&&p.o.src?p.o.src.n:p.o.on[0].by):''}</small><small>${n?n+(n===1?' person would build this':' people would build this'):'Be the first to build this'}</small></a>`};
 const grown=()=>SEED.slice().sort((a,b)=>builtOn(b.id).length-builtOn(a.id).length||ts(b)-ts(a));
 const grownCell=p=>{const n=builtOn(p.id).length;return`<div class="tr gr"><a href="#i-${E(adr(p))}"><b>${E(p.d.t)}</b><small>${n?n+(n===1?' idea grew from this':' ideas grew from this'):'Nothing has grown from this yet'}</small></a><button class="bk sm" data-a="buildon" data-id="${E(p.id)}">Build on</button></div>`};
 /* "I'm building this" (Umar, 28 Dec 2026): people join an idea as builders and show progress under it. Only real people, real updates. */
@@ -414,8 +415,15 @@ function playing(html){if(!$('#main iframe.vid'))return false;const t=document.c
 const NAMES={explore:'Explore',companies:'Companies',platform:'Platform',marketplace:'Freedom Marketplace',notifications:'Notifications',bookmarks:'Bookmarks',review:'Review'};
 function title(v,arg){const p=v==='i'&&post(arg),a=v==='u'?acc(arg):p&&acc(p.by);
   return v==='u'&&a?`${a.n} (@${arg}) / American Stack`:a?`${a.n} on American Stack`:NAMES[v]?NAMES[v]+' / American Stack':'American Stack'}
-function draw(keep){const[v,arg]=route(),y=scrollY;document.body.dataset.d=st.d;REST=null;document.title=title(v,arg);
-  nav();side();if(!(keep&&playing(V[v](arg))))$('#main').innerHTML=V[v](arg);
+/* Words being written on an idea's page (a reply, a progress update) stay when the page is drawn again, which happens a moment
+   after any press, once the server has answered. Before 29 Dec 2026 they were wiped. Only for the same idea; what was sent is emptied first. */
+const WRITE=['rt','pgt'],boxOf=e=>{const b=e.closest('.comp,.pgc'),x=b&&b.querySelector('[data-id]');return x?x.dataset.id:''};
+const written=()=>WRITE.map(i=>$('#'+i)).filter(e=>e&&(e.value||e===document.activeElement)).map(e=>({i:e.id,p:boxOf(e),t:e.value,h:e.style.height,f:e===document.activeElement,a:e.selectionStart,b:e.selectionEnd}));
+const rewrite=l=>l.forEach(o=>{const e=$('#'+o.i);if(!e||boxOf(e)!==o.p)return;e.value=o.t;e.style.height=o.h;if(o.f){e.focus({preventScroll:true});e.setSelectionRange(o.a,o.b)}});
+/* Empties the box only if it is still the one that was sent: by then the person may be writing under another idea. */
+const sentoff=(i,el,t)=>{const e=$('#'+i);if(e&&boxOf(e)===el.dataset.id&&e.value.trim()===t)e.value=''};
+function draw(keep){const[v,arg]=route(),y=scrollY,w=written();document.body.dataset.d=st.d;REST=null;document.title=title(v,arg);
+  nav();side();if(!(keep&&playing(V[v](arg)))){$('#main').innerHTML=V[v](arg);rewrite(w)}
   let j=$('#joinbar');if(!me()&&!j){j=document.createElement('div');j.id='joinbar';j.className='join';j.innerHTML='<div><div class="g"><b>Open-source your sovereign ideas</b><span>People on American Stack see new ideas first.</span></div>'+(LIVE?'':'<button data-a="praxisin" style="background:none;color:#fff;border:1px solid rgba(255,255,255,.6)">Sign in with Praxis</button>')+'<button data-a="join">'+(LIVE?(STATIC||SIGNIN||EMAILIN||Object.values(WAYS).some(Boolean)?'Join':'Opens soon'):'Join')+'</button></div>';document.body.appendChild(j)}else if(me()&&j)j.remove();
   let f=$('.fab');if(!f){f=document.createElement('button');f.className='fab';f.setAttribute('aria-label','Post');f.innerHTML=ic('pen');document.body.appendChild(f)}f.dataset.a=me()?'compose':'join';
   scrollTo(0,keep?y:0);watch()}
@@ -491,7 +499,7 @@ rmenu(el){if(!need())return;const id=el.dataset.id,on=st.rp.some(r=>r.id===id);m
 repost(el){const id=el.dataset.id,i=st.rp.findIndex(r=>r.id===id),p=post(id);i<0?st.rp.unshift({id,ts:Date.now()}):st.rp.splice(i,1);if(LIVE&&p)p.reposts=Math.max(0,(p.reposts||0)+(i<0?1:-1));save();closeAll();draw(1);send(i<0?'POST':'DELETE',`/api/posts/${id}/repost`)},
 build(el){if(!need())return;const id=el.dataset.id,was=st.build.includes(id),p=post(id);if(p&&LIVE){p.bl=(p.bl||[]).filter(h=>h!==st.me);if(!was)p.bl.push(st.me)}tog(st.build,id);send(was?'DELETE':'POST',`/api/posts/${id}/build`);if(!was)toast('You are building this. Share your progress here.')},
 praxis(el){const p=post(el.dataset.id),t=p?(p.d?p.d.t+'. '+p.d.s:p.text):'';const go=()=>{window.open('https://app.codeatoms.ai/','_blank','noopener');toast('The idea is copied. Paste it into Praxis to design the system.')};(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(go,go)},
-sendprogress(el){if(!need())return;const t=$('#pgt').value.trim();if(!t)return;el.disabled=true;api('POST','/api/posts',{text:t,re:el.dataset.id,progress:true}).then(async j=>{if(!j){el.disabled=false;return}await sync(1);draw(1);toast('Your progress was posted')})},
+sendprogress(el){if(!need())return;const t=$('#pgt').value.trim();if(!t)return;el.disabled=true;api('POST','/api/posts',{text:t,re:el.dataset.id,progress:true}).then(async j=>{if(!j){el.disabled=false;return}sentoff('pgt',el,t);await sync(1);draw(1);toast('Your progress was posted')})},
 buildon(el){if(!need())return;closeAll();draft={t:'',arch:null,img:null,re:null,q:el.dataset.id};compose()},
 share(el){const p=post(el.dataset.id),u=p.d?`https://codeatoms.ai/${p.d.id}/`:(CLEAN?location.origin+key2path('i-'+adr(p)):location.href.split('#')[0]+'#i-'+p.id);(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Copied to clipboard'),()=>toast('Could not copy the link'))},
 pmenu(el){const p=post(el.dataset.id),h=p.by,id=`data-id="${E(p.id)}"`;menu(el,[(p.by===st.me||st.admin)&&!p.d?['del','close','Delete',id]:['hide','sad','Not interested in this idea',id],LIVE&&me()&&p.by!==st.me&&['report','sad','Report this post',id],h!==st.me&&['follow','user',`${st.fol.includes(h)?'Unfollow':'Follow'} @${E(h)}`,`data-h="${E(h)}" data-c="1"`],h!==st.me&&['mutea','mute',`Mute @${E(h)}`,`data-h="${E(h)}"`],p.d&&['paper','link','Open the full design',id]])},
@@ -526,8 +534,8 @@ publish(){keepText();const t=draft.t.trim();if(!t||t.length>280)return;
   st.posts.unshift(p);try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){delete p.img;save()}closeAll();
   if(p.re){draw(1);toast('Your reply was sent')}else{tab.home='for';if(route()[0]==='home')draw();else goto('home');toast('Your idea was posted')}},
 sendreply(el){if(!need())return;const t=$('#rt').value.trim();if(!t)return;
-  if(LIVE){el.disabled=true;api('POST','/api/posts',{text:t.slice(0,280),re:el.dataset.id}).then(async j=>{if(j){await sync();toast('Your reply was sent')}else el.disabled=false});return}
-  st.posts.unshift({id:'p'+Date.now(),by:st.me,text:t.slice(0,280),ts:Date.now(),re:el.dataset.id});save();draw(1);toast('Your reply was sent')},
+  if(LIVE){el.disabled=true;api('POST','/api/posts',{text:t.slice(0,280),re:el.dataset.id}).then(async j=>{if(j){sentoff('rt',el,t);await sync();toast('Your reply was sent')}else el.disabled=false});return}
+  st.posts.unshift({id:'p'+Date.now(),by:st.me,text:t.slice(0,280),ts:Date.now(),re:el.dataset.id});save();$('#rt').value='';draw(1);toast('Your reply was sent')},
 join(){join()},
 wayin(el){if(WAYN[el.dataset.v])location.href=API+'/auth/'+el.dataset.v+'/start?next='+encodeURIComponent(rkey().replace(/[^A-Za-z0-9_-]/g,''))},
 jstep(el){join(el.dataset.v)},
@@ -603,9 +611,9 @@ function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowe
   OBJ=Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);if(!st.seen&&SEED.length)st.seen=Math.max(...SEED.map(ts))-7*864e5}
 /* The files the wall is drawn from. Behind sign-up the server gives a visitor empty ones, so they are read again once someone is in. */
 const filld=(o,k)=>l=>l.forEach(x=>o[k(x)]=x);
-function files(){const opt=f=>getj(f).catch(()=>[]);return Promise.all([getj(()=>fetch('ideas.json?v=5bf2e669cb')).then(l=>{D=l;filld(IDEAS,x=>x.id)(l)}),
-    opt(()=>fetch('open.json?v=5bf2e669cb')).then(filld(OPEN,x=>'open:'+x.id)),opt(()=>fetch('heroes.json?v=5bf2e669cb')).then(filld(HERO,x=>x.h)),
-    opt(()=>fetch('videos.json?v=5bf2e669cb')).then(filld(VID,x=>'video:'+x.id)),opt(()=>fetch('impact.json?v=5bf2e669cb')).then(filld(IMP,x=>x.id))])}   // impact/impact.py
+function files(){const opt=f=>getj(f).catch(()=>[]);return Promise.all([getj(()=>fetch('ideas.json?v=12166284c3')).then(l=>{D=l;filld(IDEAS,x=>x.id)(l)}),
+    opt(()=>fetch('open.json?v=12166284c3')).then(filld(OPEN,x=>'open:'+x.id)),opt(()=>fetch('heroes.json?v=12166284c3')).then(filld(HERO,x=>x.h)),
+    opt(()=>fetch('videos.json?v=12166284c3')).then(filld(VID,x=>'video:'+x.id)),opt(()=>fetch('impact.json?v=12166284c3')).then(filld(IMP,x=>x.id))])}   // impact/impact.py
 (async()=>{try{
   /* Everything is asked for at the same time: one after another took seven trips to the server before the first idea. */
   if(STATIC)firstclock();
