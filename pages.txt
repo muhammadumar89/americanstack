@@ -44,6 +44,8 @@ thomas-wolf.html
 uaestack.html
 umar.html
 warehousing.html
+i/open-ortools-small-port-berth-plan.html
+i/open-tesseract-hospital-paper-archive-search.html
 i/open-farmos-coop-field-records.html
 i/open-openstef-town-grid-forecast.html
 i/open-openflexure-clinic-lab-microscope.html
