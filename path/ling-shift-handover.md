@@ -44,6 +44,8 @@ A shift handover for a port that writes itself as a draft: at the end of the shi
 
 ## First: get your machine ready
 
+In short: Runs on your Mac. Full model needs a GPU.
+
 It must have: Any computer with Python 3.10 or later to build it with a small model. The model in the post needs eight NVIDIA H200 or B200 cards.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

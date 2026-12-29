@@ -47,6 +47,8 @@ A search desk for a hospital's old printed papers, on one PC in the records room
 
 ## First: get your machine ready
 
+In short: Includes free Linux setup.
+
 It must have: Ubuntu or Debian, 8 GB of memory and Python 3.8 or later. Add about 1 GB of disk for every 2,000 pages.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

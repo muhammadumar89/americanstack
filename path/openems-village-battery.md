@@ -43,6 +43,8 @@ The village's own rules for its shared battery: a plain page where the village m
 
 ## First: get your machine ready
 
+In short: Runs on your Mac. Starts in a simulator. Needs an electrician.
+
 It must have: Docker, 4 GB of memory for it, and Python 3.10 or later.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

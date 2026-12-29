@@ -46,6 +46,8 @@ A district medicine store that sees a shortage coming. Every box is written in w
 
 ## First: get your machine ready
 
+In short: Includes free Linux setup.
+
 It must have: An Intel or AMD computer with Docker, 8 GB of memory and 20 GB of disk. The ready image is not made for Apple chips.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

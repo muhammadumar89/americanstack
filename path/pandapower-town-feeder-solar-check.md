@@ -46,6 +46,8 @@ A connection check desk for one town utility, on its own PC. It holds each low a
 
 ## First: get your machine ready
 
+In short: Runs on your Mac.
+
 It must have: 4 GB of free memory and Python 3.10 or later. No graphics card, no Docker and no Linux needed.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

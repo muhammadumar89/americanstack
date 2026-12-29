@@ -44,6 +44,8 @@ A teaching bench for one workshop job. A worker shows the arm a real task by han
 
 ## First: get your machine ready
 
+In short: Includes cloud GPU setup. Needs a robot arm.
+
 It must have: Python 3.12 and ffmpeg on the computer at the bench, with USB for the arms and cameras. An NVIDIA card for the training.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

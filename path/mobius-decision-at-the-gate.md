@@ -44,6 +44,8 @@ A permit check at a plant's gate: the guard photographs or drops in the permit, 
 
 ## First: get your machine ready
 
+In short: Includes cloud GPU setup.
+
 It must have: An NVIDIA card with about 64 GB for the full model, less for the makers' smaller versions, and Python 3.10 or later.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

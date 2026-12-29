@@ -44,6 +44,8 @@ A safety talk in each worker's own language: the site's safety officer writes fi
 
 ## First: get your machine ready
 
+In short: Includes cloud GPU setup. Needs permission to sell.
+
 It must have: Linux and one NVIDIA card with 16 GB or more, and 40 GB of free disk.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

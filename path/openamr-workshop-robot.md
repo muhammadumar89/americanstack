@@ -43,6 +43,8 @@ A small robot that carries boxes in a warehouse and learns a route by being show
 
 ## First: get your machine ready
 
+In short: Includes Linux setup. Starts in a simulator.
+
 It must have: Linux with Docker, 16 GB of memory and 30 GB of free disk for the simulation. It runs without a screen.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

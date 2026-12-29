@@ -44,6 +44,8 @@ A drafting desk for a city utility: a letter, a tender question or a fault repor
 
 ## First: get your machine ready
 
+In short: Runs on your Mac. Full model needs a GPU.
+
 It must have: Any computer with Python 3.10 or later to build the desk with a small model. The model in the post needs two NVIDIA H100 or H200, or one B200 or B300, and 80 GB of disk.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

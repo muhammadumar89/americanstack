@@ -44,6 +44,8 @@ A railway's own first-light patrol: a program that turns a stretch of track into
 
 ## First: get your machine ready
 
+In short: Includes free Linux setup. Starts in a simulator.
+
 It must have: Linux with Docker, 8 GB of memory and Python 3.10 or later. The simulator needs no graphics card and no drone.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

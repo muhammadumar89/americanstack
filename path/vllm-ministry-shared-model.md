@@ -44,6 +44,8 @@ One assistant for a ministry, inside its own data room: each department signs in
 
 ## First: get your machine ready
 
+In short: Includes cloud GPU setup.
+
 It must have: Linux, one NVIDIA card with 16 GB or more, 16 GB of memory and 50 GB of free disk.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

@@ -44,6 +44,8 @@ A wind desk for one port. The port's own server runs an open weather service, an
 
 ## First: get your machine ready
 
+In short: Runs on a Mac with 16 GB.
+
 It must have: Docker with 8 GB of memory, 16 GB is better, and 100 GB of disk if it keeps its own copy of the forecasts.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

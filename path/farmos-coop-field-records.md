@@ -46,6 +46,8 @@ A record house for a farm cooperative, on the cooperative's own server. Every fa
 
 ## First: get your machine ready
 
+In short: Includes free Linux setup.
+
 It must have: Docker with 4 GB of memory for the first few farms, and 20 GB of disk. No graphics card.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

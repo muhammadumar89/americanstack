@@ -46,6 +46,8 @@ A small town reads its own water meters. One antenna on the water tower hears th
 
 ## First: get your machine ready
 
+In short: Runs on your Mac.
+
 It must have: Docker with 4 GB of memory and 10 GB of disk. No graphics card. No radio is needed to build it.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

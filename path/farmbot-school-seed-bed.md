@@ -44,6 +44,8 @@ One raised bed at a school that a robot plants, waters and photographs, and a se
 
 ## First: get your machine ready
 
+In short: Runs on your Mac. Needs a robot kit.
+
 It must have: Any computer with Python 3.10 or later, and the internet: the robot is reached through its maker's service.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

@@ -46,6 +46,8 @@ A private assistant for one office, running on a PC the office already owns. Sta
 
 ## First: get your machine ready
 
+In short: Includes free Linux setup.
+
 It must have: A 64-bit Intel or AMD processor with AVX2, 8 GB of memory, 15 GB of free disk, Linux and Docker. No graphics card. A Mac with an Apple chip is not this kind of computer, so from a Mac take the first way.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

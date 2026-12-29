@@ -44,6 +44,8 @@ A crane lane watch for a small port: the port's own cameras, a box inside the po
 
 ## First: get your machine ready
 
+In short: Runs on a Mac with 16 GB.
+
 It must have: Docker with 8 GB of memory, and disk for the days of video you keep.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

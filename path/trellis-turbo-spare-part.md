@@ -44,6 +44,8 @@ A way for a repair shop to go from a broken part to a drawing it can cut: photos
 
 ## First: get your machine ready
 
+In short: Includes cloud GPU setup. Needs a 3D printer.
+
 It must have: An NVIDIA card for the 3D shape, 30 GB of free disk, and any computer for the drawing.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

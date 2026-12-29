@@ -43,6 +43,8 @@ A search box for a railway's years of inspection pictures. An inspector types "c
 
 ## First: get your machine ready
 
+In short: Runs on a Mac with 16 GB.
+
 It must have: 16 GB of memory, 20 GB of free disk and Python 3.10 or later. An NVIDIA card makes the first run many times faster.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

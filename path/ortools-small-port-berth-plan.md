@@ -46,6 +46,8 @@ A berth planner for one small port, on the port's own PC. It takes tomorrow's sh
 
 ## First: get your machine ready
 
+In short: Runs on your Mac.
+
 It must have: 4 GB of free memory and Python 3.9 or later. No graphics card, no Docker and no Linux needed.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

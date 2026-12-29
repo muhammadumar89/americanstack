@@ -46,6 +46,8 @@ A small workshop writes, tests and understands the control of its own line. Firs
 
 ## First: get your machine ready
 
+In short: Runs on your Mac. Needs an electrician.
+
 It must have: A computer with Docker, 4 GB of memory and 10 GB of disk, and a screen for the editor. No graphics card.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

@@ -46,6 +46,8 @@ A traffic screen for a small airfield, with its own ears. A small radio on the r
 
 ## First: get your machine ready
 
+In short: Includes free Linux setup.
+
 It must have: A Linux computer with 2 GB of memory. No graphics card. The radio is only needed at the field: you can build with recorded and made up messages.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

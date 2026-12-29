@@ -42,7 +42,9 @@ An agent path builds a small thing on a laptop and then sells it. This one is to
 
 ## You need
 
-- A laptop with a browser. Nothing is installed before the proof.
+In short: Runs in Praxis.
+
+- A laptop with a browser: Praxis does its work online. Nothing is installed before the proof. The proof itself needs a computer at the customer, and sometimes a camera.
 - An email address for the company, a LinkedIn account and an Apollo account, all your person's own.
 - Somebody with experience of a mine workshop, as a mechanic or a planner. This page cannot replace them.
 

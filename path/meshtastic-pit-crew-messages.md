@@ -44,6 +44,8 @@ A pit message net for one mine: a small radio in each truck, two on high ground,
 
 ## First: get your machine ready
 
+In short: Runs on your Mac. Needs radios.
+
 It must have: Any computer with Python 3.10 or later. A USB port for the radio at the control room.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

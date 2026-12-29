@@ -44,6 +44,8 @@ A note taker for a clinic with one doctor: press start, speak with the patient, 
 
 ## First: get your machine ready
 
+In short: Runs on your Mac.
+
 It must have: 8 GB of memory, 5 GB of free disk, a C++ compiler, cmake and ffmpeg.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

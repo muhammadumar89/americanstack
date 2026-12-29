@@ -46,6 +46,8 @@ A chip design class with no rented seats. A student writes a small circuit on an
 
 ## First: get your machine ready
 
+In short: Includes free Linux setup.
+
 It must have: An Intel or AMD computer with Linux, Docker, 16 GB of memory and 25 GB of free disk. The ready image is not made for Apple chips.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

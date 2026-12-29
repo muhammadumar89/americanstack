@@ -44,6 +44,8 @@ A field map service for one co-op. A member brings a memory card of drone photos
 
 ## First: get your machine ready
 
+In short: Runs on a Mac with 16 GB.
+
 It must have: Docker with 16 GB of memory for about 200 photos, and free disk of ten times the size of the photos. 20 photos work with 8 GB.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

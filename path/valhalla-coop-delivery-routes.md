@@ -46,6 +46,8 @@ The morning's route for a food co-op with three old vans. At six the orders are 
 
 ## First: get your machine ready
 
+In short: Runs on a Mac with 16 GB.
+
 It must have: Docker with 8 GB of memory and 20 GB of disk for one region. No graphics card.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

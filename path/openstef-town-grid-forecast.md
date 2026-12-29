@@ -46,6 +46,8 @@ A load forecast a small grid operator can see inside. Its own computer learns fr
 
 ## First: get your machine ready
 
+In short: Runs on your Mac.
+
 It must have: 8 GB of memory, 10 GB of disk and Python 3.12 or 3.13. No graphics card, no Docker.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

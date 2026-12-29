@@ -43,6 +43,8 @@ An open tool that reads a model's licence against a customer's rules before anyo
 
 ## First: get your machine ready
 
+In short: Runs on your Mac.
+
 It must have: Any computer from the last ten years with Python 3.10 or later. No graphics card, no Linux and no model weights.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

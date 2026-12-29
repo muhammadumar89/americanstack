@@ -46,6 +46,8 @@ A journey planner for one region that belongs to the region. People ask how to g
 
 ## First: get your machine ready
 
+In short: Runs on a Mac with 16 GB.
+
 It must have: Docker with 8 GB of memory and 20 GB of disk for a small region. A large one needs more memory than a laptop has.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

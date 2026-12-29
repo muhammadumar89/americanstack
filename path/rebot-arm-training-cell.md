@@ -44,6 +44,8 @@ A training cell any college can copy: one arm with six axes, one camera and one 
 
 ## First: get your machine ready
 
+In short: Includes cloud GPU setup. Needs a robot arm.
+
 It must have: A browser and Python 3.12 for the lessons and the simulation.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

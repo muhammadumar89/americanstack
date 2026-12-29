@@ -46,6 +46,8 @@ A microscope a district can make and mend itself. A local printer makes the plas
 
 ## First: get your machine ready
 
+In short: Runs on your Mac. Needs a 3D printer.
+
 It must have: Any computer with Python 3 and 5 GB of free disk, for the files, the parts list and the care page. The microscope itself is made of plastic, metal and glass.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

@@ -46,6 +46,8 @@ A patrol map that works where there is no signal. The operator's own pipeline is
 
 ## First: get your machine ready
 
+In short: Runs on your Mac. Needs a tablet.
+
 It must have: A computer that runs QGIS, with 8 GB of memory and 10 GB of disk, and one tablet or phone. No server and no graphics card.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.

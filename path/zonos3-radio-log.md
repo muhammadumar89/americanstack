@@ -44,6 +44,8 @@ A written log of a control room's radio: every call becomes a line with its time
 
 ## First: get your machine ready
 
+In short: Runs on your Mac. Full model needs a GPU.
+
 It must have: Any computer to build the log with a small speech engine. The model in the post needs one NVIDIA H100 with 80 GB, driver 570 or newer, Linux and Python 3.12.
 
 Set up the first way below that your person can use. Your person makes every account and types every password and card themselves. Never pay, sign up or accept terms for them.
