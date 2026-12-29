@@ -46,11 +46,13 @@ thomas-wolf.html
 uaestack.html
 umar.html
 warehousing.html
-i/weld-assembly-quality-vehicle-plant-pakistan.html
+i/open-pvlib-farm-solar-pump-sizing.html
+i/open-wntr-town-pipe-break-plan.html
 i/warehouse-digital-twin-us.html
 i/drone-detection-dispatch-port-germany.html
 i/structure-phase-construction-saudi-arabia.html
 i/tank-gauge-integrity-pakistan.html
+i/weld-assembly-quality-vehicle-plant-pakistan.html
 i/open-obspy-quarry-blast-vibration-record.html
 i/open-pandapower-town-feeder-solar-check.html
 i/open-ortools-small-port-berth-plan.html
@@ -117,8 +119,8 @@ i/open-rebot-arm-training-cell.html
 i/passing-vessel-safety-us.html
 i/hospital-imaging-defence-us.html
 i/wayside-bearing-watch-us.html
-i/engine-mro-shop-us.html
 i/mobile-robot-fulfilment-centre-saudi-arabia.html
+i/engine-mro-shop-us.html
 i/wafer-defect-inspection-us.html
 i/open-pit-mine-haul-fleet-saudi-arabia.html
 i/restricted-crop-monitoring-saudi-arabia.html
