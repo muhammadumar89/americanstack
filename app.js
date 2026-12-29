@@ -66,12 +66,12 @@ function build(s0){RAW=s0;CLOSED=!!s0.closed&&!s0.me;if(s0.data){filld(IDEAS,x=>
   SIGNIN=!!s.signin;WAYS={google:!!s.google,github:!!s.github,x:!!s.x};EMAILIN=!!s.email;AGENTS=!!s.agents;ACCTS={};s.accounts.forEach(a=>ACCTS[a.h]=a);const m=s.me;try{m?localStorage.setItem('tof.in','1'):localStorage.removeItem('tof.in')}catch(e){}
   st=Object.assign({},DEF,{d:st.d,me:m?m.h:null,admin:!!(m&&m.admin),fol:m?m.fol:[],like:m?m.like:[],build:m&&m.build?m.build:[],bm:m?m.bm:[],hide:m?m.hide:[],mute:m?m.mute:[],rp:m?m.rp.map(r=>({id:r.id,ts:Date.parse(r.at)})):[],posts:[],co:[],acct:null});
   SEED=[];s.posts.forEach(p=>{const x=p.design&&IDEAS[p.design];
-    if(x){if(x.clip)SEED.push({id:p.id,by:p.by,text:p.text,...(x.at?{ts:Date.parse(p.at)}:{date:p.at.slice(0,10)}),fig:x.fig,clip:x.clip,d:x,...impact(p.design,p.text),likes:p.likes,reposts:p.reposts,bl:p.builders})}
-    else if(!p.design||OPEN[p.design]||VID[p.design])st.posts.push({id:p.id,by:p.by,text:p.text,ts:Date.parse(p.at),re:p.re||undefined,q:p.q||undefined,likes:p.likes,reposts:p.reposts,ag:p.agent||undefined,held:p.held||undefined,bl:p.builders,pg:p.progress||undefined,o:p.design?OPEN[p.design]:undefined,v:p.design?VID[p.design]:undefined,...(p.design?impact(p.design,p.text):p.imp?{imp:p.imp,why:p.why}:{})})});
+    if(x){if(x.clip)SEED.push({id:p.id,sl:sl(p.design),by:p.by,text:p.text,...(x.at?{ts:Date.parse(p.at)}:{date:p.at.slice(0,10)}),fig:x.fig,clip:x.clip,d:x,...impact(p.design,p.text),likes:p.likes,reposts:p.reposts,bl:p.builders})}
+    else if(!p.design||OPEN[p.design]||VID[p.design])st.posts.push({id:p.id,sl:sl(p.design),by:p.by,text:p.text,ts:Date.parse(p.at),re:p.re||undefined,q:p.q||undefined,likes:p.likes,reposts:p.reposts,ag:p.agent||undefined,held:p.held||undefined,bl:p.builders,pg:p.progress||undefined,o:p.design?OPEN[p.design]:undefined,v:p.design?VID[p.design]:undefined,...(p.design?impact(p.design,p.text):p.imp?{imp:p.imp,why:p.why}:{})})});
   objects()}
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
-const getstate=ask=>getj(()=>STATIC?(ask?fetch('./state.json',{cache:'no-cache'}) /* Home asks the site itself, not the browser's ten minute copy, and not the copy named by this build (publish_stack.py names only the plain fetch) */:fetch('state.json?v=f49ea45a51')):fetch(API+'/api/state'+(/^i-./.test(rkey())?'?i='+encodeURIComponent(rkey().slice(2)):''),{credentials:'include'}));
+const getstate=ask=>getj(()=>STATIC?(ask?fetch('./state.json',{cache:'no-cache'}) /* Home asks the site itself, not the browser's ten minute copy, and not the copy named by this build (publish_stack.py names only the plain fetch) */:fetch('state.json?v=405c3c7691')):fetch(API+'/api/state'+(/^i-./.test(rkey())?'?i='+encodeURIComponent(rkey().slice(2)):''),{credentials:'include'}));
 async function sync(quiet,got){try{const c=STATIC?(CLOCK||clock()):0;CLOCK=null;const s=await (got||getstate());await c;build(s);if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 const IMP={};   // post id -> its impact on the world, judged without knowing who posted it
@@ -112,7 +112,9 @@ function when(p,long){if(p.date){const[y,m,d]=p.date.split('-');return long?`${M
   if(long)return dt.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+' · '+`${MON[dt.getMonth()]} ${dt.getDate()}, ${dt.getFullYear()}`;
   return s<60?'now':s<3600?Math.floor(s/60)+'m':s<86400?Math.floor(s/3600)+'h':`${MON[dt.getMonth()]} ${dt.getDate()}`}
 const posts=()=>st.posts.concat(SEED);
-const post=id=>posts().find(p=>p.id===id);
+/* An address made by the read only site names a post by what it shares (/i/open-...): it still lands here, where posts have numbers. */
+const sl=d=>d?String(d).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''):undefined;
+const post=id=>posts().find(p=>p.id===id)||(/[^0-9]/.test(String(id))?posts().find(p=>p.sl===id):undefined);
 const kids=id=>st.posts.filter(p=>p.re===id).sort((a,b)=>a.ts-b.ts);
 const nRe=id=>kids(id).length,nRp=id=>LIVE?(post(id)||{}).reposts||0:st.rp.filter(r=>r.id===id).length+st.posts.filter(p=>p.q===id).length,nLk=id=>LIVE?(post(id)||{}).likes||0:st.like.includes(id)?1:0;
 const visible=p=>!st.hide.includes(p.id)&&!st.mute.includes(p.by);
@@ -553,9 +555,9 @@ function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowe
   OBJ=Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);if(!st.seen&&SEED.length)st.seen=Math.max(...SEED.map(ts))-7*864e5}
 /* The files the wall is drawn from. Behind sign-up the server gives a visitor empty ones, so they are read again once someone is in. */
 const filld=(o,k)=>l=>l.forEach(x=>o[k(x)]=x);
-function files(){const opt=f=>getj(f).catch(()=>[]);return Promise.all([getj(()=>fetch('ideas.json?v=f49ea45a51')).then(l=>{D=l;filld(IDEAS,x=>x.id)(l)}),
-    opt(()=>fetch('open.json?v=f49ea45a51')).then(filld(OPEN,x=>'open:'+x.id)),opt(()=>fetch('heroes.json?v=f49ea45a51')).then(filld(HERO,x=>x.h)),
-    opt(()=>fetch('videos.json?v=f49ea45a51')).then(filld(VID,x=>'video:'+x.id)),opt(()=>fetch('impact.json?v=f49ea45a51')).then(filld(IMP,x=>x.id))])}   // impact/impact.py
+function files(){const opt=f=>getj(f).catch(()=>[]);return Promise.all([getj(()=>fetch('ideas.json?v=405c3c7691')).then(l=>{D=l;filld(IDEAS,x=>x.id)(l)}),
+    opt(()=>fetch('open.json?v=405c3c7691')).then(filld(OPEN,x=>'open:'+x.id)),opt(()=>fetch('heroes.json?v=405c3c7691')).then(filld(HERO,x=>x.h)),
+    opt(()=>fetch('videos.json?v=405c3c7691')).then(filld(VID,x=>'video:'+x.id)),opt(()=>fetch('impact.json?v=405c3c7691')).then(filld(IMP,x=>x.id))])}   // impact/impact.py
 (async()=>{try{
   /* Everything is asked for at the same time: one after another took seven trips to the server before the first idea. */
   if(STATIC)firstclock();
