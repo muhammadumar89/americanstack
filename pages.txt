@@ -12,6 +12,7 @@ arabamerican.html
 aviation.html
 chips.html
 codeatoms.html
+community.html
 daniel-stenberg.html
 energy.html
 ettore-di-giacinto.html
