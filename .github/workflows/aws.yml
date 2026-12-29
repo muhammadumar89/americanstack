@@ -21,7 +21,7 @@ jobs:
       - name: Make the folder for the bucket
         run: |
           mkdir /tmp/out
-          rsync -a --exclude .git --exclude .github --exclude .gitignore --exclude .claude --exclude __pycache__ --exclude _site --exclude src --exclude build.py --exclude CNAME --exclude .nojekyll ./ /tmp/out/
+          rsync -a --exclude pages.txt --exclude .git --exclude .github --exclude .gitignore --exclude .claude --exclude __pycache__ --exclude _site --exclude src --exclude build.py --exclude CNAME --exclude .nojekyll ./ /tmp/out/
           cd /tmp/out
           # /about (a folder, no slash) is sent on to /about/, as GitHub Pages does; a real page of that name is kept
           find . -mindepth 2 -name index.html | while read -r f; do d="${f%/index.html}"; d="${d#./}"; [ -e "$d.html" ] || printf '<!doctype html><meta charset="utf-8"><title>American Stack</title><link rel="canonical" href="/%s/"><meta http-equiv="refresh" content="0; url=/%s/"><a href="/%s/">Continue</a>\n' "$d" "$d" "$d" > "$d.html"; done
