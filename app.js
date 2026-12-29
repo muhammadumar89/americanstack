@@ -56,7 +56,9 @@ function firstclock(){let o=null;try{o=localStorage.getItem(KEYO)}catch(e){}cons
 /* A file that fails or hangs is asked for once more. */
 const getj=async f=>{const one=async()=>{const r=await within(f(),12000);if(!r.ok)throw new Error(r.status);return r.json()};try{return await one()}catch(e){return one()}};
 const dueN=()=>RAW?RAW.posts.filter(p=>Date.parse(p.at)<=nowT()).length:0;
-function build(s0){RAW=s0;const now=nowT(),s=Object.assign({},s0,{posts:s0.posts.filter(p=>Date.parse(p.at)<=now)});SHOWN=s.posts.length;BUILT=now;
+/* Behind sign-up (Umar, 29 Dec 2026): the server sends a visitor no wall, only the one idea a link names. The page then shows the join page everywhere else. */
+let CLOSED=false;
+function build(s0){RAW=s0;CLOSED=!!s0.closed&&!s0.me;if(s0.data){filld(IDEAS,x=>x.id)(s0.data.ideas||[]);filld(OPEN,x=>'open:'+x.id)(s0.data.open||[]);filld(VID,x=>'video:'+x.id)(s0.data.videos||[])}const now=nowT(),s=Object.assign({},s0,{posts:s0.posts.filter(p=>Date.parse(p.at)<=now)});SHOWN=s.posts.length;BUILT=now;
   if(!build.once){build.once=1;/* A visit lasts until half an hour passes without the page: a refresh inside a visit must not wipe the count
      (Umar, 28 Dec 2026: he refreshed and never saw "new posts"). The mark moves when the visitor presses the bar. */
     let v=0,l=0;try{v=+localStorage.getItem(KEYV)||0;l=+localStorage.getItem(KEYV+'.at')||v;if(v&&now-l>18e5){v=l;localStorage.setItem(KEYV,v)}if(!v)localStorage.setItem(KEYV,now);localStorage.setItem(KEYV+'.at',now)}catch(e){}
@@ -69,7 +71,7 @@ function build(s0){RAW=s0;const now=nowT(),s=Object.assign({},s0,{posts:s0.posts
   objects()}
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
-const getstate=ask=>getj(()=>STATIC?(ask?fetch('./state.json',{cache:'no-cache'}) /* Home asks the site itself, not the browser's ten minute copy, and not the copy named by this build (publish_stack.py names only the plain fetch) */:fetch('state.json?v=72e15afa0f')):fetch(API+'/api/state',{credentials:'include'}));
+const getstate=ask=>getj(()=>STATIC?(ask?fetch('./state.json',{cache:'no-cache'}) /* Home asks the site itself, not the browser's ten minute copy, and not the copy named by this build (publish_stack.py names only the plain fetch) */:fetch('state.json?v=f49ea45a51')):fetch(API+'/api/state'+(/^i-./.test(rkey())?'?i='+encodeURIComponent(rkey().slice(2)):''),{credentials:'include'}));
 async function sync(quiet,got){try{const c=STATIC?(CLOCK||clock()):0;CLOCK=null;const s=await (got||getstate());await c;build(s);if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 const IMP={};   // post id -> its impact on the world, judged without knowing who posted it
@@ -240,7 +242,7 @@ const newbar=()=>{const w=waiting(),n=w>0?w:NEWN;if(n<1)return'';const lab=w>0?`
 setInterval(()=>{if(STATIC&&Math.random()<.1)clock();if(waiting()>0&&route()[0]==='home'&&!document.querySelector('.newp[data-a]')&&!document.querySelector('iframe.vid'))draw(1)},30000);
 /* views */
 const V={
-join(){if(me()){setTimeout(()=>goto('home'),0)}else setTimeout(()=>{if(route()[0]==='join'&&!layer.firstChild)join(/[?&]in=/.test(location.search)?'in':undefined)},0);return V.home()},
+join(){if(me()){setTimeout(()=>goto('home'),0)}else setTimeout(()=>{if(route()[0]==='join'&&!layer.firstChild)join(/[?&]in=/.test(location.search)?'in':undefined)},0);return CLOSED?'':V.home()},
 home(){const l=tab.home==='for'?forYou():following();
   return`<div class="top"><div class="mtop"><button data-a="drawer" aria-label="Menu">${me()?av(me(),'s32'):ic('user')}</button><a class="logo brand" href="#home" aria-label="American Stack">${LOGO}<b>American Stack</b></a></div>${tabsH('home',[['for','For you'],['fol','Following']])}${newbar()}</div>${composer()}${feed(l,tab.home==='fol'?empty('Welcome to American Stack','Follow a few channels and people. Their ideas show up here.','<a class="bk" href="#explore">Find channels</a>'):empty('Nothing here yet','Ideas you hide stay hidden. Reset from More.'))}`},
 i(id){const p=post(id);if(!p)return bar('Idea')+empty('This idea is not here','It may have been removed.');const a=shownBy(p),d=p.d,par=p.re&&post(p.re);
@@ -330,7 +332,7 @@ let RK=CLEAN?(oldkey()||path2key(location.pathname)):(location.hash.slice(1)||'h
 if(CLEAN&&location.pathname+location.hash!==key2path(RK))history.replaceState(null,'',key2path(RK)+location.search);
 const rkey=()=>CLEAN?RK:(location.hash.slice(1)||'home');
 function goto(k){if(k===rkey())return;for(const x in LEN)if(x.startsWith(k+'|'))delete LEN[x];if(!CLEAN){location.hash=k;return}RK=k;history.pushState(null,'',key2path(k));scrollTo(0,0);onroute()}
-function route(){const h=rkey();const i=h.indexOf('-');const v=i>0?h.slice(0,i):h,arg=i>0?decodeURIComponent(h.slice(i+1)):'';return V[v]?[v,arg]:h==='search'?['explore','']:['home','']}
+function route(){const h=rkey();const i=h.indexOf('-');const v=i>0?h.slice(0,i):h,arg=i>0?decodeURIComponent(h.slice(i+1)):'';if(CLOSED&&v!=='i')return['join',''];return V[v]?[v,arg]:h==='search'?['explore','']:['home','']}
 function nav(){const[v,arg]=route(),m=me(),n=unread();
   const items=[['home','Home','home'],['explore','Explore','search']].concat(m?[['notifications','Notifications','bell'],['bookmarks','Bookmarks','bookmark']]:[],[['companies','Companies','building'],['marketplace','Freedom Marketplace','store']],m?[['u-'+st.me,'Profile','user']]:[],st.admin?[['review','Review','sad']]:[]);
   const on=k=>k===v||(k==='u-'+st.me&&v==='u'&&arg===st.me);
@@ -383,7 +385,7 @@ function watch(){if(MO){MO.disconnect();const e=$('#more');if(e)MO.observe(e)}
   if(IO){IO.disconnect();document.querySelectorAll('main video').forEach(v=>{IO.observe(v);v.addEventListener('loadedmetadata',()=>{const d=v.parentNode.querySelector('.dur');if(d&&isFinite(v.duration))d.textContent='0:'+String(Math.round(v.duration)).padStart(2,'0')},{once:true})})}}
 let tt;function toast(t,undo){clearTimeout(tt);let e=$('.toast');if(!e){e=document.createElement('div');e.className='toast';e.setAttribute('role','status');document.body.appendChild(e)}e.innerHTML=`<span>${E(t)}</span>${undo?'<button data-a="undo">Undo</button>':''}`;LAST=undo||null;tt=setTimeout(()=>e.remove(),4000)}
 const layer=$('#layer');
-function closeAll(){layer.innerHTML='';document.body.style.overflow=''}
+function closeAll(){layer.innerHTML='';document.body.style.overflow='';if(CLOSED)setTimeout(()=>{if(CLOSED&&!layer.firstChild&&route()[0]==='join')join()},0)}
 function menu(el,items){const r=el.getBoundingClientRect();layer.innerHTML=`<div class="ov" style="background:none" data-a="close"></div><div class="menu" role="menu">${items.filter(Boolean).map(([a,i,l,x])=>`<button role="menuitem" data-a="${a}" ${x||''}>${ic(i)}${l}</button>`).join('')}</div>`;
   const m=$('.menu',layer),w=m.offsetWidth,h=m.offsetHeight;m.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w+(r.left<300?w-r.width:0)))+'px';m.style.top=Math.max(8,Math.min(innerHeight-h-8,r.top))+'px';m.querySelector('button').focus()}
 function dialog(html){layer.innerHTML=`<div class="ov" data-a="close"><div class="dlg" role="dialog" aria-modal="true">${html}</div></div>`;document.body.style.overflow='hidden';const f=$('textarea,input,.dlg .body button',layer);if(f)f.focus()}
@@ -395,12 +397,12 @@ function compose(){const m=me();if(!m)return join();const re=draft.re&&post(draf
 /* The way in, like X (Umar, 28 Dec 2026): one press with Google, GitHub or X, or name, email and password with a code
    sent to the email. Praxis people use the account they have. Only what the server has switched on is offered. */
 const WAYN={google:'Google',github:'GitHub',x:'X'};
-const jhead=()=>`<div class="bar"><button class="rb" data-a="close" data-x="1" aria-label="Close">${ic('close')}</button><span class="logo" style="margin:0 auto;transform:translateX(-22px)">${LOGO}</span></div>`;
+const jhead=()=>`<div class="bar">${CLOSED&&route()[0]==='join'?'<span class="rb"></span>':`<button class="rb" data-a="close" data-x="1" aria-label="Close">${ic('close')}</button>`}<span class="logo" style="margin:0 auto;transform:translateX(-22px)">${LOGO}</span></div>`;
 const jerr=m=>{const e=$('#je');if(e){e.textContent=m||'';e.hidden=!m}};
 const legal='<p class="mut" style="margin-top:16px;font-size:13px">By joining you agree to the <a class="blue" href="/rules/" target="_blank">rules</a>, <a class="blue" href="/terms/" target="_blank">terms</a> and <a class="blue" href="/privacy/" target="_blank">privacy</a> page.</p>';
 /* The join page (Umar, 29 Dec 2026): a page of its own, pictures and a welcome on one side, the way in on the other. The pictures are
    the wall's own: three reference architectures and the true number of community ideas. On the read only site the way in opens on the server. */
-const JOINAT='https://community.americanstack.ai',JOINPG=0;   /* 0 until the join site's server has the join page (image 6bf99e5 or newer): until then its /join says "This account doesn't exist" (seen live 29 Dec 2026). tests/e2e_joinlink.js checks the live answer. */
+const JOINAT='https://community.americanstack.ai',JOINPG=1;   /* 0 until the join site's server has the join page (image 6bf99e5 or newer): until then its /join says "This account doesn't exist" (seen live 29 Dec 2026). tests/e2e_joinlink.js checks the live answer. */
 /* The welcome when someone has just joined (Umar, 29 Dec 2026): confetti in the platform's own colours for three seconds. Nothing for people who asked for less motion. */
 function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||$('#confetti'))return;const c=document.createElement('canvas');c.id='confetti';c.setAttribute('aria-hidden','true');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40';document.body.appendChild(c);
   const W=c.width=innerWidth,H=c.height=innerHeight,g=c.getContext('2d'),col=['#1d9bf0','#2f5fd0','#e0393e','#0f1419','#ffd400','#00ba7c'],t0=performance.now();
@@ -487,7 +489,7 @@ async jverify(el){if(await A.jpost('/auth/email/verify',{email:el.dataset.v,code
 async jsignin(el){if(await A.jpost('/auth/email/signin',{email:$('#je1').value.trim(),password:$('#jp').value},el))A.jdone('You are signed in')},
 async jforgot(el){const email=$('#je1').value.trim();if(await A.jpost('/auth/email/forgot',{email},el))join('reset',{email})},
 async jreset(el){if(await A.jpost('/auth/email/reset',{email:el.dataset.v,code:$('#jc').value.trim(),password:$('#jp').value},el))A.jdone('Your new password is saved')},
-async jdone(msg){closeAll();await sync(1);draw();toast(msg)},
+async jdone(msg){const was=CLOSED;CLOSED=false;closeAll();if(was)await files().catch(()=>0);await sync(1);if(was&&route()[0]==='join')goto('home');else draw();toast(msg)},
 praxisin(){if(LIVE){location.href=API+'/auth/praxis/start?next='+encodeURIComponent(rkey().replace(/[^A-Za-z0-9_-]/g,''));return}praxisDlg()},
 praxisok(){st.acct={h:PX.h,n:PX.n,b:'Founder, '+PX.co.n+'. Signed in with Praxis.',px:1};st.me=PX.h;if(!st.co.some(c=>c.h===PX.co.h))st.co.push(PX.co);save();closeAll();draw();toast('Signed in with Praxis. Your company page came with you.')},
 joined(){const n=$('#jn').value.trim(),h=slug($('#jh').value)||slug(n);if(!n||!h){($('#jn').value.trim()?$('#jh'):$('#jn')).focus();return}if(acc(h)&&!(st.acct&&st.acct.h===h)){$('#jh').value='';$('#jh').placeholder='That handle is taken';$('#jh').focus();return}
@@ -549,13 +551,16 @@ if(CLEAN){new MutationObserver(m=>m.forEach(x=>x.addedNodes.forEach(n=>{if(n.nod
 
 function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowerCase())).forEach(n=>c[n]=(c[n]||0)+1));
   OBJ=Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);if(!st.seen&&SEED.length)st.seen=Math.max(...SEED.map(ts))-7*864e5}
+/* The files the wall is drawn from. Behind sign-up the server gives a visitor empty ones, so they are read again once someone is in. */
+const filld=(o,k)=>l=>l.forEach(x=>o[k(x)]=x);
+function files(){const opt=f=>getj(f).catch(()=>[]);return Promise.all([getj(()=>fetch('ideas.json?v=f49ea45a51')).then(l=>{D=l;filld(IDEAS,x=>x.id)(l)}),
+    opt(()=>fetch('open.json?v=f49ea45a51')).then(filld(OPEN,x=>'open:'+x.id)),opt(()=>fetch('heroes.json?v=f49ea45a51')).then(filld(HERO,x=>x.h)),
+    opt(()=>fetch('videos.json?v=f49ea45a51')).then(filld(VID,x=>'video:'+x.id)),opt(()=>fetch('impact.json?v=f49ea45a51')).then(filld(IMP,x=>x.id))])}   // impact/impact.py
 (async()=>{try{
   /* Everything is asked for at the same time: one after another took seven trips to the server before the first idea. */
   if(STATIC)firstclock();
-  const opt=f=>getj(f).catch(()=>[]),fill=(o,k)=>l=>l.forEach(x=>o[k(x)]=x),state=STATIC||API?getstate():null;if(state)state.catch(()=>0);
-  await Promise.all([getj(()=>fetch('ideas.json?v=72e15afa0f')).then(l=>{D=l;fill(IDEAS,x=>x.id)(l)}),
-    opt(()=>fetch('open.json?v=72e15afa0f')).then(fill(OPEN,x=>'open:'+x.id)),opt(()=>fetch('heroes.json?v=72e15afa0f')).then(fill(HERO,x=>x.h)),
-    opt(()=>fetch('videos.json?v=72e15afa0f')).then(fill(VID,x=>'video:'+x.id)),opt(()=>fetch('impact.json?v=72e15afa0f')).then(fill(IMP,x=>x.id))]);   // impact/impact.py
+  const state=STATIC||API?getstate():null;if(state)state.catch(()=>0);
+  await files();
   LIVE=STATIC||!!API||location.protocol.startsWith('http')&&await fetch('/api/health').then(r=>r.ok&&r.headers.get('content-type').includes('json')).catch(()=>false);
   if(LIVE){if(!await sync(1,state))throw 0;
     const f=new URLSearchParams(location.search).get('signin');if(f){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast({declined:'You chose not to sign in.',expired:'That sign in took too long. Please try again.',suspended:'This account is suspended.'}[f]||'Sign in did not work. Please try again.'),300)}}
