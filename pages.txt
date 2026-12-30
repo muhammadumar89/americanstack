@@ -46,6 +46,8 @@ thomas-wolf.html
 uaestack.html
 umar.html
 warehousing.html
+i/open-mesa-small-airport-terminal-flow.html
+i/open-scikit-rf-radio-board-antenna-check.html
 i/open-opendrift-small-port-spill-drift.html
 i/open-lifelines-haul-fleet-part-life.html
 i/open-networkx-small-maker-supplier-map.html
