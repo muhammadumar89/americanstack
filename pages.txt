@@ -46,6 +46,8 @@ thomas-wolf.html
 uaestack.html
 umar.html
 warehousing.html
+i/open-scikit-image-board-missing-part-check.html
+i/open-pdfplumber-steel-shop-mill-certificate-register.html
 i/water-gas-control-defence-us.html
 i/carrier-exceptions-us.html
 i/vegetation-mapping-lidar-us.html
