@@ -46,6 +46,8 @@ thomas-wolf.html
 uaestack.html
 umar.html
 warehousing.html
+i/open-libreyolo-packing-shed-crate-count.html
+i/open-sedonadb-power-coop-new-buildings-near-lines.html
 i/open-opcgw-plant-wireless-sensors-on-control-screens.html
 i/open-latlng-yard-truck-arrival-warning.html
 i/video-east-palestine.html
