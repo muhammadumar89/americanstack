@@ -46,7 +46,7 @@ An antenna check station for one small maker of radio boards, on a bench laptop.
 
 ## First: get your machine ready
 
-In short: Runs on your Mac.
+In short: Runs on your Mac. Needs test equipment.
 
 It must have: Python 3.10 or newer. The library installs with pip. No graphics card, no Docker and no Linux needed.
 
