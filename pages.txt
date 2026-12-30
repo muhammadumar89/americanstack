@@ -46,6 +46,7 @@ thomas-wolf.html
 uaestack.html
 umar.html
 warehousing.html
+i/open-rumble-2-flash-rail-depot-spoken-handover.html
 i/open-t0-alpha-district-heat-next-day.html
 i/open-pleias-ocr-builders-merchant-delivery-notes.html
 i/open-scikit-image-board-missing-part-check.html
