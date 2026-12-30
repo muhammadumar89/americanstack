@@ -46,6 +46,8 @@ thomas-wolf.html
 uaestack.html
 umar.html
 warehousing.html
+i/open-osmnx-district-clinic-drive-time.html
+i/open-coolprop-cold-store-plant-efficiency.html
 i/open-mesa-small-airport-terminal-flow.html
 i/open-scikit-rf-radio-board-antenna-check.html
 i/open-opendrift-small-port-spill-drift.html
