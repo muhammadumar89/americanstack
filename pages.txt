@@ -46,6 +46,16 @@ thomas-wolf.html
 uaestack.html
 umar.html
 warehousing.html
+i/water-gas-control-defence-us.html
+i/carrier-exceptions-us.html
+i/vegetation-mapping-lidar-us.html
+i/truck-turn-container-terminal-us.html
+i/steam-turbine-condition-monitoring-pakistan.html
+i/pipeline-integrity-gas-transmission-us.html
+i/remote-mine-satellite-pakistan.html
+i/composite-part-inspection-mro-saudi-arabia.html
+i/cement-kiln-control-saudi-arabia.html
+i/roof-and-rib-control-us.html
 i/open-osmnx-district-clinic-drive-time.html
 i/open-coolprop-cold-store-plant-efficiency.html
 i/open-mesa-small-airport-terminal-flow.html
