@@ -46,6 +46,8 @@ thomas-wolf.html
 uaestack.html
 umar.html
 warehousing.html
+i/open-t0-alpha-district-heat-next-day.html
+i/open-pleias-ocr-builders-merchant-delivery-notes.html
 i/open-scikit-image-board-missing-part-check.html
 i/open-pdfplumber-steel-shop-mill-certificate-register.html
 i/water-gas-control-defence-us.html
