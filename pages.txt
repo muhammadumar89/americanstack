@@ -46,6 +46,8 @@ thomas-wolf.html
 uaestack.html
 umar.html
 warehousing.html
+i/open-open-wearables-rehab-clinic-week-before-visit.html
+i/open-fusioncore-orchard-robot-where-the-estimate-breaks.html
 i/water-utility-ontology-us.html
 i/test-site-camera-monitoring-us.html
 i/dc-interference-gas-pipelines-pakistan.html
