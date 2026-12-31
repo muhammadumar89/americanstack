@@ -46,6 +46,8 @@ thomas-wolf.html
 uaestack.html
 umar.html
 warehousing.html
+i/open-ros2-medkit-warehouse-robot-fault-board.html
+i/open-fpgacapzero-design-shop-one-bench-script.html
 i/open-insarhub-pipeline-slopes-that-moved.html
 i/open-trust-machine-builder-plc-tests-before-travel.html
 i/open-libreyolo-packing-shed-crate-count.html
