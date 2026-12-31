@@ -46,6 +46,8 @@ thomas-wolf.html
 uaestack.html
 umar.html
 warehousing.html
+i/open-pythrust-drone-maker-motor-propeller-shortlist.html
+i/open-openecraft-panel-shop-one-file-to-the-wirer.html
 i/open-open-wearables-rehab-clinic-week-before-visit.html
 i/open-fusioncore-orchard-robot-where-the-estimate-breaks.html
 i/water-utility-ontology-us.html
