@@ -46,6 +46,16 @@ thomas-wolf.html
 uaestack.html
 umar.html
 warehousing.html
+i/water-utility-ontology-us.html
+i/test-site-camera-monitoring-us.html
+i/dc-interference-gas-pipelines-pakistan.html
+i/ot-security-cip-evidence-us.html
+i/dieless-sheet-metal-cell-aerospace-mro-us.html
+i/farm-data-dashboard-pakistan.html
+i/port-digital-twin-us.html
+i/factory-fire-monitoring-saudi-arabia.html
+i/fertilizer-plant-reliability-pakistan.html
+i/wayside-detector-trending-rail-us.html
 i/open-ros2-medkit-warehouse-robot-fault-board.html
 i/open-fpgacapzero-design-shop-one-bench-script.html
 i/open-insarhub-pipeline-slopes-that-moved.html
