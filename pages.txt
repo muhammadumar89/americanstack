@@ -46,6 +46,8 @@ thomas-wolf.html
 uaestack.html
 umar.html
 warehousing.html
+i/open-city2graph-town-bus-office-who-loses-when-a-line-is-cut.html
+i/open-usb-lidar-cart-maker-low-things-on-the-floor.html
 i/video-grain-bin.html
 i/open-falcon-perception-plant-room-photo-register.html
 i/open-lightonocr-3-accounting-firm-invoices-with-their-place.html
