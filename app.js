@@ -86,7 +86,10 @@ function build(s0){BARE=s0;s0=withX(s0);RAW=s0;CLOSED=!!s0.closed&&!s0.me;if(s0.
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
 const PATHAT=STATIC||document.querySelector('link[rel=canonical]')?'':'https://americanstack.ai';   /* path pages, /overview/ and /contact/ are the site's, never held by the join site's server: a path button there opened "This account doesn't exist" (seen live 29 Dec 2026). tests/e2e_links.js opens every link. */
-const getstate=ask=>getj(()=>STATIC?(ask?fetch('./state.json',{cache:'no-cache'}) /* Home asks the site itself, not the browser's ten minute copy, and not the copy named by this build (publish_stack.py names only the plain fetch) */:fetch('state.json?v=295ee9bf0f')):fetch(API+'/api/state'+(/^i-./.test(rkey())?'?i='+encodeURIComponent(rkey().slice(2)):''),{credentials:'include'}));
+/* The first question is asked by the page itself, ahead of this program (publish_stack.py). Where an old #i- address asked another one, that answer lies unused
+   and the browser may hand it to a later question: someone who joined meanwhile looked signed out. So every later question has a number of its own. */
+let ASKS=0;
+const getstate=ask=>getj(()=>STATIC?(ask?fetch('./state.json',{cache:'no-cache'}) /* Home asks the site itself, not the browser's ten minute copy, and not the copy named by this build (publish_stack.py names only the plain fetch) */:fetch('state.json?v=a962d8851e')):fetch(API+'/api/state'+(/^i-./.test(rkey())?'?i='+encodeURIComponent(rkey().slice(2)):'')+(ASKS++?(/^i-./.test(rkey())?'&':'?')+'n='+ASKS:''),{credentials:'include'}));
 async function sync(quiet,got){try{const c=STATIC?(CLOCK||clock()):0;CLOCK=null;const s=await (got||getstate());await c;build(s);if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 const IMP={};   // post id -> its impact on the world, judged without knowing who posted it
@@ -655,15 +658,17 @@ function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowe
   OBJ=Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);if(!st.seen&&SEED.length)st.seen=Math.max(...SEED.map(ts))-7*864e5}
 /* The files the wall is drawn from. Behind sign-up the server gives a visitor empty ones, so they are read again once someone is in. */
 const filld=(o,k)=>l=>l.forEach(x=>o[k(x)]=x);
-function files(){const opt=f=>getj(f).catch(()=>[]);return Promise.all([getj(()=>fetch('ideas.json?v=295ee9bf0f')).then(l=>{D=l;filld(IDEAS,x=>x.id)(l)}),
-    opt(()=>fetch('open.json?v=295ee9bf0f')).then(filld(OPEN,x=>'open:'+x.id)),opt(()=>fetch('heroes.json?v=295ee9bf0f')).then(filld(HERO,x=>x.h)),
-    opt(()=>fetch('videos.json?v=295ee9bf0f')).then(filld(VID,x=>'video:'+x.id)),opt(()=>fetch('impact.json?v=295ee9bf0f')).then(filld(IMP,x=>x.id))])}   // impact/impact.py
+function files(){const opt=f=>getj(f).catch(()=>[]);return Promise.all([getj(()=>fetch('ideas.json?v=a962d8851e')).then(l=>{D=l;filld(IDEAS,x=>x.id)(l)}),
+    opt(()=>fetch('open.json?v=a962d8851e')).then(filld(OPEN,x=>'open:'+x.id)),opt(()=>fetch('heroes.json?v=a962d8851e')).then(filld(HERO,x=>x.h)),
+    opt(()=>fetch('videos.json?v=a962d8851e')).then(filld(VID,x=>'video:'+x.id)),opt(()=>fetch('impact.json?v=a962d8851e')).then(filld(IMP,x=>x.id))])}   // impact/impact.py
 (async()=>{try{
   /* Everything is asked for at the same time: one after another took seven trips to the server before the first idea. */
   if(STATIC)firstclock();
-  const state=STATIC||API?getstate():null;if(state)state.catch(()=>0);
+  const state=STATIC||API||location.protocol.startsWith('http')?getstate():null;if(state)state.catch(()=>0);
   await files();
-  LIVE=STATIC||!!API||location.protocol.startsWith('http')&&await fetch('/api/health').then(r=>r.ok&&r.headers.get('content-type').includes('json')).catch(()=>false);
+  /* The posts themselves say whether a server stands behind this page: only an address that has none (404, or a page in place of data) shows the
+     design alone. A server that stumbles is an error to say, never a wall without its sign-in (31 Dec 2026, tests/eval_live.js). */
+  LIVE=STATIC||!!API||!!state&&await state.then(()=>true,e=>!(e instanceof SyntaxError||e.message==='404'));
   if(LIVE){if(!await sync(1,state))throw 0;
     const f=new URLSearchParams(location.search).get('signin');if(f){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast({declined:'You chose not to sign in.',expired:'That sign in took too long. Please try again.',suspended:'This account is suspended.'}[f]||'Sign in did not work. Please try again.'),300)}}
   else{SEED=D.filter(x=>x.clip).map(x=>({id:x.id,by:x.by,text:x.t+' '+x.s,date:x.date,fig:x.fig,clip:x.clip,d:x,...impact(x.id,x.t+' '+x.s)}));objects();if(st.me&&!acc(st.me))st.me='umar'}
