@@ -46,6 +46,8 @@ thomas-wolf.html
 uaestack.html
 umar.html
 warehousing.html
+i/open-libgnss-survey-firm-second-check-of-site-points.html
+i/open-cadmpeg-machine-shop-quote-from-any-cad-file.html
 i/open-protoforge-pump-station-screens-tested-before-the-drive.html
 i/freight-corridor-customs-saudi-arabia.html
 i/ot-vulnerability-utility-us.html
