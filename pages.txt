@@ -46,6 +46,8 @@ thomas-wolf.html
 uaestack.html
 umar.html
 warehousing.html
+i/open-hflow-robot-team-bad-recordings-out-before-training.html
+i/open-tachyon-courier-address-box-on-its-own-server.html
 i/video-bearing-two-detectors.html
 i/open-libgnss-survey-firm-second-check-of-site-points.html
 i/open-cadmpeg-machine-shop-quote-from-any-cad-file.html
