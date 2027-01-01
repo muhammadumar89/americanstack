@@ -47,7 +47,8 @@ let REVIEW=null,OUT=[],RAW=null,SHOWN=0,NEWN=0,OFF=0,BUILT=0,SINCE=0;const KEYV=
 const nowT=()=>Date.now()+OFF;
 const KEYO='tof.off';
 const within=(p,ms)=>Promise.race([p,new Promise((y,n)=>setTimeout(()=>n(new Error('slow')),ms))]);
-async function clock(){try{const r=await within(fetch('?clock='+Date.now(),{method:'HEAD',cache:'no-store'}),2500),d=Date.parse(r.headers.get('date')||'');if(d){const o=d-Date.now();OFF=Math.abs(o)>90000?o:0;try{localStorage.setItem(KEYO,OFF)}catch(e){}}}catch(e){}}
+const setclock=r=>{const d=Date.parse(r.headers.get('date')||'');if(d){const o=d-Date.now();OFF=Math.abs(o)>90000?o:0}return d};
+async function clock(){try{const r=await within(fetch('?clock='+Date.now(),{method:'HEAD',cache:'no-store'}),2500);if(setclock(r))try{localStorage.setItem(KEYO,OFF)}catch(e){}}catch(e){}}
 /* The first time check runs beside the files, not before them. A returning visitor starts from the difference measured
    last time, so the feed does not wait for it; if it turns out to have changed, the page is drawn again at once. */
 let CLOCK=null;
@@ -55,24 +56,27 @@ function firstclock(){let o=null;try{o=localStorage.getItem(KEYO)}catch(e){}cons
   OFF=+o;CLOCK=Promise.resolve();c.then(()=>{if(RAW&&OFF!==+o){build(BARE);draw(1)}})}
 /* A file that fails or hangs is asked for once more. */
 const getj=async f=>{const one=async()=>{const r=await within(f(),12000);if(!r.ok)throw new Error(r.status);return r.json()};try{return await one()}catch(e){return one()}};
-const dueN=()=>RAW?RAW.posts.filter(p=>Date.parse(p.at)<=nowT()).length:0;
+/* A server sends only what is out, so its answer is believed: to weigh it again by the device's time hid a post someone had just made
+   (a clock a minute behind is enough). The file of the read only site also holds ideas that wait for their time. */
+const out=(p,now)=>!STATIC||Date.parse(p.at)<=now;
+const dueN=()=>RAW?RAW.posts.filter(p=>out(p,nowT())).length:0;
 /* Behind sign-up (Umar, 29 Dec 2026): the server sends a visitor no wall, only the one idea a link names. The page then shows the join page everywhere else. */
 let CLOSED=false;
 /* Once there is much, the server sends every idea, the newest posts and the people in them (`more`). A person's page, an older post
    and a search ask for the rest (/api/look) and it joins what the page holds. Umar, 29 Dec 2026: ready for many people. */
 const XTRA=new Map();let LOOKING='',ASKED={};   /* question -> {at, accounts, posts}: an answer is replaced whole, and goes after five minutes, so a post taken down does not stay */
-function withX(s){for(const[k,x]of XTRA)if(k!==lookFor()&&Date.now()-x.at>3e5)XTRA.delete(k);if(!s.more)return s;
+function withX(s){for(const[k,x]of XTRA)if(k!==lookFor()&&nowT()-x.at>3e5)XTRA.delete(k);if(!s.more)return s;
   const a=new Set(s.accounts.map(x=>x.h)),p=new Set(s.posts.map(x=>x.id)),m=s.me&&s.me.h,ac=[],pp=[],own=s.posts.filter(x=>x.by===m).map(x=>+x.id).sort((x,y)=>y-x),from=own[299]||0;
   for(const x of XTRA.values()){x.accounts.forEach(y=>{if(!a.has(y.h)){a.add(y.h);ac.push(y)}});
     x.posts.forEach(y=>{if(!p.has(y.id)&&!(y.by===m&&+y.id>=from)){p.add(y.id);pp.push({...y,x:1})}})}   /* your own newest 300 always come with the feed: one missing there was deleted */
   return Object.assign({},s,{accounts:s.accounts.concat(ac),posts:s.posts.concat(pp).sort((x,y)=>Date.parse(y.at)-Date.parse(x.at))})}
 const lookFor=()=>{const[v,arg]=route();if(v==='u')return'h='+arg;if(v==='i'){const p=post(arg),n=p?p.id:/^\d+(-|$)/.test(arg)?parseInt(arg,10):'';return/^\d+$/.test(n)?'i='+n:''}
   return v==='explore'&&Q&&Q.k==='q'?'s='+encodeURIComponent([...words(Q.v).join(' ')].slice(0,60).join('')):''};
-function look(){const k=LIVE&&!STATIC&&RAW&&RAW.more?lookFor():'';if(!k||ASKED[k]>Date.now()-6e4)return;ASKED[k]=Date.now();LOOKING=k;
+function look(){const k=LIVE&&!STATIC&&RAW&&RAW.more?lookFor():'';if(!k||ASKED[k]>nowT()-6e4)return;ASKED[k]=nowT();LOOKING=k;
   const done=ok=>{if(LOOKING===k)LOOKING='';if(!ok)setTimeout(()=>delete ASKED[k],5000);if(lookFor()===k)draw(1)};
-  fetch(API+'/api/look?'+k,{credentials:'include'}).then(r=>r.ok?r.json():null).then(j=>{if(j){XTRA.set(k,{at:Date.now(),accounts:j.accounts,posts:j.posts});if(j.data)filld(OPEN,x=>'open:'+x.id)(j.data.open||[]);build(BARE)}done(!!j)}).catch(()=>done(false))}
+  fetch(API+'/api/look?'+k,{credentials:'include'}).then(r=>r.ok?r.json():null).then(j=>{if(j){XTRA.set(k,{at:nowT(),accounts:j.accounts,posts:j.posts});if(j.data)filld(OPEN,x=>'open:'+x.id)(j.data.open||[]);build(BARE)}done(!!j)}).catch(()=>done(false))}
 let BARE=null;   /* the feed as the server sent it, before what was looked up joins it */
-function build(s0){BARE=s0;s0=withX(s0);RAW=s0;CLOSED=!!s0.closed&&!s0.me;if(s0.data){filld(IDEAS,x=>x.id)(s0.data.ideas||[]);filld(OPEN,x=>'open:'+x.id)(s0.data.open||[]);filld(VID,x=>'video:'+x.id)(s0.data.videos||[])}const now=nowT(),s=Object.assign({},s0,{posts:s0.posts.filter(p=>Date.parse(p.at)<=now)});SHOWN=s.posts.length;BUILT=now;
+function build(s0){BARE=s0;s0=withX(s0);RAW=s0;CLOSED=!!s0.closed&&!s0.me;if(s0.data){filld(IDEAS,x=>x.id)(s0.data.ideas||[]);filld(OPEN,x=>'open:'+x.id)(s0.data.open||[]);filld(VID,x=>'video:'+x.id)(s0.data.videos||[])}const now=nowT(),s=Object.assign({},s0,{posts:s0.posts.filter(p=>out(p,now))});SHOWN=s.posts.length;BUILT=now;
   if(!build.once){build.once=1;/* A visit lasts until half an hour passes without the page: a refresh inside a visit must not wipe the count
      (Umar, 28 Dec 2026: he refreshed and never saw "new posts"). The mark moves when the visitor presses the bar. */
     let v=0,l=0;try{v=+localStorage.getItem(KEYV)||0;l=+localStorage.getItem(KEYV+'.at')||v;if(v&&now-l>18e5){v=l;localStorage.setItem(KEYV,v)}if(!v)localStorage.setItem(KEYV,now);localStorage.setItem(KEYV+'.at',now)}catch(e){}
@@ -89,7 +93,7 @@ const PATHAT=STATIC||document.querySelector('link[rel=canonical]')?'':'https://a
 /* The first question is asked by the page itself, ahead of this program (publish_stack.py). Where an old #i- address asked another one, that answer lies unused
    and the browser may hand it to a later question: someone who joined meanwhile looked signed out. So every later question has a number of its own. */
 let ASKS=0;
-const getstate=ask=>getj(()=>STATIC?(ask?fetch('./state.json',{cache:'no-cache'}) /* Home asks the site itself, not the browser's ten minute copy, and not the copy named by this build (publish_stack.py names only the plain fetch) */:fetch('state.json?v=16e05ea4d6')):fetch(API+'/api/state'+(/^i-./.test(rkey())?'?i='+encodeURIComponent(rkey().slice(2)):'')+(ASKS++?(/^i-./.test(rkey())?'&':'?')+'n='+ASKS:''),{credentials:'include'}));
+const getstate=ask=>getj(()=>STATIC?(ask?fetch('./state.json',{cache:'no-cache'}) /* Home asks the site itself, not the browser's ten minute copy, and not the copy named by this build (publish_stack.py names only the plain fetch) */:fetch('state.json?v=b2675c931b')):fetch(API+'/api/state'+(/^i-./.test(rkey())?'?i='+encodeURIComponent(rkey().slice(2)):'')+(ASKS++?(/^i-./.test(rkey())?'&':'?')+'n='+ASKS:''),{credentials:'include'}).then(r=>{setclock(r);return r})); /* the server's answer carries its time: behind sign-up nothing else set the clock right (1 Jan 2027) */
 async function sync(quiet,got){try{const c=STATIC?(CLOCK||clock()):0;CLOCK=null;const s=await (got||getstate());await c;build(s);if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 const IMP={};   // post id -> its impact on the world, judged without knowing who posted it
@@ -189,9 +193,9 @@ function comein(){const t=turn(),isnew=p=>!p.xt&&!t.on.has(p.id)||(NEWN>0&&ts(p)
   return any}
 const from0=(l,n)=>l.length?l.slice(n%l.length).concat(l.slice(0,n%l.length)):l;
 function forYou(){const now=turn(),all=posts().filter(p=>!p.re&&!p.xt&&visible(p)),l=all.filter(p=>!p.v&&!(p.o&&p.o.hero)),
-    known=now.seq.map(i=>l.find(p=>p.id===i)).filter(Boolean),late=l.filter(p=>!now.seq.includes(p.id)).sort((a,b)=>ts(b)-ts(a)),top=new Set(ranked()),
+    byid=new Map(l.map(p=>[p.id,p])),inseq=new Set(now.seq),known=now.seq.map(i=>byid.get(i)).filter(Boolean),late=l.filter(p=>!inseq.has(p.id)).sort((a,b)=>ts(b)-ts(a)),top=new Set(ranked()),
     o=known.filter(p=>top.has(p)).slice(0,3) /* one was hidden or muted: the next idea takes its place, never a company's */;
-  o.push(...spread(late,o[o.length-1]),...known.filter(p=>!o.includes(p)));
+  const led=new Set(o);o.push(...spread(late,o[o.length-1]),...known.filter(p=>!led.has(p)));
   const he=inturn(all.filter(p=>p.o&&p.o.hero),now.he),vi=all.filter(p=>p.v).sort((a,b)=>ts(b)-ts(a));
   /* a person's own videos take their place in the feed, one in six, never first */
   for(let i=o.length>2?5:0;vi.length&&i<=o.length;i+=6){while(i<o.length&&i&&[o[i-1],o[i]].some(p=>p.by===vi[0].by))i++;o.splice(i,0,vi.shift())}
@@ -265,7 +269,7 @@ const built=p=>{if(!p.bf)return'';const o=post(p.bf),a=acc(p.by);return`\n<small
 /* In real time (Umar, 29 Dec 2026): the member, and only they, see under their post that an idea is being built from it. */
 const making=p=>{const m=(st.making||[]).find(m=>m.post===p.id);return m?`\n<small class="via mkg" role="status">${m.step==='later'?'This one needs more time. If it works out, the idea will show up here by itself.':`Building an idea from your post. ${E(m.step)}\u2026`}</small>`:''};
 /* Asked again while something is being built, and in the first minute of a post of their own, also when the page was opened anew: then the finished idea is there without a refresh. */
-const justposted=()=>LIVE&&st.me&&st.posts.some(p=>p.by===st.me&&!p.re&&!p.bf&&Date.now()-ts(p)<6e4);
+const justposted=()=>LIVE&&st.me&&st.posts.some(p=>p.by===st.me&&!p.re&&!p.bf&&nowT()-ts(p)<6e4);
 let slow=0,owed=0;/* `slow`: one that waits for more time is asked for about once a minute */ /* a finished idea came while they were typing: drawn as soon as they stop */
 setInterval(async()=>{if(!LIVE||document.hidden||!(owed||justposted()||st.waits||(st.making||[]).some(m=>m.step!=='later')||(st.making||[]).length&&++slow%8===0))return;
   const typing=()=>document.activeElement&&/TEXTAREA|INPUT/.test(document.activeElement.tagName)||layer.firstChild,had=JSON.stringify(st.making||[]);await sync(1);if(JSON.stringify(st.making||[])!==had)owed=1;if(owed&&!typing()){owed=0;draw(1)}},8000);
@@ -327,7 +331,7 @@ u(h){const a=acc(h);if(!a)return bar('Profile')+(LOOKING==='h='+h?empty('One mom
   if(a.hero)return heroPage(a);
   const own=posts().filter(p=>h==='community'?comm(p):h==='codeatoms'?p.by===h||isArch(p):CH[h]?p.by===h&&!comm(p):p.by===h);
   const ideas=own.filter(p=>!p.re),isMe=h===st.me;
-  const first=ideas.length?new Date(Math.min(...ideas.map(ts))):new Date(LIVE&&ACCTS[h]?ACCTS[h].joined:Date.now());
+  const first=ideas.length?new Date(Math.min(...ideas.map(ts))):new Date(LIVE&&ACCTS[h]?ACCTS[h].joined:nowT());
   const sv=ACCTS[h]||{};const fing=LIVE?sv.following||0:isMe?st.fol.length:0,fers=LIVE?sv.followers||0:st.fol.includes(h)?1:0;
   /* A person's page (Umar, 29 Dec 2026): first the ideas of theirs that rank best by impact, then their posts, then what their agent posted. Places only, never a score. */
   const person=!a.co&&!a.ch&&!a.grp&&!CH[h]&&!BOT[h],mine=person?ideas.filter(p=>!p.ag):ideas,bot=person?ideas.filter(p=>p.ag):[],best=person?ideas.filter(p=>p.imp).sort((x,y)=>y.imp-x.imp||ts(y)-ts(x)):[];
@@ -381,7 +385,7 @@ const live=()=>Object.keys(CH).concat(Object.keys(TOPIC),Object.keys(STACK)).fil
 /* What brings a person back (Umar, 28 Dec 2026): someone replied to your idea, built on it, or shared progress on an
    idea you build; then new ideas from who you follow. All from real posts, nothing invented. */
 const NOTE={reply:'replied to your idea',grew:'built on your idea',prog:'shared progress on your idea',team:'shared progress on an idea you are building',men:'mentioned you',fol:'shared a new idea',mine:'built this from your post. It is ranked and has steps to build it',bld:'is building your idea',mate:'is building the same idea as you',got:'follows you'};
-function notes(){if(!me())return[];const m=st.me,now=Date.now(),out=[];
+function notes(){if(!me())return[];const m=st.me,now=nowT(),out=[];
   posts().forEach(p=>{if(p.by===m&&p.bf&&ts(p)<=now)out.push({p,k:'mine'});if(p.by===m||ts(p)>now)return;const par=p.re&&post(p.re),from=p.q&&post(p.q);let k;
     if(par&&par.by===m)k=p.pg?'prog':'reply';else if(from&&from.by===m)k='grew';else if(p.pg&&st.build.includes(p.re))k='team';
     else if(new RegExp('(^|[^a-z0-9_])@'+m+'(?![a-z0-9_])','i').test(p.text||''))k='men';else if(!p.re&&st.fol.includes(p.by))k='fol';
@@ -421,7 +425,7 @@ const seeking=()=>posts().filter(p=>!p.re&&!(p.o&&p.o.hero)&&!acc(p.by).co&&!BOT
 const first=t=>{const m=String(t).match(/^.{20,110}?[.?!](?=\s|$)/);return m?m[0]:String(t).slice(0,110)};
 const BOXT='Highest impact ideas';   /* the wall's answer to trends: ideas in order of impact on the world, never likes (Umar, 28 Dec 2026) */
 const problemCell=(p,i)=>{const n=nLk(p.id),a=acc(p.by);return`<a class="tr" href="#i-${E(adr(p))}"><small class="rk">${i+1}</small><b>${E(p.d?p.d.t:first(p.text))}</b>${p.why?`<small>${E(p.why)}</small>`:''}<small class="by">${comm(p)?`Shared by Community \u00b7 ${E(a.n)}`:isArch(p)?'Shared by CodeAtoms <span class="h">@codeatoms</span>':`Shared by ${E(a.n)} <span class="h">@${E(a.h)}</span>`}${p.bf?' \u00b7 built from their post':''}${p.o?' \u00b7 work by '+E((p.o.src||p.o.on[0]).n&&p.o.src?p.o.src.n:p.o.on[0].by):''}</small><small>${n?n+(n===1?' person would build this':' people would build this'):'Be the first to build this'}</small></a>`};
-const grown=()=>SEED.slice().sort((a,b)=>builtOn(b.id).length-builtOn(a.id).length||ts(b)-ts(a));
+const grown=()=>{const n={};st.posts.forEach(p=>{if(p.q)n[p.q]=(n[p.q]||0)+1});return SEED.slice().sort((a,b)=>(n[b.id]||0)-(n[a.id]||0)||ts(b)-ts(a))}; /* counted once: asking every post again for each comparison made every press slower as the wall grew (1 Jan 2027, tests/eval_live.js) */
 const grownCell=p=>{const n=builtOn(p.id).length;return`<div class="tr gr"><a href="#i-${E(adr(p))}"><b>${E(p.d.t)}</b><small>${n?n+(n===1?' idea grew from this':' ideas grew from this'):'Nothing has grown from this yet'}</small></a><button class="bk sm" data-a="buildon" data-id="${E(p.id)}">Build on</button></div>`};
 /* "I'm building this" (Umar, 28 Dec 2026): people join an idea as builders and show progress under it. Only real people, real updates. */
 function building(p){if(p.re||p.v||(p.o&&p.o.hero))return'';const bs=(p.bl||[]).map(acc).filter(Boolean),mine=st.build.includes(p.id),id=`data-id="${E(p.id)}"`;
@@ -542,7 +546,7 @@ like(el){if(!need())return;const id=el.dataset.id,p=post(id),was=st.like.include
 bm(el){if(!need())return;const on=tog(st.bm,el.dataset.id);send(on?'POST':'DELETE',`/api/posts/${el.dataset.id}/bookmark`);toast(on?'Added to your Bookmarks':'Removed from your Bookmarks')},
 reply(el){if(!need())return;draft={t:'',arch:null,img:null,re:el.dataset.id,q:null};compose()},
 rmenu(el){if(!need())return;const id=el.dataset.id,on=st.rp.some(r=>r.id===id);menu(el,[['repost','repost',on?'Undo repost':'Repost',`data-id="${E(id)}"`],['buildon','pen','Build on',`data-id="${E(id)}"`]])},
-repost(el){const id=el.dataset.id,i=st.rp.findIndex(r=>r.id===id),p=post(id);i<0?st.rp.unshift({id,ts:Date.now()}):st.rp.splice(i,1);if(LIVE&&p)p.reposts=Math.max(0,(p.reposts||0)+(i<0?1:-1));save();closeAll();draw(1);send(i<0?'POST':'DELETE',`/api/posts/${id}/repost`)},
+repost(el){const id=el.dataset.id,i=st.rp.findIndex(r=>r.id===id),p=post(id);i<0?st.rp.unshift({id,ts:nowT()}):st.rp.splice(i,1);if(LIVE&&p)p.reposts=Math.max(0,(p.reposts||0)+(i<0?1:-1));save();closeAll();draw(1);send(i<0?'POST':'DELETE',`/api/posts/${id}/repost`)},
 build(el){if(!need())return;const id=el.dataset.id,was=st.build.includes(id),p=post(id);if(p&&LIVE){p.bl=(p.bl||[]).filter(h=>h!==st.me);if(!was)p.bl.push(st.me)}tog(st.build,id);send(was?'DELETE':'POST',`/api/posts/${id}/build`);if(!was)toast('You are building this. Share your progress here.')},
 praxis(el){const p=post(el.dataset.id),t=p?(p.d?p.d.t+'. '+p.d.s:p.text):'';const go=()=>{window.open('https://app.codeatoms.ai/','_blank','noopener');toast('The idea is copied. Paste it into Praxis to design the system.')};(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(go,go)},
 sendprogress(el){if(!need())return;const t=$('#pgt').value.trim();if(!t)return;el.disabled=true;api('POST','/api/posts',{text:t,re:el.dataset.id,progress:true}).then(async j=>{if(!j){el.disabled=false;return}sentoff('pgt',el,t);await sync(1);draw(1);toast('Your progress was posted')})},
@@ -576,12 +580,12 @@ backc(){compose()},
 picked(el){const s=SAMPLES[el.dataset.i];draft.arch=s;draft.img=null;if(!draft.t)draft.t=s.t;compose()},
 publish(){keepText();const t=draft.t.trim();if(!t||t.length>280)return;
   if(LIVE){const b={text:t};if(draft.re)b.re=draft.re;if(draft.q)b.q=draft.q;const wasRe=!!draft.re;$('#pub').disabled=true;api('POST','/api/posts',b).then(async j=>{if(!j){const x=$('#pub');if(x)x.disabled=false;return}closeAll();await sync(1);if(wasRe){draw(1);toast('Your reply was sent')}else{tab.home='for';if(route()[0]==='home')draw();else goto('home');toast('Your idea was posted')}});return}
-  const p={id:'p'+Date.now(),by:st.me,text:t,ts:Date.now()};if(draft.re)p.re=draft.re;if(draft.q)p.q=draft.q;if(draft.arch){p.arch=draft.arch;p.sec=draft.arch.sec}if(draft.img)p.img=draft.img;
+  const p={id:'p'+nowT(),by:st.me,text:t,ts:nowT()};if(draft.re)p.re=draft.re;if(draft.q)p.q=draft.q;if(draft.arch){p.arch=draft.arch;p.sec=draft.arch.sec}if(draft.img)p.img=draft.img;
   st.posts.unshift(p);try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){delete p.img;save()}closeAll();
   if(p.re){draw(1);toast('Your reply was sent')}else{tab.home='for';if(route()[0]==='home')draw();else goto('home');toast('Your idea was posted')}},
 sendreply(el){if(!need())return;const t=$('#rt').value.trim();if(!t)return;
   if(LIVE){el.disabled=true;api('POST','/api/posts',{text:t.slice(0,280),re:el.dataset.id}).then(async j=>{if(j){sentoff('rt',el,t);await sync();toast('Your reply was sent')}else el.disabled=false});return}
-  st.posts.unshift({id:'p'+Date.now(),by:st.me,text:t.slice(0,280),ts:Date.now(),re:el.dataset.id});save();$('#rt').value='';draw(1);toast('Your reply was sent')},
+  st.posts.unshift({id:'p'+nowT(),by:st.me,text:t.slice(0,280),ts:nowT(),re:el.dataset.id});save();$('#rt').value='';draw(1);toast('Your reply was sent')},
 join(){join()},
 wayin(el){if(WAYN[el.dataset.v])location.href=API+'/auth/'+el.dataset.v+'/start?next='+encodeURIComponent(rkey().replace(/[^A-Za-z0-9_-]/g,''))},
 jstep(el){join(el.dataset.v)},
@@ -658,9 +662,9 @@ function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowe
   OBJ=Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);if(!st.seen&&SEED.length)st.seen=Math.max(...SEED.map(ts))-7*864e5}
 /* The files the wall is drawn from. Behind sign-up the server gives a visitor empty ones, so they are read again once someone is in. */
 const filld=(o,k)=>l=>l.forEach(x=>o[k(x)]=x);
-function files(){const opt=f=>getj(f).catch(()=>[]);return Promise.all([getj(()=>fetch('ideas.json?v=16e05ea4d6')).then(l=>{D=l;filld(IDEAS,x=>x.id)(l)}),
-    opt(()=>fetch('open.json?v=16e05ea4d6')).then(filld(OPEN,x=>'open:'+x.id)),opt(()=>fetch('heroes.json?v=16e05ea4d6')).then(filld(HERO,x=>x.h)),
-    opt(()=>fetch('videos.json?v=16e05ea4d6')).then(filld(VID,x=>'video:'+x.id)),opt(()=>fetch('impact.json?v=16e05ea4d6')).then(filld(IMP,x=>x.id))])}   // impact/impact.py
+function files(){const opt=f=>getj(f).catch(()=>[]);return Promise.all([getj(()=>fetch('ideas.json?v=b2675c931b')).then(l=>{D=l;filld(IDEAS,x=>x.id)(l)}),
+    opt(()=>fetch('open.json?v=b2675c931b')).then(filld(OPEN,x=>'open:'+x.id)),opt(()=>fetch('heroes.json?v=b2675c931b')).then(filld(HERO,x=>x.h)),
+    opt(()=>fetch('videos.json?v=b2675c931b')).then(filld(VID,x=>'video:'+x.id)),opt(()=>fetch('impact.json?v=b2675c931b')).then(filld(IMP,x=>x.id))])}   // impact/impact.py
 (async()=>{try{
   /* Everything is asked for at the same time: one after another took seven trips to the server before the first idea. */
   if(STATIC)firstclock();
