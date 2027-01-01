@@ -46,6 +46,8 @@ thomas-wolf.html
 uaestack.html
 umar.html
 warehousing.html
+i/open-bagel-robot-integrator-ask-the-recording-why-it-stopped.html
+i/open-kicad-happy-small-maker-board-check-before-the-order.html
 i/open-openesc-drone-maker-motor-controller-made-nearby.html
 i/open-building-regulariser-solar-installer-roof-outlines.html
 i/open-geolens-water-utility-one-place-for-every-map.html
