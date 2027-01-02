@@ -46,6 +46,8 @@ thomas-wolf.html
 uaestack.html
 umar.html
 warehousing.html
+i/factory-ontology-rebuild-depot-us.html
+i/chip-design-ontology-saudi-arabia.html
 i/open-geoscience-skills-small-operator-old-well-logs-checked.html
 i/open-droneroute-roof-inspector-same-flight-every-visit.html
 i/open-opencircuitx-technical-college-chip-logic-lab.html
