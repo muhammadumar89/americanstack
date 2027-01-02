@@ -46,6 +46,7 @@ thomas-wolf.html
 uaestack.html
 umar.html
 warehousing.html
+i/open-geomodel3d-ground-firm-old-borehole-reports-one-model.html
 i/factory-ontology-rebuild-depot-us.html
 i/chip-design-ontology-saudi-arabia.html
 i/open-geoscience-skills-small-operator-old-well-logs-checked.html

@@ -93,7 +93,7 @@ const PATHAT=STATIC||document.querySelector('link[rel=canonical]')?'':'https://a
 /* The first question is asked by the page itself, ahead of this program (publish_stack.py). Where an old #i- address asked another one, that answer lies unused
    and the browser may hand it to a later question: someone who joined meanwhile looked signed out. So every later question has a number of its own. */
 let ASKS=0;
-const getstate=ask=>getj(()=>STATIC?(ask?fetch('./state.json',{cache:'no-cache'}) /* Home asks the site itself, not the browser's ten minute copy, and not the copy named by this build (publish_stack.py names only the plain fetch) */:fetch('state.json?v=8af1c21595')):fetch(API+'/api/state'+(/^i-./.test(rkey())?'?i='+encodeURIComponent(rkey().slice(2)):'')+(ASKS++?(/^i-./.test(rkey())?'&':'?')+'n='+ASKS:''),{credentials:'include'}).then(r=>{setclock(r);return r})); /* the server's answer carries its time: behind sign-up nothing else set the clock right (1 Jan 2027) */
+const getstate=ask=>getj(()=>STATIC?(ask?fetch('./state.json',{cache:'no-cache'}) /* Home asks the site itself, not the browser's ten minute copy, and not the copy named by this build (publish_stack.py names only the plain fetch) */:fetch('state.json?v=5823c11bc0')):fetch(API+'/api/state'+(/^i-./.test(rkey())?'?i='+encodeURIComponent(rkey().slice(2)):'')+(ASKS++?(/^i-./.test(rkey())?'&':'?')+'n='+ASKS:''),{credentials:'include'}).then(r=>{setclock(r);return r})); /* the server's answer carries its time: behind sign-up nothing else set the clock right (1 Jan 2027) */
 async function sync(quiet,got){try{const c=STATIC?(CLOCK||clock()):0;CLOCK=null;const s=await (got||getstate());await c;build(s);if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 const IMP={};   // post id -> its impact on the world, judged without knowing who posted it
@@ -662,9 +662,9 @@ function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowe
   OBJ=Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);if(!st.seen&&SEED.length)st.seen=Math.max(...SEED.map(ts))-7*864e5}
 /* The files the wall is drawn from. Behind sign-up the server gives a visitor empty ones, so they are read again once someone is in. */
 const filld=(o,k)=>l=>l.forEach(x=>o[k(x)]=x);
-function files(){const opt=f=>getj(f).catch(()=>[]);return Promise.all([getj(()=>fetch('ideas.json?v=8af1c21595')).then(l=>{D=l;filld(IDEAS,x=>x.id)(l)}),
-    opt(()=>fetch('open.json?v=8af1c21595')).then(filld(OPEN,x=>'open:'+x.id)),opt(()=>fetch('heroes.json?v=8af1c21595')).then(filld(HERO,x=>x.h)),
-    opt(()=>fetch('videos.json?v=8af1c21595')).then(filld(VID,x=>'video:'+x.id)),opt(()=>fetch('impact.json?v=8af1c21595')).then(filld(IMP,x=>x.id))])}   // impact/impact.py
+function files(){const opt=f=>getj(f).catch(()=>[]);return Promise.all([getj(()=>fetch('ideas.json?v=5823c11bc0')).then(l=>{D=l;filld(IDEAS,x=>x.id)(l)}),
+    opt(()=>fetch('open.json?v=5823c11bc0')).then(filld(OPEN,x=>'open:'+x.id)),opt(()=>fetch('heroes.json?v=5823c11bc0')).then(filld(HERO,x=>x.h)),
+    opt(()=>fetch('videos.json?v=5823c11bc0')).then(filld(VID,x=>'video:'+x.id)),opt(()=>fetch('impact.json?v=5823c11bc0')).then(filld(IMP,x=>x.id))])}   // impact/impact.py
 (async()=>{try{
   /* Everything is asked for at the same time: one after another took seven trips to the server before the first idea. */
   if(STATIC)firstclock();
