@@ -46,6 +46,7 @@ thomas-wolf.html
 uaestack.html
 umar.html
 warehousing.html
+i/open-opencircuitx-technical-college-chip-logic-lab.html
 i/open-batear-small-utility-hears-a-drone-at-the-fence.html
 i/open-mini-isp-camera-maker-own-picture-pipeline.html
 i/open-mutinybim-small-contractor-trades-in-one-model.html
